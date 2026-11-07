@@ -320,22 +320,19 @@ def _run_structural_scan(question_rows: list) -> dict:
 
 
 def warm_async() -> None:
-    """서버 기동 시 백그라운드 스레드에서 미리 스캔해두고, 캐시 TTL(30분)
-    보다 짧은 주기로 계속 갱신한다 — 전체 스캔이 운영 Postgres 기준
-    20초 이상 걸려서, 캐시가 비어 있을 때 검수 페이지에 들어간 사용자가
-    그 20초를 fetch 타임아웃으로 체감하고 있었다("처리 실패 · 네트워크
-    오류" 배너, 2026-11-04). 사용자가 "다시 스캔"/"전체 자동 정리"로
-    force_rescan() 을 호출한 직후만 예외적으로 느릴 수 있다 — 그 외에는
-    거의 항상 이 백그라운드 루프가 채워둔 캐시를 즉시 돌려받는다."""
-    def _loop() -> None:
-        while True:
-            try:
-                get_scan(force=True)
-            except Exception:
-                pass
-            time.sleep(max(60, _SCAN_TTL - 300))
+    """서버 기동 시 백그라운드 스레드에서 1회만 미리 스캔해둔다.
 
-    threading.Thread(target=_loop, daemon=True).start()
+    원래는 TTL(30분)보다 짧은 25분 주기로 계속 반복 갱신했는데, 그 반복
+    자체가 운영(Render, 메모리 제한적) 환경에서 주기적으로 서비스를
+    불안정하게 만드는 것으로 의심된다 — 전체 스캔은 questions+solutions
+    17만행씩을 한꺼번에 메모리에 fetchall() 하는 무거운 작업이라, 이걸
+    하루 내내 25분마다 강제로 반복시키니 "검수 페이지 들어갈 때만 가끔
+    느리다"던 문제가 "간헐적으로 503(CORS 헤더 없음 — Render 프록시/
+    헬스체크 레벨 실패로 추정)"으로 악화된 것으로 보인다(2026-11-07
+    재현 확인). 1회만 실행해 최초 기동 직후만 따뜻하게 해두고, 그 뒤로는
+    TTL 만료 후 들어온 요청이 자연스럽게 다시 채우게 둔다 — 가끔
+    느린 것이 자주 죽는 것보다 낫다."""
+    threading.Thread(target=lambda: get_scan(force=True), daemon=True).start()
 
 
 def get_scan(force: bool = False) -> dict:
