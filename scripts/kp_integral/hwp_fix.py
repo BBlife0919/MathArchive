@@ -267,6 +267,17 @@ def fix_inline_images(text: str) -> str:
 # 파서가 병합 셀 표를 평탄화해 깨뜨리는 개별 해설 — 정확한 문자열 치환
 def apply_book_fixes(qs: list[dict]) -> None:
     for q in qs:
+        n = int(q["question_number"])
+        if n == 45:  # 원본 오기: (a-2)(a^2+a+1)=0 이므로 a=2
+            t = q["solution_text"]
+            fixed = t.replace("이므로 $a=1$", "이므로 $a=2$")
+            assert fixed != t, "45번 해설 보정 실패"
+            q["solution_text"] = fixed
+        if n == 54:  # 원본 오기: f'(0)=0 → f'(x)=0
+            t = q["solution_text"]
+            fixed = t.replace("$f' \\left( 0 \\right) =0$에서", "$f' \\left( x \\right) =0$에서")
+            assert fixed != t, "54번 해설 보정 실패"
+            q["solution_text"] = fixed
         if int(q["question_number"]) == 142:
             t = q["solution_text"]
             new = re.sub(
