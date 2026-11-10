@@ -149,18 +149,57 @@ def replace_answer_banner(page: fitz.Page) -> None:
     page.draw_line(fitz.Point(x0, 148), fitz.Point(353, 148), color=NAVY, width=1.6)
 
 
+# ---------------------------------------------------------------- 쪽번호 재매김
+def renumber_pages(doc: fitz.Document) -> int:
+    """본문 하단 '- N -' 쪽번호를 합본 기준(표지=1쪽)으로 다시 쓴다. 표지·간지는 번호가 없으므로 건너뜀."""
+    import re
+    pat = re.compile(r"^-\W*\d+\W*-$")
+    n = 0
+    for i, page in enumerate(doc):
+        targets = []
+        for b in page.get_text("dict")["blocks"]:
+            for l in b.get("lines", []):
+                for sp in l["spans"]:
+                    if sp["origin"][1] > page.rect.height * 0.94 and pat.match(sp["text"].strip()):
+                        targets.append(sp)
+        for sp in targets:
+            page.add_redact_annot(fitz.Rect(sp["bbox"]) + (-1, -1, 1, 1))
+        if not targets:
+            continue
+        page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE,
+                              graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+        sp = targets[0]
+        txt = f"- {i + 1} -"
+        w = fitz.get_text_length(txt, fontname="helv", fontsize=sp["size"])
+        page.insert_text(fitz.Point(page.rect.width / 2 - w / 2, sp["origin"][1]), txt,
+                         fontname="helv", fontsize=sp["size"], color=(0, 0, 0))
+        n += 1
+    return n
+
+
 # ---------------------------------------------------------------- 합본
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--body", required=True)
-    ap.add_argument("--ref-cover", required=True)
+    ap.add_argument("--body")
+    ap.add_argument("--ref-cover")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--renumber-only", help="이미 합본된 PDF의 쪽번호만 표지=1쪽 기준으로 다시 매겨 --out 에 저장")
     ap.add_argument("--subtitle", default="미적분1_적분")
     ap.add_argument("--subtitle-size", type=float, default=20)
     ap.add_argument("--chapter-pages", default="1,8,25,35", help="1-base, 챕터 제목만 있는 페이지")
     ap.add_argument("--chapters", default="부정적분,정적분,넓이,Challenge")
     ap.add_argument("--answer-page", type=int, default=44)
     a = ap.parse_args()
+
+    if a.renumber_only:
+        d = fitz.open(a.renumber_only)
+        if Path(a.out).resolve() == Path(a.renumber_only).resolve():
+            raise SystemExit("--out 이 입력과 같습니다")
+        print("renumbered", renumber_pages(d), "pages")
+        d.save(a.out, garbage=3, deflate=True)
+        return
+    if not (a.body and a.ref_cover):
+        ap.error("--body 와 --ref-cover 가 필요합니다")
 
     ch_pages = [int(x) - 1 for x in a.chapter_pages.split(",")]
     names = a.chapters.split(",")
@@ -202,6 +241,7 @@ def main() -> None:
     add_scaled(divs, len(names))
     toc.append([1, "정답 및 해설", out.page_count])
     out.insert_pdf(body, from_page=ans, to_page=body.page_count - 1)
+    renumber_pages(out)
     out.set_toc(toc)
     out.save(a.out, garbage=3, deflate=True)
     print("saved", a.out, out.page_count, "pages")
