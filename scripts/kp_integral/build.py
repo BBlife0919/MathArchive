@@ -390,6 +390,8 @@ body{{font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#111;wor
 .chip{{font:400 5.4pt PL;border:.6pt solid #8f98ab;border-radius:2pt;padding:1.2pt 3.4pt;color:#5b6475;line-height:1}}
 .qb,.qbi,.sbody{{font-size:10.3pt;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}}
 .ln{{margin:0}}
+/* 수식 크기: KaTeX 기본 1.21em → 0.968em (Vol.3 함수와 동일, 본문 10.3pt 기준 수식 약 10pt) */
+.katex{{font-size:.968em !important}}
 .gap{{height:5pt}}
 .tb{{display:inline-block;width:14pt}}
 .sa{{font-size:9.4pt;line-height:1.66;word-break:keep-all;overflow-wrap:break-word}}
