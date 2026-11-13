@@ -235,7 +235,9 @@ def simplify_parens(tex: str) -> str:
 
 def display_tex(tex: str) -> str:
     """조판용: 단순 괄호 평문화 + \\dfrac → \\frac (KaTeX 기본 textstyle 유지, 수식 크기 균일)."""
-    return simplify_parens(tex).replace("\\dfrac", "\\frac")
+    tex = simplify_parens(tex).replace("\\dfrac", "\\frac")
+    # \lim·\sum·\prod 의 아래끝/위끝은 항상 위아래에 놓는다 (KaTeX 인라인 기본은 옆으로 붙음)
+    return re.sub(r"\\(lim|sum|prod)(?![A-Za-z])(?!\s*\\limits)", r"\\\1\\limits", tex)
 
 
 def fix_inline_images(text: str) -> str:
