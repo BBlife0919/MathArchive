@@ -75,6 +75,9 @@ def boxes(Bl, q):
 
 def mc_block(q, num, imgmap):
     Bl = B.Block()
+    if q.get('label'):   # 문제 위 한 줄: 타지역=출처 / 자작=자작문항(변형방법)
+        Bl.paras.append(B.para(B.runs_xml([('t', q['label'])])))
+        Bl.h += B.PITCH_BLANK
     en, w = B.endnote_xml(q, num, imgmap)
     Bl.warns += [f'Q{q["id"]}: {x}' for x in w]
     add_paras(Bl, q['text'], f'<hp:run charPrIDRef="1">{en}</hp:run>')
