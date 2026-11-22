@@ -75,6 +75,11 @@ def boxes(Bl, q):
 
 def mc_block(q, num, imgmap):
     Bl = B.Block()
+    if q.get('group_head'):   # 원본 번호별 그룹 제목(15pt 페이퍼로지, charPr 15)
+        Bl.paras.append(B.para(B.runs_xml([('t', q['group_head'])], '15'), vertsize=1500))
+        Bl.h += B.pitch(1500)
+        Bl.paras.append(B.blank())
+        Bl.h += B.PITCH_BLANK
     if q.get('label'):   # 문제 위 한 줄: 타지역=출처 / 자작=자작문항(변형방법)
         Bl.paras.append(B.para(B.runs_xml([('t', q['label'])])))
         Bl.h += B.PITCH_BLANK
@@ -133,9 +138,40 @@ def fix_creator(path):
     return True
 
 
+def patch_header(path):
+    """15pt 페이퍼로지 굵은 글씨 charPr(id=15) 추가: 글꼴 id=3(Paperlogy)을 7개 fontface에 추가, 기존 id 바로 뒤에 연속 부여."""
+    z = zipfile.ZipFile(path)
+    infos = z.infolist()
+    data = {i.filename: z.read(i.filename) for i in infos}
+    z.close()
+    h = data['Contents/header.xml'].decode('utf-8')
+    if 'face="Paperlogy"' in h:
+        return False
+    h, n = re.subn(r'<hh:fontface lang="(\w+)" fontCnt="3">(.*?)</hh:fontface>',
+                   lambda m: f'<hh:fontface lang="{m.group(1)}" fontCnt="4">{m.group(2)}<hh:font id="3" face="Paperlogy" type="TTF" isEmbedded="0"/></hh:fontface>', h, flags=re.S)
+    assert n == 7, n
+    m5 = re.search(r'<hh:charPr id="5" .*?</hh:charPr>', h, re.S).group(0)
+    new = m5.replace('id="5" height="1700"', 'id="15" height="1500"')
+    new = new.replace('<hh:fontRef hangul="0" latin="0" hanja="0" japanese="0" other="0" symbol="0" user="0"/>',
+                      '<hh:fontRef hangul="3" latin="3" hanja="3" japanese="3" other="3" symbol="3" user="3"/>')
+    assert 'id="15"' in new and 'hangul="3"' in new
+    assert '<hh:charProperties itemCnt="15">' in h and 'charPr id="15"' not in h
+    h = h.replace('<hh:charProperties itemCnt="15">', '<hh:charProperties itemCnt="16">', 1)
+    last = h.rfind('</hh:charPr>', 0, h.find('</hh:charProperties>')) + len('</hh:charPr>')
+    h = h[:last] + new + h[last:]
+    data['Contents/header.xml'] = h.encode('utf-8')
+    tmp = path + '.tmp_hdr'
+    with zipfile.ZipFile(tmp, 'w') as zo:
+        for i in infos:
+            comp = zipfile.ZIP_STORED if i.filename == 'mimetype' else zipfile.ZIP_DEFLATED
+            zo.writestr(i.filename, data[i.filename], compress_type=comp)
+    os.replace(tmp, path)
+    return True
+
+
 if __name__ == '__main__':
     p, warns, info = S.build()
-    print(p, '| creator_fixed:', fix_creator(p))
+    print(p, '| creator_fixed:', fix_creator(p), '| header_patched:', patch_header(p))
     for w in warns:
         print('WARN', w)
     print(len(info), 'groups')
