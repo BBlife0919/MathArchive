@@ -48,9 +48,6 @@ def main():
     # 상단 가로 띠(남색) + 주황 포인트 선
     d.rectangle([0, 0, W, 150], fill=NAVY)
     d.rectangle([0, 150, W, 172], fill=ORANGE)
-    d.text((120, 52), "GWANGMYEONG BUKGO", font=font(F_XBOLD, 54), fill=WHITE)
-    tw = d.textbbox((0, 0), "MATH · 2026", font=font(F_XBOLD, 54))
-    d.text((W - 120 - (tw[2] - tw[0]), 52), "MATH · 2026", font=font(F_XBOLD, 54), fill=WHITE)
 
     # 킥커 + 제목
     d.text((170, 330), KICKER, font=font(F_XBOLD, 92), fill=ORANGE)
@@ -89,9 +86,7 @@ def main():
 
     # 하단 정보
     d.rectangle([170, H - 520, W - 170, H - 506], fill=NAVY)
-    d.text((170, H - 450), SUB, font=font(F_XBOLD, 100), fill=NAVY)
-    tb = d.textbbox((0, 0), TEACHER, font=font(F_BLACK, 120))
-    d.text((W - 170 - (tb[2] - tb[0]), H - 460), TEACHER, font=font(F_BLACK, 120), fill=ORANGE)
+    centered(d, W // 2, H - 330, TEACHER, font(F_BLACK, 130), ORANGE)
     d.rectangle([0, H - 110, W, H], fill=NAVY)
 
     png = OUT_DIR / "광북_기말_기출유사_표지.png"
