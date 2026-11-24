@@ -26,8 +26,10 @@ GREY = (110, 114, 135)
 
 BUBBLE_TEXT = "오늘 폼 풀메장원영ㅋ"
 KICKER = "2026학년도 2학기 기말대비"
-TITLE1 = "기말 기출유사"
-TITLE2 = "타지역 기출 + 자작문항"
+import os
+TITLE1 = os.environ.get("COVER_TITLE", "기말 기출유사")
+OUT_NAME = os.environ.get("COVER_NAME", "광북_기말_기출유사_표지")
+TITLE2 = os.environ.get("COVER_SUB", "타지역 기출 + 자작문항")
 SUB = "광명북고 1학년 · 공통수학2 · 집합 ~ 함수"
 TEACHER = "이영우 T"
 
@@ -52,8 +54,11 @@ def main():
     # 킥커 + 제목
     d.text((170, 330), KICKER, font=font(F_XBOLD, 92), fill=ORANGE)
     d.text((160, 470), TITLE1, font=font(F_BLACK, 330), fill=NAVY)
-    d.text((170, 880), TITLE2, font=font(F_XBOLD, 150), fill=NAVY)
-    d.rectangle([170, 1110, 170 + 1150, 1126], fill=ORANGE)
+    if TITLE2:
+        d.text((170, 880), TITLE2, font=font(F_XBOLD, 150), fill=NAVY)
+        d.rectangle([170, 1110, 170 + 1150, 1126], fill=ORANGE)
+    else:
+        d.rectangle([170, 930, 170 + 1150, 946], fill=ORANGE)
 
     # 캐릭터 카드 (이미지 배경색과 같은 회색 카드, 남색 굵은 테두리)
     ch = Image.open(CHAR_IMG).convert("RGB")
@@ -89,8 +94,8 @@ def main():
     centered(d, W // 2, H - 330, TEACHER, font(F_BLACK, 130), ORANGE)
     d.rectangle([0, H - 110, W, H], fill=NAVY)
 
-    png = OUT_DIR / "광북_기말_기출유사_표지.png"
-    pdf = OUT_DIR / "광북_기말_기출유사_표지.pdf"
+    png = OUT_DIR / f"{OUT_NAME}.png"
+    pdf = OUT_DIR / f"{OUT_NAME}.pdf"
     img.save(png, dpi=(300, 300))
     img.save(pdf, "PDF", resolution=300.0)
     print(png)
