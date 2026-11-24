@@ -6,6 +6,7 @@ os.environ.setdefault('DOC_TITLE', '광북2-2-b 유사')
 os.environ.setdefault('PROD_DATE', '2026년 11월 24일')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gb26_yusa_build as G
+G.labels = lambda Bl, q: None   # [중단원]/[난이도] 라벨 미출력
 B = G.B
 B.SCHOOL_TITLE = '2026년 2학기 기말'
 B.COURSE = '수학Ⅱ'
