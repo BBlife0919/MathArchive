@@ -319,22 +319,6 @@ def _run_structural_scan(question_rows: list) -> dict:
     }
 
 
-def warm_async() -> None:
-    """서버 기동 시 백그라운드 스레드에서 1회만 미리 스캔해둔다.
-
-    원래는 TTL(30분)보다 짧은 25분 주기로 계속 반복 갱신했는데, 그 반복
-    자체가 운영(Render, 메모리 제한적) 환경에서 주기적으로 서비스를
-    불안정하게 만드는 것으로 의심된다 — 전체 스캔은 questions+solutions
-    17만행씩을 한꺼번에 메모리에 fetchall() 하는 무거운 작업이라, 이걸
-    하루 내내 25분마다 강제로 반복시키니 "검수 페이지 들어갈 때만 가끔
-    느리다"던 문제가 "간헐적으로 503(CORS 헤더 없음 — Render 프록시/
-    헬스체크 레벨 실패로 추정)"으로 악화된 것으로 보인다(2026-11-07
-    재현 확인). 1회만 실행해 최초 기동 직후만 따뜻하게 해두고, 그 뒤로는
-    TTL 만료 후 들어온 요청이 자연스럽게 다시 채우게 둔다 — 가끔
-    느린 것이 자주 죽는 것보다 낫다."""
-    threading.Thread(target=lambda: get_scan(force=True), daemon=True).start()
-
-
 def get_scan(force: bool = False) -> dict:
     global _bare_words_cache, _struct_cache
     now = time.time()
