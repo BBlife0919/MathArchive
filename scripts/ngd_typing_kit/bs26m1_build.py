@@ -17,7 +17,7 @@ B.SCHOOL = '방산고등학교'
 B.COURSE = '공통수학1'
 B.UNITS = '다항식의 연산 ~ 조합'
 B.PROD_DATE = '2026년 11월 30일'
-B.FILENAME_STEM = '[02054][고][2026][1-1-a][서울송파구][방산고][공수1][다항식의연산-조합][미래엔][그림4-0-4-0]'
+B.FILENAME_STEM = '[02054][고][2026][1-1-a][서울송파구][방산고][공수1][다항식의연산-조합][미래엔][그림2-0-2-0]'
 B.DOC_TITLE = '2026년 1학기 중간 방산고등학교 1학년 다항식의연산~조합'
 TAB = B.tab_xml([4000])
 
@@ -180,6 +180,73 @@ def plain_flow_box(texts):
     return rect_box(pl)
 
 
+# ---- 조립제법틀(양식지 clone) / 표 ----
+JORIP_RAW = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jorip_2stage6_manual.xml'), encoding='utf8').read()
+BF_MAP = {'18': '3', '4': '4', '54': '19', '55': '20', '56': '21', '57': '22', '58': '23'}   # 양식지 id -> 골격 id
+THIN_CP = '16'
+
+
+def jorip_table(cells):
+    """양식지 조립제법틀(2단계·6열, 7행) clone. cells={(row,col): 수식스크립트}. 골격 id로 remap."""
+    t = JORIP_RAW
+    t = re.sub(r'<hp:tbl id="\d+" zOrder="\d+"', lambda m: f'<hp:tbl id="{B.IDS.picid()}" zOrder="{B.IDS.zo()}"', t, 1)
+
+    def fix(m):
+        tc = m.group()
+        col, row = map(int, re.search(r'cellAddr colAddr="(\d+)" rowAddr="(\d+)"', tc).groups())
+        tc = re.sub(r'borderFillIDRef="(\d+)"', lambda x: f'borderFillIDRef="{BF_MAP[x.group(1)]}"', tc)
+        tc = tc.replace('paraPrIDRef="2"', 'paraPrIDRef="1"').replace('charPrIDRef="23"', f'charPrIDRef="{THIN_CP}"')
+        if (row, col) in cells:
+            tc = tc.replace('<hp:run charPrIDRef="1"/>', f'<hp:run charPrIDRef="1">{B.eq_xml(cells[(row, col)])}</hp:run>', 1)
+        return tc
+    t = re.sub(r'<hp:tc .*?</hp:tc>', fix, t, flags=re.S)
+    h = 8589
+    p = (f'<hp:p id="2147483648" paraPrIDRef="1" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+         f'<hp:run charPrIDRef="1">{t}<hp:t/></hp:run>{B.lineseg(0, h)}</hp:p>')
+    return p, h + 300
+
+
+def jorip9():
+    cells = {(0, 0): '3', (0, 1): '1', (0, 2): 'a', (0, 3): 'b', (0, 4): 'c', (0, 5): 'd',
+             (3, 0): '3', (3, 1): '1', (3, 5): '1',
+             (6, 1): '1', (6, 2): '2', (6, 3): '-3', (6, 4): '-8'}
+    for c in (2, 3, 4, 5):
+        cells[(1, c)] = '□'
+    for c in (2, 3, 4):
+        cells[(3, c)] = '□'
+        cells[(4, c)] = '□'
+    return jorip_table(cells)
+
+
+def table15():
+    """테마별 놀이 기구 표(4열 x 2행, 실제 hp:tbl). 셀 구조는 양식지 조립제법틀 tc를 따른다."""
+    widths = [6000, 7600, 7600, 7600]
+    head = ['테마', '마법의 나라', '환상의 나라', '모험의 나라']
+    body = [['놀이', '기구'], ['우주 관람차', '날아라 비행기'], ['회전목마', '범퍼카', '후룸라이드'], ['바이킹', '롤러코스터', '자이로드롬']]
+    rows_h = [1900, 5400]
+
+    def tc(col, row, w, h, lines):
+        ps = ''.join(f'<hp:p id="2147483648" paraPrIDRef="1" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+                     f'<hp:run charPrIDRef="1"><hp:t>{ln}</hp:t></hp:run>{B.lineseg(0, 1000, w - 1020)}</hp:p>' for ln in lines)
+        return (f'<hp:tc name="" header="0" hasMargin="0" protect="0" editable="0" dirty="0" borderFillIDRef="4">'
+                f'<hp:subList id="" textDirection="HORIZONTAL" lineWrap="BREAK" vertAlign="CENTER" linkListIDRef="0" '
+                f'linkListNextIDRef="0" textWidth="0" textHeight="0" hasTextRef="0" hasNumRef="0">{ps}</hp:subList>'
+                f'<hp:cellAddr colAddr="{col}" rowAddr="{row}"/><hp:cellSpan colSpan="1" rowSpan="1"/>'
+                f'<hp:cellSz width="{w}" height="{h}"/><hp:cellMargin left="510" right="510" top="141" bottom="141"/></hp:tc>')
+    trs = ('<hp:tr>' + ''.join(tc(c, 0, widths[c], rows_h[0], [head[c]]) for c in range(4)) + '</hp:tr>'
+           '<hp:tr>' + ''.join(tc(c, 1, widths[c], rows_h[1], body[c]) for c in range(4)) + '</hp:tr>')
+    W, H = sum(widths), sum(rows_h)
+    tbl = (f'<hp:tbl id="{B.IDS.picid()}" zOrder="{B.IDS.zo()}" numberingType="TABLE" textWrap="TOP_AND_BOTTOM" textFlow="BOTH_SIDES" '
+           f'lock="0" dropcapstyle="None" pageBreak="CELL" repeatHeader="1" rowCnt="2" colCnt="4" cellSpacing="0" borderFillIDRef="4" noAdjust="0">'
+           f'<hp:sz width="{W}" widthRelTo="ABSOLUTE" height="{H}" heightRelTo="ABSOLUTE" protect="0"/>'
+           f'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" '
+           f'horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>'
+           f'<hp:outMargin left="141" right="141" top="141" bottom="141"/><hp:inMargin left="510" right="510" top="141" bottom="141"/>{trs}</hp:tbl>')
+    p = (f'<hp:p id="2147483648" paraPrIDRef="1" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+         f'<hp:run charPrIDRef="1">{tbl}<hp:t/></hp:run>{B.lineseg(0, H)}</hp:p>')
+    return p, H + 300
+
+
 # ---- 12번 선지표 ----
 def tabs_to(x, target):
     first = B.next4000(x) - x
@@ -268,6 +335,10 @@ def mc_block(q, num, imgmap):
         pp, h = B.pic_para(q['fig'], imgmap[q['fig']])
         Bl.paras.append(pp); Bl.h += h + 600
         blank(Bl)
+    if q.get('jorip') or q.get('tbl15'):
+        tp, th = (jorip9() if q.get('jorip') else table15())
+        Bl.paras.append(tp); Bl.h += th
+        blank(Bl)
     if q.get('text2'):
         add_paras(Bl, q['text2'])
         blank(Bl)
@@ -329,6 +400,16 @@ def post_patch(path):
     assert '<hh:paraProperties itemCnt="4">' in h
     h = h.replace('</hh:paraProperties>', ps + '</hh:paraProperties>', 1)
     h = h.replace('<hh:paraProperties itemCnt="4">', '<hh:paraProperties itemCnt="6">', 1)
+    # 조립제법틀용 borderFill 19~23 (양식지 54~58), 얇은 줄 charPr 16
+    bfx = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'jorip_borderfills_manual.xml'), encoding='utf8').read()
+    for old, new in (('54', '19'), ('55', '20'), ('56', '21'), ('57', '22'), ('58', '23')):
+        bfx = bfx.replace(f'<hh:borderFill id="{old}"', f'<hh:borderFill id="{new}"', 1)
+    assert '<hh:borderFills itemCnt="18">' in h
+    h = h.replace('</hh:borderFills>', bfx.replace('\n', '') + '</hh:borderFills>', 1)
+    h = h.replace('<hh:borderFills itemCnt="18">', '<hh:borderFills itemCnt="23">', 1)
+    c16 = cm.replace('id="1"', 'id="16"', 1).replace('height="1000"', 'height="100"', 1)
+    h = h.replace('</hh:charProperties>', c16 + '</hh:charProperties>', 1)
+    h = h.replace('<hh:charProperties itemCnt="16">', '<hh:charProperties itemCnt="17">', 1)
     data['Contents/header.xml'] = h.encode('utf-8')
     tmp = path + '.tmp_patch'
     with zipfile.ZipFile(tmp, 'w') as zo:
