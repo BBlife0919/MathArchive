@@ -65,49 +65,147 @@ B.parse_mix = parse_mix
 B.runs_xml = runs_xml
 
 
-# ---- 내어쓰기 문단 ----
-def hang_paras(items, width, pr_cont, indent, label=None):
-    """첫 줄 pr 0, 계속 줄 pr_cont(왼쪽 여백=indent)."""
+# ---- 자연 줄바꿈 문단(한 문단에 이어 쓰고 한글이 줄을 넘긴다) ----
+_orig_eqw = B.eqw
+
+
+def tw(s):
+    """한글 렌더 실측 보정(1.pdf 회귀: 한글 863, 단어 사이 530, 숫자 508, 기호 469 + 3% 여유)."""
+    w = 0
+    for c in s:
+        o = ord(c)
+        if 0xAC00 <= o <= 0xD7A3 or 0x3130 <= o <= 0x318F:
+            w += 863
+        elif c == ' ':
+            w += 530
+        elif c.isdigit():
+            w += 508
+        elif 0x2460 <= o <= 0x2473:
+            w += 1000
+        elif c.isascii() and c.isalpha():
+            w += 560
+        else:
+            w += 469
+    return int(w * 1.03)
+
+
+def eqw(script):
+    base = _orig_eqw(script)
+    if re.fullmatch(r'[A-Za-z0-9\-\+\.]{1,3}', script):
+        return base                  # 단순 수식은 실측과 일치
+    return int(base * 0.88)          # 복잡 수식은 과대추정 경향
+
+
+B.tw = tw
+B.eqw = eqw
+B.LINE_W = 30100
+LIM = 29200          # 단서·배점을 같은 줄에 이어 쓸 수 있는지 판정하는 폭(여유 3%)
+
+
+def flow_items2(items, width=None, first_indent=0):
+    """build.flow_items 와 동일 로직, 단어 사이 공백 폭만 실측값(tw(' '))으로."""
+    width = width or B.LINE_W
+    sp = tw(' ')
+    words, cur, cur_w = [], [], 0
+    for k, v in items:
+        if k in ('t', 'u'):
+            for ch in re.split(r'( )', v):
+                if ch == ' ':
+                    words.append((cur, cur_w, True)); cur, cur_w = [], 0
+                elif ch:
+                    cur.append((k, ch)); cur_w += tw(ch.replace(MARK, ''))
+        elif k == 'eq':
+            cur.append((k, v)); cur_w += eqw(v) + 112
+        elif k == 'raw':
+            cur.append((k, v)); cur_w += 4000 if '<hp:tab' in v else 0
+    words.append((cur, cur_w, False))
+    lines, curline, curx, curh, line_no = [], [], 0, 1000, 0
+    for w_items, w_w, has_space in words:
+        if not w_items:
+            continue
+        limit = width - (first_indent if line_no == 0 else 0)
+        if curx > 0 and curx + w_w > limit:
+            lines.append((curline, curh)); curline, curx, curh = [], 0, 1000; line_no += 1
+        curline = curline + w_items
+        curx += w_w
+        for k, v in w_items:
+            if k == 'eq':
+                curh = max(curh, B.eq_metrics(v)[1])
+        if has_space:
+            curline.append(('t', ' ')); curx += sp
+    if curline:
+        lines.append((curline, curh))
+    return lines or [([], 1000)]
+
+
+B.flow_items = flow_items2
+
+
+def _plen(items):
+    n = 0
+    for k, v in items:
+        if k in ('t', 'u'):
+            n += len(v.replace(MARK, ''))
+        elif k == 'eq':
+            n += 8
+        elif k == 'raw':
+            n += 8 * max(1, v.count('<hp:tab'))
+    return n
+
+
+def natural_para(items, pr='0', prefix_run='', first_indent=0, width=None, hang=0, horz=None):
+    """한 <hp:p> 에 전체를 이어 쓰고, lineseg 는 추정 줄 수만큼(textpos=문자수, 수식=8). 줄바꿈은 한글이 자연스럽게."""
     if isinstance(items, str):
         items = parse_mix(items)
-    if label:
-        items = [('t', label)] + items
-    lines = B.flow_items(items, width=width - indent)
-    ps, tot = [], 0
-    for i, (li, h) in enumerate(lines):
-        ps.append(B.para(runs_xml(li), pr=('0' if i == 0 else pr_cont), vertsize=h))
-        tot += B.pitch(h)
-    return ps, tot
+    width = width or B.LINE_W
+    lines = B.flow_items(items, width=width - hang, first_indent=(first_indent if not hang else -hang + first_indent))
+    flat = [it for li, _ in lines for it in li]
+    runs = prefix_run + runs_xml(flat)
+    segs, vp, tp = [], 0, (8 if prefix_run else 0)
+    horz = horz or B.COL_W
+    for li, h in lines:
+        segs.append(f'<hp:lineseg textpos="{tp}" vertpos="{vp}" vertsize="{h}" textheight="{h}" baseline="{int(h * 0.85)}" '
+                    f'spacing="600" horzpos="0" horzsize="{horz}" flags="393216"/>')
+        vp += B.pitch(h)
+        tp += _plen(li)
+    xml = (f'<hp:p id="2147483648" paraPrIDRef="{pr}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
+           f'{runs}<hp:linesegarray>{"".join(segs)}</hp:linesegarray></hp:p>')
+    return xml, vp
+
+
+def _lastw(items, first_indent):
+    lines = B.flow_items(items, width=B.LINE_W, first_indent=first_indent)
+    w = sum(B.item_w([x]) for x in lines[-1][0])
+    if len(lines) == 1:
+        w += first_indent
+    return w, len(lines)
+
+
+def split_tail(s):
+    m = re.search(r'\s*(\(단,.*\))?\s*(\[\$[\d.]+\$점\])\s*$', s)
+    if not m:
+        return s, '', ''
+    return s[:m.start()], (m.group(1) or ''), m.group(2)
 
 
 def endnote_xml2(q, num, imgmap=None):
     inst = B.IDS.instid()
     paras = []
-    vp = 0
     head = (f'<hp:run charPrIDRef="9"><hp:ctrl><hp:autoNum num="{num}" numType="ENDNOTE"><hp:autoNumFormat type="DIGIT" '
             f'userChar="" prefixChar="" suffixChar="." supscript="0"/></hp:autoNum></hp:ctrl></hp:run>'
             f'<hp:run charPrIDRef="1"><hp:t> [정답] </hp:t></hp:run><hp:run charPrIDRef="12"><hp:t>{q["ans"]}</hp:t></hp:run>')
     paras.append(f'<hp:p id="2147483648" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{head}'
-                 f'{B.lineseg(vp, 1200)}</hp:p>')
-    vp += B.pitch(1200)
+                 f'{B.lineseg(0, 1200)}</hp:p>')
     for line in q['sol']:
         if isinstance(line, dict):
             pp, ph = B.pic_para(line['fig'], imgmap[line['fig']])
             paras.append(pp)
-            vp += B.pitch(ph)
             continue
         if line.startswith('§'):
-            items = parse_mix(line[1:])
-            lines = B.flow_items(items, width=B.LINE_W - H1_W)
-            for i, (li, h) in enumerate(lines):
-                paras.append(f'<hp:p id="0" paraPrIDRef="{"0" if i == 0 else PR_H1}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
-                             f'{runs_xml(li)}{B.lineseg(vp, h)}</hp:p>')
-                vp += B.pitch(h)
-            continue
-        for li, h in B.flow_items(parse_mix(line), width=B.LINE_W):
-            paras.append(f'<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
-                         f'{runs_xml(li)}{B.lineseg(vp, h)}</hp:p>')
-            vp += B.pitch(h)
+            x, _ = natural_para(parse_mix(line[1:]), pr=PR_H1, hang=H1_W)
+        else:
+            x, _ = natural_para(parse_mix(line))
+        paras.append(x.replace('id="2147483648"', 'id="0"', 1))
     xml = (f'<hp:ctrl><hp:endNote number="{num}" suffixChar="46" instId="{inst}"><hp:subList id="" textDirection="HORIZONTAL" '
            f'lineWrap="BREAK" vertAlign="TOP" linkListIDRef="0" linkListNextIDRef="0" textWidth="0" textHeight="0" '
            f'hasTextRef="0" hasNumRef="0">{"".join(paras)}</hp:subList></hp:endNote></hp:ctrl>')
@@ -128,19 +226,16 @@ def bogi_box_hang(items):
     b = xml.index('</hp:p>', m3) + len('</hp:p>')
     ps, th = [], 0
     for lab, s in zip(['ㄱ. ', 'ㄴ. ', 'ㄷ. ', 'ㄹ. '], items):
-        its = [('t', lab)] + parse_mix(s)
-        lines = B.flow_items(its, width=27800 - H1_W)
-        for i, (li, h) in enumerate(lines):
-            ps.append(f'<hp:p id="2147483648" paraPrIDRef="{"0" if i == 0 else PR_H1}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
-                      f'{runs_xml(li)}{B.lineseg(0, h, 27800)}</hp:p>')
-            th += B.pitch(h)
+        x, h = natural_para([('t', lab)] + parse_mix(s), pr=PR_H1, hang=H1_W, width=26600, horz=27800)
+        ps.append(x)
+        th += h
     return xml[:a] + ''.join(ps) + xml[b:], th
 
 
-def rect_box(plines, width=29437):
-    """plines: [(litems, h, pr)] — 조건틀(hp:rect) clone, 높이는 줄 피치 합 + 여백."""
-    inner = sum(B.pitch(h) for _, h, _ in plines)
-    ps = [B.para(runs_xml(li), pr=pr, vertsize=h, horz=width - 1700) for li, h, pr in plines]
+def rect_box(paras, width=29437):
+    """paras: [(xml, h)] — 조건틀(hp:rect) clone, 높이는 줄 피치 합 + 여백(보수적 추정)."""
+    inner = sum(h for _, h in paras)
+    ps = [x for x, _ in paras]
     height = max(inner + 1700 + 1418, 4000)
     rid, iid, zid = B.IDS.picid(), B.IDS.instid(), B.IDS.zo()
     head = B.JOGEON_HEAD.replace('id="1159475994"', f'id="{rid}"', 1)
@@ -162,22 +257,15 @@ def rect_box(plines, width=29437):
 
 
 def jogeon_hang(items):
-    W = 29437 - 3400
-    pl = []
-    for lab, s in zip(B.JOGEON_LABELS, items):
-        its = [('t', lab)] + parse_mix(s)
-        for i, (li, h) in enumerate(B.flow_items(its, width=W - H2_W)):
-            pl.append((li, h, '0' if i == 0 else PR_H2))
-    return rect_box(pl)
+    W = 29437 - 3400 - 1500
+    ps = [natural_para([('t', lab)] + parse_mix(s), pr=PR_H2, hang=H2_W, width=W, horz=29437 - 1700)
+          for lab, s in zip(B.JOGEON_LABELS, items)]
+    return rect_box(ps)
 
 
 def plain_flow_box(texts):
-    W = 29437 - 3400
-    pl = []
-    for t in texts:
-        for li, h in B.flow_items(parse_mix(t), width=W):
-            pl.append((li, h, '0'))
-    return rect_box(pl)
+    W = 29437 - 3400 - 1500
+    return rect_box([natural_para(parse_mix(t), width=W, horz=29437 - 1700) for t in texts])
 
 
 # ---- 조립제법틀(양식지 clone) / 표 ----
@@ -298,16 +386,52 @@ def to_items(s):
     return parse_mix(s)
 
 
-def add_paras(Bl, text, first_prefix=None):
+def add_paras(Bl, text, first_prefix=None, mode=None):
+    """문단 리스트를 자연 줄바꿈으로 쓰고, 마지막 문단의 (단서조항+배점)은 양식지 규칙대로 배치한다.
+    규칙: 한 줄에 다 들어가면 이어서 / 단서는 들어가고 배점만 넘치면 배점만 우측정렬 /
+          단서까지 넘치고 단서+배점이 2줄 이내면 엔터 후 우측정렬 / 2줄을 넘으면 엔터 없이 이어서."""
     texts = text if isinstance(text, list) else [text]
     for i, t in enumerate(texts):
-        items = to_items(t)
-        if i == 0 and first_prefix:
-            ps, h = B.flow_paras(items, width=B.LINE_W, first_indent=1300, prefix_run=first_prefix)
-        else:
-            ps, h = B.flow_paras(items, width=B.LINE_W)
-        Bl.paras += ps
-        Bl.h += h
+        last = (i == len(texts) - 1)
+        fi = 1300 if (i == 0 and first_prefix) else 0
+        pre = first_prefix if (i == 0 and first_prefix) else ''
+        body, dan, sc = split_tail(t) if last else (t, '', '')
+        right = None
+        if sc and mode == 'right':
+            body = body + (' ' + dan if dan else ''); right = sc               # 실측: 배점만 다음 줄로 넘침
+        elif sc and mode == 'enter':
+            right = dan + ' ' + sc if dan else sc                              # 실측: 단서가 줄을 걸쳐 넘어감
+        elif sc:
+            bit = to_items(body)
+            lw, _ = _lastw(bit, fi)
+            wd = B.item_w(parse_mix(dan)) if dan else 0
+            ws = B.item_w(parse_mix(sc))
+            sp = tw(' ')
+            tail_total = wd + sp + ws
+            first_w = B.item_w(parse_mix(dan.split(' ')[0])) if dan else ws
+            if lw + sp + wd + (sp if dan else 0) + ws <= LIM:
+                body = body + ' ' + (dan + ' ' if dan else '') + sc            # 한 줄에 이어서
+            elif not dan or lw + sp + wd <= LIM:
+                if dan:
+                    body = body + ' ' + dan
+                right = sc                                                     # 배점만 넘침 -> 배점만 우측정렬
+            elif LIM - lw < first_w + sp:                                      # 단서가 새 줄에서 시작
+                if tail_total <= LIM:
+                    body = body + ' ' + dan + ' ' + sc                         # 새 줄 한 줄이면 그대로 이어서
+                elif tail_total <= 2 * LIM:
+                    right = dan + ' ' + sc
+                else:
+                    body = body + ' ' + dan + ' ' + sc
+            elif tail_total <= 2 * LIM:
+                right = dan + ' ' + sc                                         # 단서가 줄을 걸쳐 넘어감 -> 엔터 후 우측정렬
+            else:
+                body = body + ' ' + dan + ' ' + sc                             # 2줄 초과면 엔터 없이 이어서
+        x, h = natural_para(to_items(body), prefix_run=pre, first_indent=fi)
+        Bl.paras.append(x); Bl.h += h
+        if right:
+            its = parse_mix(right)
+            x, h = natural_para(its, pr='2')
+            Bl.paras.append(x); Bl.h += h
 
 
 def blank(Bl):
@@ -325,11 +449,7 @@ def mc_block(q, num, imgmap):
     Bl = B.Block()
     en, w = B.endnote_xml(q, num, imgmap)
     Bl.warns += [f'Q{q["id"]}: {x}' for x in w]
-    add_paras(Bl, q['text'], f'<hp:run charPrIDRef="1">{en}</hp:run>')
-    if q.get('text_right'):
-        its = parse_mix(q['text_right'])
-        Bl.paras.append(B.para(runs_xml(its), pr='2', vertsize=B.item_h(its)))
-        Bl.h += B.PITCH_BLANK
+    add_paras(Bl, q['text'], f'<hp:run charPrIDRef="1">{en}</hp:run>', q.get('tail'))
     blank(Bl)
     if q.get('fig'):
         pp, h = B.pic_para(q['fig'], imgmap[q['fig']])
@@ -339,8 +459,8 @@ def mc_block(q, num, imgmap):
         tp, th = (jorip9() if q.get('jorip') else table15())
         Bl.paras.append(tp); Bl.h += th
         blank(Bl)
-    if q.get('text2'):
-        add_paras(Bl, q['text2'])
+    if q.get('text2') and not q.get('box_first'):
+        add_paras(Bl, q['text2'], None, q.get('tail'))
         blank(Bl)
     if q.get('pbox'):
         bx, bh = plain_flow_box(q['pbox'])
@@ -353,6 +473,9 @@ def mc_block(q, num, imgmap):
     if q.get('jogeon'):
         jx, jh = jogeon_hang(q['jogeon_items'])
         Bl.paras.append(jx); Bl.h += jh + 600
+        blank(Bl)
+    if q.get('text2') and q.get('box_first'):
+        add_paras(Bl, q['text2'], None, q.get('tail'))
         blank(Bl)
     if q['layout'] == 'table12':
         ps, hs = table_choices(q['table'])
@@ -396,7 +519,8 @@ def post_patch(path):
     assert '<hc:left value="0"' in pm
     ps = ''
     for pid, w in (('4', H1_W), ('5', H2_W)):
-        ps += pm.replace('id="0"', f'id="{pid}"', 1).replace('<hc:left value="0"', f'<hc:left value="{w}"', 1)
+        ps += (pm.replace('id="0"', f'id="{pid}"', 1).replace('<hc:left value="0"', f'<hc:left value="{w}"')
+               .replace('<hc:intent value="0"', f'<hc:intent value="-{w}"'))
     assert '<hh:paraProperties itemCnt="4">' in h
     h = h.replace('</hh:paraProperties>', ps + '</hh:paraProperties>', 1)
     h = h.replace('<hh:paraProperties itemCnt="4">', '<hh:paraProperties itemCnt="6">', 1)
