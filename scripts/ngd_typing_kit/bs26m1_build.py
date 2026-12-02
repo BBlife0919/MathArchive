@@ -168,6 +168,12 @@ def natural_para(items, pr='0', prefix_run='', first_indent=0, width=None, hang=
                     f'spacing="600" horzpos="0" horzsize="{horz}" flags="393216"/>')
         vp += B.pitch(h)
         tp += _plen(li)
+    if '<hp:endNote' in prefix_run:
+        # 미주(문항번호)가 있는 문제 문단: 첫 줄 시작 위치가 8이거나 줄 정보가 여러 개면 한글에서 번호가 안 보인다.
+        # 기존 완성본과 동일하게 줄 정보 1개·textpos=0 으로 쓴다(줄바꿈은 한글이 계산).
+        hmax = max((h for _, h in lines), default=1125)
+        segs = [f'<hp:lineseg textpos="0" vertpos="0" vertsize="{hmax}" textheight="{hmax}" baseline="{int(hmax * 0.85)}" '
+                f'spacing="600" horzpos="0" horzsize="{horz}" flags="393216"/>']
     xml = (f'<hp:p id="2147483648" paraPrIDRef="{pr}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
            f'{runs}<hp:linesegarray>{"".join(segs)}</hp:linesegarray></hp:p>')
     return xml, vp
