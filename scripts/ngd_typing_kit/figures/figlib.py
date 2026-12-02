@@ -99,6 +99,16 @@ class Fig:
         self.ax.annotate(text, xy=p, xytext=(dx, dy), textcoords="offset points",
                          ha=ha, va=va, fontsize=fs or FS, fontstyle=style, fontweight=weight, zorder=6)
 
+    def lab_arrow(self, text, target, label_xy, rad=0.25, italic=False, fs=None, lw=0.6, shrink_b=1.0):
+        """라벨을 대상 곁에 둘 수 없을 때(작도기준 보강 2026-12-03): 라벨을 label_xy(데이터 좌표)에 두고
+        대상(target, 데이터 좌표)까지 '살짝 휜 곡선 화살표'로 잇는다. 화살표는 글자 바로 옆에서 출발해 대상을 정확히 가리킨다.
+        shrink_b: 화살촉이 대상에서 떨어지는 pt(점이면 점 반지름+0.8, 선·호면 0~1)."""
+        style = "italic" if italic else "normal"
+        self.ax.annotate(text, xy=target, xytext=label_xy, textcoords="data", ha="center", va="center",
+                         fontsize=fs or FS, fontstyle=style, zorder=6,
+                         arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", lw=lw, color="k",
+                                         connectionstyle=f"arc3,rad={rad}", shrinkA=4.0, shrinkB=shrink_b))
+
     def name_pt(self, text, p, dx, dy, **kw):
         """점 이름(대문자)."""
         self.lab(text, p, dx, dy, **kw)
