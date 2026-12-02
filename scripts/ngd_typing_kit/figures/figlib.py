@@ -10,12 +10,15 @@
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, Arc, Polygon, Wedge
+from matplotlib.patches import Circle, Arc, Polygon, Wedge, PathPatch
+from matplotlib.textpath import TextPath
+from matplotlib.font_manager import FontProperties, fontManager
+from matplotlib.transforms import Affine2D, ScaledTranslation
 import numpy as np
 import os, json
 
 plt.rcParams["font.family"] = "STIXGeneral"
-plt.rcParams["mathtext.fontset"] = "stix"
+plt.rcParams["mathtext.fontset"] = "cm"
 plt.rcParams["axes.unicode_minus"] = False
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "png")
@@ -25,6 +28,16 @@ FS = 9.5          # 라벨 기본 글자크기(pt)
 LW = 1.0          # 실선 굵기
 LW_D = 0.7        # 점선 굵기
 DPI = 600
+
+# 좌표평면·그래프 그림 규칙(/타이핑 2026-09-28 확정): HYhwpEQ 폰트 고정, 숫자·변수 이탤릭/점 이름 로만체.
+# HYHWPEQ.ttf는 이탤릭 자체(faux)가 없어 TextPath+skew로 합성 이탤릭을 만든다(lab()의 STIXGeneral mathtext와는 별개 경로).
+HY_FONT_PATH = "/Applications/Hancom Office HWP.app/Contents/Resources/Hnc/Shared/TTF/Install/HYHWPEQ.TTF"
+HY_ITALIC_DEG = 12
+if os.path.exists(HY_FONT_PATH):
+    fontManager.addfont(HY_FONT_PATH)
+    HYFP = FontProperties(fname=HY_FONT_PATH)
+else:
+    HYFP = None
 
 
 def P(x, y):
@@ -108,6 +121,74 @@ class Fig:
                          fontsize=fs or FS, fontstyle=style, zorder=6,
                          arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", lw=lw, color="k",
                                          connectionstyle=f"arc3,rad={rad}", shrinkA=4.0, shrinkB=shrink_b))
+
+    # ---- HYhwpEQ 라벨(좌표평면·그래프 그림 규칙, /타이핑 2026-09-28) ----
+    def _hy_textpath(self, text, fs, italic):
+        tp = TextPath((0, 0), text, size=fs, prop=HYFP)
+        if italic:
+            tp = tp.transformed(Affine2D().skew_deg(HY_ITALIC_DEG, 0))
+        return tp
+
+    def hy_width(self, text, fs=None, italic=False):
+        """HYhwpEQ 렌더 폭(pt)."""
+        return self._hy_textpath(text, fs or FS, italic).get_extents().x1
+
+    def hytext(self, text, p, dx=0, dy=0, ha="center", va="center", fs=None, italic=False, color="k", zorder=6):
+        """HYhwpEQ 폰트로 직접 그리는 라벨(숫자·변수 이탤릭 지원). p: 데이터 좌표, dx/dy: pt 오프셋.
+        점 이름(P, Q, O 등)은 italic=False(로만체), 변수·숫자는 italic=True로 호출한다."""
+        fs = fs or FS
+        tp = self._hy_textpath(text, fs, italic)
+        bb = tp.get_extents()
+        sx = {"left": -bb.x0, "right": -bb.x1}.get(ha, -(bb.x0 + bb.x1) / 2.0)
+        sy = {"bottom": -bb.y0, "top": -bb.y1, "baseline": 0}.get(va, -(bb.y0 + bb.y1) / 2.0)
+        tp2 = tp.transformed(Affine2D().translate(sx, sy))
+        trans = (Affine2D().translate(dx, dy).scale(self.fig.dpi / 72.0)
+                 + ScaledTranslation(p[0], p[1], self.ax.transData))
+        self.ax.add_patch(PathPatch(tp2, transform=trans, facecolor=color, edgecolor="none", lw=0, zorder=zorder))
+        return bb.width
+
+    def hyrun(self, parts, p, dx=0, dy=0, ha="left", va="baseline", fs=None, color="k", zorder=6, gap=0.6):
+        """여러 조각을 이어붙여 하나의 식으로 그린다(왼쪽부터 순서대로 배치).
+        parts: [(text, italic), ...] 리스트. gap: 조각 사이 여백(pt). p+dx,dy가 첫 글자 기준(ha='left')."""
+        fs = fs or FS
+        widths = [self.hy_width(t, fs, it) for t, it in parts]
+        total = sum(widths) + gap * (len(parts) - 1)
+        if ha == "center":
+            start = dx - total / 2.0
+        elif ha == "right":
+            start = dx - total
+        else:
+            start = dx
+        cur = start
+        for (t, it), w in zip(parts, widths):
+            self.hytext(t, p, cur, dy, ha="left", va=va, fs=fs, italic=it, color=color, zorder=zorder)
+            cur += w + gap
+        return total
+
+    def hy_sqrt(self, p, dx, dy, w, fs=None, lw=LW, color="k"):
+        """근호(HYHWPEQ에 √ 글리프가 없어 직접 그린다). p+dx,dy: 근호 왼쪽 끝(체크 시작점) 기준(pt 오프셋, dy=내용 베이스라인).
+        w: 내용 폭(pt, hy_width로 측정). 반환값: 내용을 그릴 x시작 오프셋(dx에 더할 pt)."""
+        fs = fs or FS
+        h = fs * 0.78          # 근호 높이(pt)
+        tick = fs * 0.30       # 체크(하강~상승) 가로 폭
+        lead = fs * 0.18       # 체크 뒤~내용 시작 사이 여백
+        x0, y0 = dx, dy
+        pts_pt = [
+            (x0, y0 + h * 0.30),
+            (x0 + tick * 0.45, y0 - h * 0.05),
+            (x0 + tick, y0 + h),
+            (x0 + tick + lead + w + fs * 0.12, y0 + h),
+        ]
+        trans = (Affine2D().scale(self.fig.dpi / 72.0)
+                 + ScaledTranslation(p[0], p[1], self.ax.transData))
+        xs = [pt[0] for pt in pts_pt]
+        ys = [pt[1] for pt in pts_pt]
+        # 화면(포인트) 좌표를 데이터 좌표로 역변환해 seg()와 동일한 스타일로 그린다.
+        disp = trans.transform(np.array(pts_pt))
+        data = self.ax.transData.inverted().transform(disp)
+        self.ax.plot(data[:, 0], data[:, 1], color=color, lw=lw, solid_capstyle="round",
+                     solid_joinstyle="round", zorder=3)
+        return tick + lead
 
     def name_pt(self, text, p, dx, dy, **kw):
         """점 이름(대문자)."""
@@ -227,7 +308,67 @@ class Fig:
                      ha="center", va="center", fontweight="bold", zorder=4)
 
     # ---- 저장 ----
+    def check_layout(self, pad_pt=0.6, far_pt=6.0):
+        """라벨 겹침·잘림 자동 점검(경고만 출력). 글자가 그림 선/다른 글자와 겹치거나 그림 밖으로 잘리면 목록으로 알려준다."""
+        self.fig.canvas.draw()
+        r = self.fig.canvas.get_renderer()
+        k = self.fig.dpi / 72.0
+        pad = pad_pt * k
+        fb = self.fig.bbox
+        texts = []
+        far = []
+        for t in self.ax.texts:
+            if not t.get_text().strip():
+                continue
+            col = matplotlib.colors.to_hex(t.get_color()).lower()
+            if col not in ("#000000",):          # NGD 마크(회색) 등은 제외
+                continue
+            bb = matplotlib.text.Text.get_window_extent(t, r)   # 화살표 제외한 글자 상자
+            texts.append((t.get_text(), bb))
+            if getattr(t, "arrow_patch", None) is None and hasattr(t, "xy") and t.get_text() not in ("$x$", "$y$"):
+                ax_, ay_ = self.ax.transData.transform(t.xy)
+                gx = max(bb.x0 - ax_, 0, ax_ - bb.x1); gy = max(bb.y0 - ay_, 0, ay_ - bb.y1)
+                far.append((t.get_text(), float(np.hypot(gx, gy)) / k))
+        pts = []
+        for ln in self.ax.lines:
+            xy = ln.get_xydata()
+            if len(xy) < 2:
+                continue
+            d = self.ax.transData.transform(xy)
+            for a, b in zip(d[:-1], d[1:]):
+                n = max(2, int(np.hypot(*(b - a)) / 2))
+                pts.append(np.linspace(a, b, n))
+        for pa in self.ax.patches:
+            try:
+                path = pa.get_path().transformed(pa.get_transform())
+                v = path.interpolated(30).vertices if hasattr(path, "interpolated") else path.vertices
+                if pa.get_fill() and pa.get_edgecolor()[3] == 0:
+                    continue
+                pts.append(v)
+            except Exception:
+                pass
+        P_ = np.vstack(pts) if pts else np.zeros((0, 2))
+        warns = []
+        for i, (tx, bb) in enumerate(texts):
+            if bb.x0 < fb.x0 - 1 or bb.y0 < fb.y0 - 1 or bb.x1 > fb.x1 + 1 or bb.y1 > fb.y1 + 1:
+                warns.append(f"잘림: {tx}")
+            inner = (bb.x0 + pad, bb.y0 + pad, bb.x1 - pad, bb.y1 - pad)
+            if len(P_):
+                hit = ((P_[:, 0] > inner[0]) & (P_[:, 0] < inner[2]) & (P_[:, 1] > inner[1]) & (P_[:, 1] < inner[3])).sum()
+                if hit > 0:
+                    warns.append(f"선과 겹침: {tx}")
+            for tx2, bb2 in texts[i + 1:]:
+                if bb.x0 < bb2.x1 - pad and bb2.x0 < bb.x1 - pad and bb.y0 < bb2.y1 - pad and bb2.y0 < bb.y1 - pad:
+                    warns.append(f"글자끼리 겹침: {tx} / {tx2}")
+        if warns:
+            print(f"  ⚠ [{self.name}] " + " | ".join(warns))
+        farw = [f"{tx}({g:.0f}pt)" for tx, g in far if g > far_pt]
+        if farw:
+            print(f"  ℹ [{self.name}] 대상에서 멀다(곡선 화살표 검토): " + ", ".join(farw))
+        return warns
+
     def save(self):
+        self.check_layout()
         path = os.path.join(OUT, f"{self.name}.png")
         self.fig.savefig(path, dpi=DPI, transparent=False, facecolor="white")
         plt.close(self.fig)
