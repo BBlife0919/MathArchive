@@ -16,7 +16,9 @@ functools.lru_cache 로도 한 번 더 캐싱한다.
 from __future__ import annotations
 
 import json
+import os
 import re
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock, Thread
@@ -24,6 +26,10 @@ from threading import Lock, Thread
 import numpy as np
 
 _INDEX_DIR = Path(__file__).resolve().parents[3] / "output" / "similarity_index"
+_INDEX_FILES = ("meta.jsonl", "embeddings.npy")  # available()이 embeddings.npy
+# 존재만으로 판단하므로, 이 파일을 항상 마지막에 받아야 한다 — meta.jsonl
+# 다운로드가 중간에 실패해도 embeddings.npy는 아직 없어 available()이
+# False를 유지하고, 다음 기동 때 둘 다 처음부터 다시 받는다.
 
 _lock = Lock()
 _state: dict | None = None
@@ -62,16 +68,59 @@ def available() -> bool:
     return (_INDEX_DIR / "embeddings.npy").exists()
 
 
+def _download_index() -> bool:
+    """R2(공개 버킷)에서 인덱스 파일을 받아온다.
+
+    인덱스는 git/Docker 빌드에 포함되지 않는다(.dockerignore 의 output/*
+    제외 — images/ 처럼 대용량이라 저장소에 안 올림). 운영 서버의 이 파일은
+    예전에 누군가 수동으로 올려둔 것이었는데, Render 무료 플랜은 영구
+    디스크가 없어 컨테이너가 재배포될 때마다 그렇게 올려둔 파일이 통째로
+    사라진다(2026-12-03 "유사문항이 안 된다" 로 발견). 재배포에도 살아남게
+    images 와 동일한 방식(R2)으로 호스팅하고 기동 시 자동으로 받아온다."""
+    base_url = os.environ.get("R2_PUBLIC_URL", "").rstrip("/")
+    if not base_url:
+        return False
+    try:
+        _INDEX_DIR.mkdir(parents=True, exist_ok=True)
+        for name in _INDEX_FILES:
+            dest = _INDEX_DIR / name
+            if dest.exists():
+                continue
+            tmp = dest.with_name(dest.name + ".part")
+            # Cloudflare 가 urllib 기본 User-Agent("Python-urllib/...")를
+            # 봇으로 차단해 403을 준다 — 브라우저처럼 보이는 UA로 우회.
+            req = urllib.request.Request(
+                f"{base_url}/similarity_index/{name}",
+                headers={"User-Agent": "Mozilla/5.0"},
+            )
+            with urllib.request.urlopen(req, timeout=120) as resp, tmp.open("wb") as f:
+                while True:
+                    chunk = resp.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    f.write(chunk)
+            tmp.rename(dest)
+        return True
+    except Exception:
+        return False
+
+
 def warm_async() -> None:
-    """서버 기동 시 백그라운드 스레드에서 미리 로드해둔다.
+    """서버 기동 시 백그라운드 스레드에서 (필요하면 R2 에서 받아온 뒤) 미리
+    로드해둔다.
 
     256MB 임베딩 + 43MB 메타데이터를 파싱하는 데 ~1.2초 걸린다 — 첫 요청이
     올 때 느긋하게 로드하면 그 1.2초를 사용자가 "유사" 버튼 클릭 후 그대로
     체감한다(2026-10-26 "누르자마자 바로 뜨게" 피드백). 서버가 떠 있는 동안
     미리 끝내두면 실제 클릭은 거의 항상 캐시/벡터화 경로만 탄다."""
-    if not available():
-        return
-    Thread(target=_load, daemon=True).start()
+
+    def _bootstrap() -> None:
+        if not available():
+            if not _download_index():
+                return
+        _load()
+
+    Thread(target=_bootstrap, daemon=True).start()
 
 
 def _load() -> dict:
