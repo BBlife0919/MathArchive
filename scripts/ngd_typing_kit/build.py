@@ -39,8 +39,15 @@ _KW = {'DEG': 800, 'angle': 800, 'ANGLE': 800, 'triangle': 900, 'TRIANGLE': 900,
        'prime': 250, 'sin': 1300, 'cos': 1350, 'tan': 1350, 'cdot': 400, 'div': 1050, 'nabla': 800,
        'THEREFORE': 1000, 'BECAUSE': 1000, 'LEQ': 1174, 'GEQ': 1174, 'NEQ': 1174, 'CIRC': 900,
        'SUBSET': 1174, 'EMPTYSET': 900, 'CAP': 900, 'cap': 900, 'CUP': 900, 'cup': 900,
-       'IN': 900, 'SIM': 1000, 'TIMES': 1050, 'cot': 1350}
-_TOK = re.compile(r'\{|\}|\^|_|~|`|[A-Za-z]+|\d+\.?\d*|.', re.S)
+       'IN': 900, 'SIM': 1000, 'TIMES': 1050, 'cot': 1350, 'sum': 1300, 'prod': 1300,
+       'alpha': 640, 'beta': 640, 'gamma': 640, 'delta': 700, 'epsilon': 640, 'zeta': 560,
+       'eta': 640, 'theta': 700, 'iota': 380, 'kappa': 640, 'lambda': 640, 'mu': 750,
+       'nu': 640, 'xi': 500, 'omicron': 640, 'rho': 640, 'sigma': 640, 'tau': 500,
+       'upsilon': 640, 'phi': 700, 'chi': 640, 'psi': 700, 'omega': 800,
+       # 2026-12-03 추가: 한 글자씩 세면 과대추정되던 키워드(RARROW 6글자=5280 → 실측 ≈1250)
+       'RARROW': 1250, 'LARROW': 1250, 'LRARROW': 1500, 'in': 900, 'notin': 900, 'cdots': 1000}
+# 'it'+변수(ita, itb, itx …)는 it(0폭)+변수로 쪼갠다
+_TOK = re.compile(r'\{|\}|\^|_|~|`|it(?=[a-z])|[A-Za-z]+|\d+\.?\d*|.', re.S)
 
 
 def _parse(tokens, i=0, until_close=False):
@@ -187,6 +194,10 @@ def parse_mix(s):
                     items.append(('t', sub))
     return items
 
+
+# 2026-10-20 새 양식지의 저작권 표 제작자 문구(골격 clone 후 치환)
+CREATOR_OLD = '(2) 제작자 : by N.G.D 수학적 실험 (daum cafe)'
+CREATOR_NEW = '(2) 제작자 : [NGD] 전국단위기출해설팀 (네이버카페 https://cafe.naver.com/ngdmath)'
 
 class Ids:
     def __init__(self):
@@ -393,7 +404,7 @@ def blank(cb=0, cp='1'):
 
 
 # ------------------------------------------------------------------ 해설(끝노트)
-def endnote_xml(q, num):
+def endnote_xml(q, num, imgmap=None):
     inst = IDS.instid()
     paras = []
     vp = 0
@@ -421,6 +432,11 @@ def endnote_xml(q, num):
     if 1400 + aw > LINE_W:
         warns.append(f'정답줄 폭 초과 추정 {1400 + aw}')
     for line in q['sol']:
+        if isinstance(line, dict):   # {'fig': 이름} = 해설 속 그림(가운데 정렬 한 문단)
+            pp, ph = pic_para(line['fig'], imgmap[line['fig']])
+            paras.append(pp)
+            vp += pitch(ph)
+            continue
         items = parse_mix(line)
         for litems, h in flow_items(items, width=LINE_W):
             paras.append(f'<hp:p id="0" paraPrIDRef="0" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">'
@@ -647,11 +663,11 @@ class Block:
 def build_block(q, num, imgmap):
     B = Block()
     # 서술형 라벨
-    if q['kind'] == 'sub':
+    if q['kind'] == 'sub' and not q.get('no_sub_label'):
         B.paras.append(para(runs_xml([('t', f'[서술형 {q["no"]}]')])))
         B.h += PITCH_BLANK
     # 문제 본문
-    en, w = endnote_xml(q, num)
+    en, w = endnote_xml(q, num, imgmap)
     B.warns += [f'Q{q["id"]}: {x}' for x in w]
     texts = q['text'] if isinstance(q['text'], list) else [q['text']]   # 리스트면 원소마다 별도 문단(소문항 줄 등)
     items = parse_mix(texts[0])
@@ -695,6 +711,12 @@ def build_block(q, num, imgmap):
             text2_paras, text2_h = flow_paras(t2, width=LINE_W)
             B.paras += text2_paras
             B.h += text2_h
+        B.paras.append(blank())
+        B.h += PITCH_BLANK
+    if q.get('box_late'):   # text2 뒤에 오는 보기박스(조건틀 → 문장 → 보기 순서용)
+        bx, bh = bogi_box(q['box_late'])
+        B.paras.append(bx)
+        B.h += bh + 1926 + 1100
         B.paras.append(blank())
         B.h += PITCH_BLANK
     if q['kind'] == 'mc' and not q.get('img_choices'):
@@ -794,6 +816,9 @@ def build():
     for q in Q:
         if q.get('fig'):
             figs.append(q['fig'])
+        for line in q.get('sol', []):
+            if isinstance(line, dict) and line['fig'] not in figs:
+                figs.append(line['fig'])
     imgmap = {f: f'image{3 + i}' for i, f in enumerate(figs)}
     blocks = []
     warns = []
