@@ -131,21 +131,42 @@ def _load() -> dict:
         if _state is not None:
             return _state
         emb = np.load(_INDEX_DIR / "embeddings.npy")
-        meta = [json.loads(line) for line in
-                (_INDEX_DIR / "meta.jsonl").open(encoding="utf-8")]
-        by_key = {(m["file_source"], m["question_number"]): i
-                  for i, m in enumerate(meta)}
 
+        # meta.jsonl(문항당 6필드)을 전부 리스트로 모아뒀다가(raw_meta) 그걸
+        # derived 배열로 축약하는 방식은, 축약이 끝날 때까지 "원본 dict
+        # 18.6만개 + 축약 결과"가 동시에 메모리에 떠 있는 피크를 만든다
+        # (2026-12-03 메모리 초과로 운영 전체 크래시 — embeddings float16
+        # 전환만으로는 부족해서 로딩 자체를 한 줄씩 스트리밍으로 바꿈).
+        # 한 줄 읽고 바로 필요한 배열/캐시에만 흡수시켜, 그 줄의 dict는
+        # 다음 루프에서 바로 버려지게 한다. file_source/chapter는 같은
+        # 문자열이 문항마다(한 파일당 20문항 안팎) 반복되므로 캐시로
+        # 문자열 객체를 공유해 중복 보관을 막는다.
+        by_key: dict[tuple[str, int], int] = {}
         chapter_buckets: dict[str, list[int]] = {}
-        for i, m in enumerate(meta):
-            chapter_buckets.setdefault(m["chapter"], []).append(i)
+        meta: list[tuple[str, str, int]] = []
+        tag_masks: list[int] = []
+        diff_values: list[str] = []
+        _fs_cache: dict[str, str] = {}
+        _ch_cache: dict[str, str] = {}
+
+        with (_INDEX_DIR / "meta.jsonl").open(encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                m = json.loads(line)
+                fs = _fs_cache.setdefault(m["file_source"], m["file_source"])
+                chapter = _ch_cache.setdefault(m["chapter"], m["chapter"])
+                qn = m["question_number"]
+                by_key[(fs, qn)] = i
+                chapter_buckets.setdefault(chapter, []).append(i)
+                tag_masks.append(_mask_from_tags(m["tags"]))
+                diff_values.append(m["difficulty"])
+                meta.append((chapter, fs, qn))
+
         by_chapter = {c: np.array(idx, dtype=np.int64)
                       for c, idx in chapter_buckets.items()}
-
-        tag_mask = np.array([_mask_from_tags(m["tags"]) for m in meta], dtype=np.uint8)
-        diffs = sorted({m["difficulty"] for m in meta})
+        tag_mask = np.array(tag_masks, dtype=np.uint8)
+        diffs = sorted(set(diff_values))
         diff_to_code = {d: i for i, d in enumerate(diffs)}
-        diff_code = np.array([diff_to_code[m["difficulty"]] for m in meta], dtype=np.int16)
+        diff_code = np.array([diff_to_code[d] for d in diff_values], dtype=np.int16)
 
         _state = {
             "emb": emb, "meta": meta, "by_key": by_key, "by_chapter": by_chapter,
@@ -174,7 +195,7 @@ def _rank(st: dict, cand_idx: np.ndarray, vecs: np.ndarray, q_mask: int,
 def _similar_by_index(qi: int, limit: int) -> tuple[tuple[str, int, float], ...]:
     """인덱스에 있는 문항(가장 흔한 경로) — 결과가 불변이라 캐싱 가능."""
     st = _load()
-    chapter = st["meta"][qi]["chapter"]
+    chapter = st["meta"][qi][0]  # (chapter, file_source, question_number)
     cand_idx = st["by_chapter"].get(chapter)
     if cand_idx is None or cand_idx.size == 0:
         return ()
@@ -190,8 +211,8 @@ def _similar_by_index(qi: int, limit: int) -> tuple[tuple[str, int, float], ...]
     out = []
     for t in _rank(st, cand_idx, vecs, q_mask, q_diffc, limit):
         j = int(cand_idx[t])
-        m = st["meta"][j]
-        out.append((m["file_source"], m["question_number"], 0.0))
+        _, fs, qn = st["meta"][j]
+        out.append((fs, qn, 0.0))
     # 점수는 UI 에 안 쓰여서 0.0 으로 채운다(아래 _rank 가 이미 정렬 끝냄).
     return tuple(out)
 
@@ -211,8 +232,8 @@ def _similar_fallback(chapter: str, difficulty: str | None, question_text: str,
     out = []
     for t in _rank(st, cand_idx, vecs, q_mask, q_diffc, limit):
         j = int(cand_idx[t])
-        m = st["meta"][j]
-        out.append((m["file_source"], m["question_number"], 0.0))
+        _, fs, qn = st["meta"][j]
+        out.append((fs, qn, 0.0))
     return out
 
 

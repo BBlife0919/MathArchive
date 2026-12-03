@@ -80,7 +80,11 @@ def main() -> None:
                        batch_size=128)
     print(f"  임베딩 {len(texts):,}건 {time.time()-t0:.1f}초, 차원 {emb.shape}")
 
-    np.save(OUT_DIR / "embeddings.npy", emb.astype("float32"))
+    # float16 저장 — 운영 Render 메모리 한도 때문에(2026-12-03, 유사문항
+    # 기동 워밍업이 로그인까지 포함해 전체 크래시 유발) 절반으로 줄인다.
+    # 정규화된 벡터끼리의 내적(코사인 유사도) 오차는 실측 평균 1.7e-5,
+    # 최대 7.4e-5 수준이라 랭킹 품질에 영향 없음.
+    np.save(OUT_DIR / "embeddings.npy", emb.astype("float16"))
     with (OUT_DIR / "meta.jsonl").open("w", encoding="utf-8") as f:
         for m in meta:
             f.write(json.dumps(m, ensure_ascii=False) + "\n")

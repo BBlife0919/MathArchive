@@ -65,10 +65,13 @@ def main() -> None:
     print(f"{len(texts):,}건 임베딩중...")
     t0 = time.time()
     new_emb = model.encode(texts, show_progress_bar=True, normalize_embeddings=True,
-                           batch_size=128).astype("float32")
+                           batch_size=128).astype("float16")
     print(f"  임베딩 {time.time()-t0:.1f}초")
 
-    old_emb = np.load(emb_path)
+    # old_emb 가 float16 이 아니면(과거 float32로 생성된 인덱스) vstack이
+    # float32로 승격시켜버려 build_similarity_index.py의 float16 최적화가
+    # 조용히 되돌아간다 — 항상 float16으로 맞춘 뒤 이어붙인다.
+    old_emb = np.load(emb_path).astype("float16")
     combined_emb = np.vstack([old_emb, new_emb])
     np.save(emb_path, combined_emb)
 
