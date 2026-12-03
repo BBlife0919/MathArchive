@@ -15,17 +15,14 @@ from .routers import (
     admin, audit, auth, classes, clinic, exam, kakao, meta, questions, students,
     tests,
 )
-from .services import similarity_service
-
 app = FastAPI(title="MathDB API")
 
-
-@app.on_event("startup")
-def _warm_similarity_index() -> None:
-    # 유사문항 인덱스(256MB)를 백그라운드로 미리 로드 — 첫 클릭이 느려지는
-    # 문제를 서버 기동 중에 끝내둔다(backend/app/services/similarity_service.py
-    # warm_async() 참고).
-    similarity_service.warm_async()
+# 유사문항 인덱스(임베딩 287MB+메타 48MB) 서버기동 워밍업은 임시로 끈다.
+# R2 자동 다운로드(similarity_service._download_index)를 추가한 직후
+# 운영 Render에서 로그인까지 포함해 전체가 다시 죽는 걸 확인함(2026-12-03)
+# — 이 인덱스를 메모리에 올리는 것 자체가 Render 메모리 한도를 넘는 것으로
+# 보임. 인덱스 경량화(embeddings dtype 축소 등) 또는 플랜 업그레이드 전까지
+# 유사문항 기능은 꺼둔 상태로 두고, 나머지 기능(로그인·검색 등)부터 안정화.
 
 
 app.add_middleware(
