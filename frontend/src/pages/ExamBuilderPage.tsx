@@ -16,6 +16,7 @@ import Pagination from "../components/questions/Pagination";
 import MiniTestPanel from "../components/questions/MiniTestPanel";
 import EvenDistributePanel from "../components/questions/EvenDistributePanel";
 import ExamPreviewPanel, { type PdfMode } from "../components/preview/ExamPreviewPanel";
+import SimilarDrawer from "../components/preview/SimilarDrawer";
 import ExamModeSelect from "../components/mode/ExamModeSelect";
 import SchoolTermPicker, {
   EMPTY_SCHOOL_TERM, type SchoolTermValue,
@@ -54,6 +55,11 @@ export default function ExamBuilderPage() {
   const { selectedIds, order, count, toggle, bulkAdd, replaceAll, clear } = useSelection();
   const { count: bookmarkCount } = useBookmark();
   const [bookmarkPanelOpen, setBookmarkPanelOpen] = useState(false);
+  // STEP1 검색결과 그리드에서도 "유사" 버튼을 누르면 카드 안에서 펼치는 대신
+  // STEP2(ExamPreviewPanel)와 동일하게 화면 왼쪽 고정 드로어로 띄운다 — 카드
+  // 내부 확장은 그리드처럼 좁고 긴 카드에서 스크롤이 늘어나 보기 불편하다는
+  // 피드백(2026-12-03).
+  const [similarDrawerFor, setSimilarDrawerFor] = useState<number | null>(null);
 
   const [entryMode, setEntryMode] = useState<EntryMode>("select");
   const [step, setStep] = useState<WizardStep>(1);
@@ -346,7 +352,11 @@ export default function ExamBuilderPage() {
                       <QuestionGridSkeleton count={PAGE_SIZE} />
                     ) : (
                       <div className={loading ? "question-list-refreshing" : undefined}>
-                        <QuestionList items={items} selectedIds={selectedIds} onToggleSelect={toggle} />
+                        <QuestionList
+                          items={items} selectedIds={selectedIds} onToggleSelect={toggle}
+                          onOpenSimilarDrawer={setSimilarDrawerFor}
+                          similarDrawerOpenId={similarDrawerFor}
+                        />
                       </div>
                     )}
                     <Pagination page={page} pageSize={PAGE_SIZE} total={total} onPageChange={setPage} />
@@ -385,6 +395,13 @@ export default function ExamBuilderPage() {
           </>
         )}
       </main>
+      {/* step===1일 때만 렌더 — 아니면 STEP2로 넘어가도 안 닫힌 채 남아있다가
+          ExamPreviewPanel 자체 SimilarDrawer(같은 position:fixed, 같은
+          z-index)와 겹쳐 떠서 새로 연 드로어를 가리는 버그가 생긴다
+          (2026-12-03 교차검수에서 발견). */}
+      {step === 1 && (
+        <SimilarDrawer questionId={similarDrawerFor} onClose={() => setSimilarDrawerFor(null)} />
+      )}
     </div>
   );
 }

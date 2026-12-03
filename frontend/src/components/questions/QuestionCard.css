@@ -34,6 +34,11 @@
   font-weight: 700;
   font-size: 11px;
   color: var(--text);
+  /* 줄바꿈 기본값이 하이픈·한글 음절 경계마다 끊어서 "25-\n2-2-b·수\n2"처럼
+     라벨이 흉하게 꺾였다(2026-12-03 피드백) — 라벨 전체를 한 덩어리로
+     유지하고, 줄에 안 들어가면 부모(.question-card-meta, flex-wrap:wrap)가
+     통째로 다음 줄로 넘긴다. */
+  white-space: nowrap;
 }
 
 .meta-muted {
@@ -45,6 +50,9 @@
   background: var(--paper);
   padding: 1px 6px;
   border-radius: var(--radius-sm);
+  /* meta-title과 같은 이유 — JS에서 이미 6자+…로 잘라주는데도(shortChapter)
+     칩이 좁으면 그 6자짜리 텍스트조차 두 줄로 꺾였다. */
+  white-space: nowrap;
 }
 
 .diff-badge {

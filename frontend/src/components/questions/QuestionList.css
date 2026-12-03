@@ -1,6 +1,10 @@
 .question-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* 240px이던 최소폭을 넓혀 한 줄에 들어가는 카드 수를 줄인다 — 좁은 카드는
+     문제 본문·선지가 자주 줄바꿈돼 카드 자체가 세로로 길어지고, 그만큼
+     스크롤이 잦아진다는 피드백(2026-12-03). 폭을 넓혀 줄바꿈을 줄이면
+     카드 높이도 같이 줄어든다. */
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
   gap: 10px;
 }
 
