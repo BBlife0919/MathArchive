@@ -13,6 +13,16 @@ COPY requirements.txt ./requirements.txt
 COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt -r backend/requirements.txt
 
+# Node.js + katex — 검수 페이지 "전체 자동 정리"가 수식을 실제 KaTeX로 렌더
+# 테스트해서 \left/\right 괄호 꼬임 등을 검증·복구할 때 쓴다
+# (scripts/katex_render_check.js, scripts/explore_leftright_repair.py 참고).
+# .dockerignore 가 frontend/node_modules 는 제외하므로 scripts/package.json
+# 에 katex만 따로 고정해 설치한다.
+RUN apt-get update && apt-get install -y --no-install-recommends nodejs npm \
+    && rm -rf /var/lib/apt/lists/*
+COPY scripts/package.json scripts/package-lock.json ./scripts/
+RUN cd scripts && npm ci --omit=dev
+
 # Playwright Chromium + 필요한 시스템 라이브러리 (PDF 생성용, pdf_engine.py 가 사용)
 RUN playwright install --with-deps chromium
 

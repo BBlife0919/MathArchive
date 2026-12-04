@@ -45,12 +45,18 @@ def extract_segments(text: str, raw: bool = False) -> list[str]:
 
 
 def choices_texts(raw) -> list[str]:
+    """raw: choices 컬럼 — SQLite는 JSON 문자열, Postgres jsonb는 psycopg2가
+    이미 list/dict 로 자동 디코딩해서 넘겨준다(fix_katex_render_errors.py::
+    fix_choices() 와 동일 이유 — 둘 다 처리해야 운영에서도 선지가 스캔됨)."""
     if not raw:
         return []
-    try:
-        items = json.loads(raw)
-    except (TypeError, ValueError):
-        return []
+    if isinstance(raw, (list, dict)):
+        items = raw
+    else:
+        try:
+            items = json.loads(raw)
+        except (TypeError, ValueError):
+            return []
     if not isinstance(items, list):
         return []
     out = []

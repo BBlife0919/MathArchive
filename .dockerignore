@@ -13,6 +13,7 @@ parsed/
 .claude/
 frontend/node_modules/
 frontend/dist/
+scripts/node_modules/
 **/__pycache__/
 **/*.pyc
 .venv/

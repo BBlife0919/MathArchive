@@ -38,6 +38,9 @@ db/*.bak_review-wal
 *.sqlite-shm
 *.sqlite-wal
 
+# scripts/ 전용 Node 의존성(katex — 렌더 에러 실측검증용, package.json은 추적)
+scripts/node_modules/
+
 # Python
 __pycache__/
 *.pyc

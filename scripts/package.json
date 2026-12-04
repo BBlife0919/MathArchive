@@ -1,0 +1,8 @@
+{
+  "name": "mathdb-scripts",
+  "private": true,
+  "description": "scripts/ 전용 Node 의존성 — katex_render_check.js 가 실제 KaTeX 렌더로 수식 에러를 검증할 때 사용. frontend/package.json 의 katex와 버전을 맞춘다.",
+  "dependencies": {
+    "katex": "0.18.1"
+  }
+}

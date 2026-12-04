@@ -405,6 +405,10 @@ def start_full_cleanup() -> str:
             token_result = bulk_auto()
             force_rescan()
             render_result = auto_fix_render_errors()
+            leftright_result = auto_fix_leftright_errors()
+            render_result = {
+                k: render_result[k] + leftright_result[k] for k in render_result
+            }
             _jobs[job_id] = {
                 "status": "done",
                 "result": {
@@ -544,9 +548,9 @@ def auto_fix_render_errors() -> dict:
 
     scripts/fix_katex_render_errors.py — 2026-12-03 전수스캔(수식 471만여건)에서
     수정 전/후 다시 렌더 체크해 회귀 0건 확인된 규칙만 모은 것. 괄호(\\left/\\right)
-    중첩이 꼬인 나머지 실패는 아직 안전한 자동규칙이 없어 이 함수가 건드리지 않는다
-    (단순 치환으로 고치려 하면 이미 멀쩡한 `\\left...\\right` 쌍까지 잘못 건드릴 위험을
-    실측으로 확인함 — 더 정교한 괄호 균형 분석이 필요, 추후 과제).
+    중첩이 꼬인 나머지 실패는 정규식 하나로 안전하게 못 고쳐서(단순 치환 시 이미
+    멀쩡한 `\\left...\\right` 쌍까지 잘못 건드릴 위험 실측 확인) 별도로
+    auto_fix_leftright_errors()가 "후보생성+실제렌더검증" 방식으로 처리한다.
     """
     from fix_katex_render_errors import fix_field, fix_choices
 
@@ -577,6 +581,154 @@ def auto_fix_render_errors() -> dict:
             if new_txt != txt:
                 s_updates.append((sid, new_txt))
 
+        n_q = _batch_update(conn, "questions", "question_id", "question_text", q_updates)
+        n_s = _batch_update(conn, "solutions", "solution_id", "solution_text", s_updates)
+        n_ch = _batch_update(conn, "questions", "question_id", "choices", ch_updates, jsonb=True)
+    finally:
+        db_service.close_dedicated_connection(conn)
+
+    return {"questions_fixed": n_q, "solutions_fixed": n_s, "choices_fixed": n_ch}
+
+
+def auto_fix_leftright_errors() -> dict:
+    """`\\left`/`\\right` 괄호쌍이 꼬여 렌더 실패하는 수식을, 정규식 추측이
+    아니라 "후보 생성 → 실제 katex.renderToString 으로 렌더 → 성공하는 것만
+    채택"하는 방식(scripts/explore_leftright_repair.py)으로 복구한다.
+
+    Node.js + katex가 컨테이너에 있어야 동작한다(backend/Dockerfile —
+    scripts/package.json 로 katex만 따로 설치). 못 찾으면(로컬 개발 환경 등)
+    조용히 0건으로 건너뛴다 — 이 기능이 없어도 검수 페이지의 나머지 기능은
+    정상 동작해야 한다(2026-08-15 "검수 페이지가 전체 응답 불가" 사고 이후
+    원칙 — 무거운/불안정할 수 있는 작업이 전체를 막으면 안 됨).
+
+    같은 문구가 한 필드 안에 2번 이상 반복돼 "어느 자리인지" 특정 못 하는
+    경우는 건드리지 않고 건너뛴다(scripts/apply_leftright_fixes.py 와 동일한
+    안전장치 — 모호하면 적용 안 함).
+    """
+    import shutil
+    if shutil.which("node") is None:
+        return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+
+    from explore_leftright_repair import gen_candidates, render_check_batch
+    from scan_render_errors import extract_segments, choices_texts
+
+    conn = db_service.get_dedicated_connection()
+    try:
+        questions = conn.execute(
+            "SELECT question_id, question_text, choices FROM questions"
+        ).fetchall()
+        solutions = conn.execute(
+            "SELECT solution_id, question_id, solution_text FROM solutions"
+        ).fetchall()
+    finally:
+        db_service.close_dedicated_connection(conn)
+
+    # (row_key, field, segment_text) 전부 모아 한 번에 배치 렌더 체크
+    items: list[tuple[tuple, str, str]] = []  # (row_key, field, latex)
+    for r in questions:
+        qid, txt, ch_raw = r[0], r[1], r[2]
+        for seg in extract_segments(txt, raw=True):
+            items.append((("q", qid), "question_text", seg))
+        for i, ctext in enumerate(choices_texts(ch_raw)):
+            for seg in extract_segments(ctext, raw=True):
+                items.append((("q", qid), f"choice[{i}]", seg))
+    for r in solutions:
+        sid, _qid, txt = r[0], r[1], r[2]
+        for seg in extract_segments(txt, raw=True):
+            items.append((("s", sid), "solution_text", seg))
+
+    if not items:
+        return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+
+    try:
+        ok = render_check_batch([seg for _, _, seg in items])
+    except Exception:
+        return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+
+    fail_idx = [i for i, o in enumerate(ok) if not o]
+    if not fail_idx:
+        return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+
+    # 후보 생성 → 배치 렌더 체크 → 실패 항목마다 첫 성공 후보만 채택
+    flat_cands: list[str] = []
+    owner: list[int] = []
+    per_fail_cands: dict[int, list[str]] = {}
+    for i in fail_idx:
+        cands = gen_candidates(items[i][2])
+        if cands:
+            per_fail_cands[i] = cands
+            for c in cands:
+                owner.append(i)
+                flat_cands.append(c)
+
+    resolved: dict[int, str] = {}  # items 인덱스 -> 복구된 텍스트
+    if flat_cands:
+        try:
+            cand_ok = render_check_batch(flat_cands)
+        except Exception:
+            return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+        for i, (fi, cand) in enumerate(zip(owner, flat_cands)):
+            if cand_ok[i] and fi not in resolved:
+                resolved[fi] = cand
+
+    if not resolved:
+        return {"questions_fixed": 0, "solutions_fixed": 0, "choices_fixed": 0}
+
+    # (row_key, field) 별로 (before, after) 묶어서 "정확히 1번만 등장할 때만" 적용
+    by_row_field: dict[tuple, list[tuple[str, str]]] = {}
+    for i, after in resolved.items():
+        row_key, field, before = items[i]
+        by_row_field.setdefault((row_key, field), []).append((before, after))
+
+    def _apply_pairs(text: str, pairs: list[tuple[str, str]]) -> str:
+        for before, after in pairs:
+            if text.count(before) == 1:
+                text = text.replace(before, after)
+        return text
+
+    q_by_id = {r[0]: r for r in questions}
+    s_by_id = {r[0]: r for r in solutions}
+
+    q_updates: list[tuple] = []
+    ch_updates: list[tuple] = []
+    s_updates: list[tuple] = []
+    touched_choices: dict = {}  # qid -> 현재까지 수정중인 choices list
+
+    for (row_key, field), pairs in by_row_field.items():
+        kind, rid = row_key
+        if kind == "s":
+            _, _, txt = s_by_id[rid]
+            new_txt = _apply_pairs(txt, pairs)
+            if new_txt != txt:
+                s_updates.append((rid, new_txt))
+            continue
+
+        qid, txt, ch_raw = q_by_id[rid]
+        if field == "question_text":
+            new_txt = _apply_pairs(txt, pairs)
+            if new_txt != txt:
+                q_updates.append((qid, new_txt))
+        elif field.startswith("choice["):
+            idx = int(field[len("choice["):-1])
+            items_list = touched_choices.get(qid)
+            if items_list is None:
+                try:
+                    items_list = json.loads(ch_raw) if isinstance(ch_raw, str) else (ch_raw or [])
+                except (TypeError, ValueError):
+                    items_list = None
+            if not isinstance(items_list, list) or idx >= len(items_list):
+                continue
+            old_text = items_list[idx].get("text") or "" if isinstance(items_list[idx], dict) else ""
+            new_text = _apply_pairs(old_text, pairs)
+            if new_text != old_text and isinstance(items_list[idx], dict):
+                items_list[idx] = {**items_list[idx], "text": new_text}
+                touched_choices[qid] = items_list
+
+    for qid, items_list in touched_choices.items():
+        ch_updates.append((qid, json.dumps(items_list, ensure_ascii=False)))
+
+    conn = db_service.get_dedicated_connection()
+    try:
         n_q = _batch_update(conn, "questions", "question_id", "question_text", q_updates)
         n_s = _batch_update(conn, "solutions", "solution_id", "solution_text", s_updates)
         n_ch = _batch_update(conn, "questions", "question_id", "choices", ch_updates, jsonb=True)

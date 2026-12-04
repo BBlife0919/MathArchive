@@ -58,8 +58,12 @@ def render_check_batch(items: list[str]) -> list[bool]:
     )
     out, err = proc.communicate(input=input_lines, timeout=1800)
     if proc.returncode != 0:
-        print("node 에러:", err[:2000], file=sys.stderr)
-        sys.exit(1)
+        # sys.exit()는 SystemExit(BaseException)을 던져 호출부의 `except Exception`을
+        # 뚫고 지나간다 — audit_service.auto_fix_leftright_errors()처럼 백그라운드
+        # 스레드 안에서 이 함수를 호출하는 경우 job이 "running"에 영원히 멈추는
+        # 사고로 이어짐(교차검수에서 실측 확인, 2026-12-04). 일반 예외로 던져서
+        # 호출부가 반드시 잡을 수 있게 한다 — CLI(main())는 이를 잡아 exit(1)한다.
+        raise RuntimeError(f"node 렌더체크 실패: {err[:2000]}")
     results = [False] * len(items)
     for line in out.splitlines():
         if not line.strip():
@@ -110,6 +114,14 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=4, help="반복 적용 최대 횟수")
     args = ap.parse_args()
 
+    try:
+        _run(args)
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
+        sys.exit(1)
+
+
+def _run(args) -> None:
     data = json.load(open(args.infile, encoding="utf-8"))
     fails = data["failures"]
     print(f"대상 실패: {len(fails):,}건")
