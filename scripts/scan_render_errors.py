@@ -33,13 +33,14 @@ from pdf_engine import _normalize_math_text  # noqa: E402
 _MATH_RE = re.compile(r"\$([^$]+?)\$")
 
 
-def extract_segments(text: str) -> list[str]:
+def extract_segments(text: str, raw: bool = False) -> list[str]:
     if not text:
         return []
-    try:
-        text = _normalize_math_text(text)
-    except Exception:
-        return []
+    if not raw:
+        try:
+            text = _normalize_math_text(text)
+        except Exception:
+            return []
     return _MATH_RE.findall(text)
 
 
@@ -65,6 +66,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="문항 수 제한(디버그용)")
     ap.add_argument("--out", default=None, help="실패 목록 전체 JSON 저장 경로")
+    ap.add_argument("--raw", action="store_true",
+                    help="_normalize_math_text 정규화 없이 DB 원문 그대로 추출 "
+                         "(DB에 다시 정확히 매칭해서 패치해야 할 때 사용)")
     args = ap.parse_args()
 
     con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
@@ -92,14 +96,14 @@ def main() -> None:
     items: list[tuple[str, str, str]] = []  # (natural_key, field, latex)
     for r in questions:
         key = f"{r['file_source']}#{r['question_number']}"
-        for seg in extract_segments(r["question_text"]):
+        for seg in extract_segments(r["question_text"], raw=args.raw):
             items.append((key, "question_text", seg))
         for i, ctext in enumerate(choices_texts(r["choices"])):
-            for seg in extract_segments(ctext):
+            for seg in extract_segments(ctext, raw=args.raw):
                 items.append((key, f"choice[{i}]", seg))
         sol = solutions_by_qid.get(r["question_id"])
         if sol:
-            for seg in extract_segments(sol):
+            for seg in extract_segments(sol, raw=args.raw):
                 items.append((key, "solution_text", seg))
 
     print(f"대상 수식 세그먼트: {len(items):,}건 (문항 {len(questions):,}개)")
