@@ -224,7 +224,7 @@ def build():
     prefix = sec[:end0]
     for a, b in (('2025년 1학기 기말', B.SCHOOL_TITLE), ('동탄국제 고등학교', B.SCHOOL),
                  ('공통수학1(비상,올림포스유형)', B.COURSE), ('고차방정식 ~ 행렬의 연산', B.UNITS),
-                 ('2026년 05월 29일', B.PROD_DATE), ('by N.G.D 수학적 실험 (daum cafe)', '[NGD] 전국단위기출해설팀 (네이버카페 https://cafe.naver.com/ngdmath)')):
+                 ('2026년 05월 29일', B.PROD_DATE), ('by N.G.D 수학적 실험 (daum cafe)', '이영우')):
         assert a in prefix, a
         prefix = prefix.replace(a, b, 1)
     figs = []
