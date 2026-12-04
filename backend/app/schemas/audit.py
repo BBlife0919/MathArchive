@@ -91,9 +91,16 @@ class FullCleanupStartResponse(BaseModel):
     job_id: str
 
 
+class RenderErrorFixResult(BaseModel):
+    questions_fixed: int
+    solutions_fixed: int
+    choices_fixed: int
+
+
 class FullCleanupResult(BaseModel):
     structural: StructuralFixResult
     tokens: BulkAutoResult
+    render_errors: RenderErrorFixResult
 
 
 class FullCleanupStatusResponse(BaseModel):

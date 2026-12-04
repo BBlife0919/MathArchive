@@ -404,9 +404,14 @@ def start_full_cleanup() -> str:
             force_rescan()
             token_result = bulk_auto()
             force_rescan()
+            render_result = auto_fix_render_errors()
             _jobs[job_id] = {
                 "status": "done",
-                "result": {"structural": struct_result, "tokens": token_result},
+                "result": {
+                    "structural": struct_result,
+                    "tokens": token_result,
+                    "render_errors": render_result,
+                },
                 "error": None,
             }
         except Exception as e:
@@ -532,6 +537,53 @@ def _fix_one_question(conn, qid: int, q_text: str, choices_raw,
                 (new_choices, qid),
             )
     return q_changed, ch_changed
+
+
+def auto_fix_render_errors() -> dict:
+    """KaTeX 렌더 에러 중 "확실하게 안전한" 10종 패턴만 자동 복구.
+
+    scripts/fix_katex_render_errors.py — 2026-12-03 전수스캔(수식 471만여건)에서
+    수정 전/후 다시 렌더 체크해 회귀 0건 확인된 규칙만 모은 것. 괄호(\\left/\\right)
+    중첩이 꼬인 나머지 실패는 아직 안전한 자동규칙이 없어 이 함수가 건드리지 않는다
+    (단순 치환으로 고치려 하면 이미 멀쩡한 `\\left...\\right` 쌍까지 잘못 건드릴 위험을
+    실측으로 확인함 — 더 정교한 괄호 균형 분석이 필요, 추후 과제).
+    """
+    from fix_katex_render_errors import fix_field, fix_choices
+
+    conn = db_service.get_dedicated_connection()
+    try:
+        q_updates = []
+        ch_updates = []
+        rows = conn.execute(
+            "SELECT question_id, question_text, choices FROM questions"
+        ).fetchall()
+        for r in rows:
+            qid, txt, ch_raw = r[0], r[1], r[2]
+            if txt:
+                new_txt = fix_field(txt)
+                if new_txt != txt:
+                    q_updates.append((qid, new_txt))
+            new_ch, ch_changed = fix_choices(ch_raw)
+            if ch_changed:
+                ch_updates.append((qid, new_ch))
+
+        s_updates = []
+        rows = conn.execute("SELECT solution_id, solution_text FROM solutions").fetchall()
+        for r in rows:
+            sid, txt = r[0], r[1]
+            if not txt:
+                continue
+            new_txt = fix_field(txt)
+            if new_txt != txt:
+                s_updates.append((sid, new_txt))
+
+        n_q = _batch_update(conn, "questions", "question_id", "question_text", q_updates)
+        n_s = _batch_update(conn, "solutions", "solution_id", "solution_text", s_updates)
+        n_ch = _batch_update(conn, "questions", "question_id", "choices", ch_updates, jsonb=True)
+    finally:
+        db_service.close_dedicated_connection(conn)
+
+    return {"questions_fixed": n_q, "solutions_fixed": n_s, "choices_fixed": n_ch}
 
 
 def auto_fix_structural() -> dict:

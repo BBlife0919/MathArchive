@@ -76,8 +76,10 @@ export default function AuditPage() {
       if (status.status !== "done" || !status.result) {
         throw new ApiError(500, "작업 상태를 확인할 수 없습니다. 다시 시도해주세요.");
       }
-      const { structural, tokens } = status.result;
+      const { structural, tokens, render_errors } = status.result;
       const tokenTotal = tokens.mapped + tokens.removed + tokens.ignored;
+      const renderTotal = render_errors.questions_fixed + render_errors.solutions_fixed
+        + render_errors.choices_fixed;
       showBanner(
         "전체 자동 정리 완료",
         `구조 오류: 문제 ${structural.questions_fixed}건 · 해설 ${structural.solutions_fixed}건 · ` +
@@ -86,6 +88,10 @@ export default function AuditPage() {
           ? `누락 기호: 매핑 ${tokens.mapped}개 · 삭제 ${tokens.removed}개 · 무시 ${tokens.ignored}개 ` +
             `(DB 변경 ${tokens.affected_total}건). `
           : "누락 기호: 자동으로 처리할 항목 없음. ") +
+        (renderTotal > 0
+          ? `수식 렌더 에러: 문제 ${render_errors.questions_fixed}건 · 해설 ${render_errors.solutions_fixed}건 · ` +
+            `선지 ${render_errors.choices_fixed}건 복구. `
+          : "수식 렌더 에러: 자동으로 처리할 항목 없음. ") +
         (tokens.remaining > 0
           ? `남은 미상 토큰 ${tokens.remaining}개는 아래 표에서 dropdown으로 처리해주세요.`
           : "남은 미상 토큰 없음."),

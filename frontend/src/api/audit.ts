@@ -74,9 +74,16 @@ export interface MessageResponse {
   message: string | null;
 }
 
+export interface RenderErrorFixResult {
+  questions_fixed: number;
+  solutions_fixed: number;
+  choices_fixed: number;
+}
+
 export interface FullCleanupResult {
   structural: StructuralFixResult;
   tokens: BulkAutoResult;
+  render_errors: RenderErrorFixResult;
 }
 
 export interface FullCleanupStatus {
