@@ -681,9 +681,32 @@ def auto_fix_leftright_errors() -> dict:
         by_row_field.setdefault((row_key, field), []).append((before, after))
 
     def _apply_pairs(text: str, pairs: list[tuple[str, str]]) -> str:
+        """같은 before 가 여러 번 들어오면(같은 깨진 문구가 한 필드에 반복)
+        전부 같은 after 로 수렴하는지 확인한 뒤 전체 치환한다 — 렌더체크가
+        순수하게 텍스트만으로 판정해 같은 입력엔 항상 같은 출력이 나오므로
+        "어느 자리인지 모호"한 게 아니다(scripts/apply_leftright_fixes.py::
+        apply_to_text() 와 동일 로직, 2026-12-05 실측 확인)."""
+        before_to_afters: dict[str, set[str]] = {}
+        order: list[str] = []
         for before, after in pairs:
-            if text.count(before) == 1:
-                text = text.replace(before, after)
+            if before not in before_to_afters:
+                order.append(before)
+                before_to_afters[before] = set()
+            before_to_afters[before].add(after)
+
+        # 서로 다른 before 끼리 포함관계면 치환 순서에 따라 교차오염된다(실제
+        # 사례로 확인, 2026-12-05 교차검수 — scripts/apply_leftright_fixes.py::
+        # apply_to_text() 와 동일 가드) — 이런 그룹은 통째로 건너뛴다.
+        if len(order) > 1:
+            for i in range(len(order)):
+                for j in range(len(order)):
+                    if i != j and order[i] in order[j]:
+                        return text
+
+        for before in order:
+            afters = before_to_afters[before]
+            if len(afters) == 1 and text.count(before) > 0:
+                text = text.replace(before, next(iter(afters)))
         return text
 
     q_by_id = {r[0]: r for r in questions}

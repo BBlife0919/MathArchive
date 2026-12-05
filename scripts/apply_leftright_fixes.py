@@ -37,15 +37,45 @@ def group_by_key_field(entries):
 
 
 def apply_to_text(text: str, pairs: list[tuple[str, str]]) -> tuple[str, list[str]]:
+    """pairs: 같은 (key, field)에서 나온 (before, after) 목록 — 같은 깨진 문구가
+    한 필드에 여러 번 나오면 동일 before 가 여러 번 들어있을 수 있다. 이 경우
+    "어느 자리인지 모호"한 게 아니라(렌더 체크가 순수하게 텍스트만 보고
+    판정하므로 같은 입력엔 항상 같은 출력이 나옴 — 2026-12-05 실측 확인,
+    7개 사례 전부 중복된 before 가 같은 after 로 일관됨), 전부 똑같이 고치면
+    되는 상황이라 전체 치환(replace, count 제한 없음)한다. 단, 같은 before
+    가 서로 다른 after 를 요구하는 경우(모순)만 진짜 모호함으로 건너뛴다."""
     skipped = []
+    before_to_afters: dict[str, set[str]] = {}
+    order: list[str] = []
     for before, after in pairs:
+        if before not in before_to_afters:
+            order.append(before)
+            before_to_afters[before] = set()
+        before_to_afters[before].add(after)
+
+    # 서로 다른 before 끼리 포함관계(한쪽이 다른 쪽의 부분문자열)면 치환 순서에
+    # 따라 교차오염된다 — 긴 걸 먼저 바꾸면 after 안에 우연히 남은 짧은 before가
+    # 또 치환되고, 짧은 걸 먼저 바꾸면 긴 before가 깎여나가 매칭 실패로 조용히
+    # 절반만 망가진 채 방치된다(실제 배화여고 사례로 확인, 2026-12-05 교차검수).
+    # 이런 그룹은 전체를 통째로 건너뛴다.
+    if len(order) > 1:
+        for i in range(len(order)):
+            for j in range(len(order)):
+                if i != j and order[i] in order[j]:
+                    skipped.append("건너뜀(서로 포함관계인 before 발견 — 그룹 전체 보류)")
+                    return text, skipped
+
+    for before in order:
+        afters = before_to_afters[before]
+        if len(afters) > 1:
+            skipped.append(f"모순(같은 문구에 서로 다른 수정안 {len(afters)}개)")
+            continue
+        after = next(iter(afters))
         n = text.count(before)
-        if n == 1:
-            text = text.replace(before, after)
-        elif n == 0:
+        if n == 0:
             skipped.append("매칭 안 됨(occurrences=0)")
         else:
-            skipped.append(f"모호함(occurrences={n})")
+            text = text.replace(before, after)
     return text, skipped
 
 
