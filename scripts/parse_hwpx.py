@@ -53,7 +53,7 @@ GREEK_MAP = {
 SYMBOL_MAP = {
     "TIMES": r"\times", "times": r"\times",
     "CDOT": r"\cdot", "cdot": r"\cdot",
-    "DIVIDE": r"\div", "divide": r"\div", "DIV": r"\div",
+    "DIVIDE": r"\div", "divide": r"\div", "DIV": r"\div", "div": r"\div",
     "PM": r"\pm", "pm": r"\pm",
     "MP": r"\mp",
     "LEQ": r"\leq", "leq": r"\leq", "le": r"\leq",
@@ -1392,8 +1392,9 @@ def _postprocess_latex(s: str) -> str:
     s = re.sub(r"(?i)(?<!\\)\bRIGHT\b", "", s)
     s = re.sub(r"(?i)(?<!\\)\bLEFT\b", "", s)
 
-    # 비교 연산자
-    s = s.replace("!=", r"\neq ")
+    # 비교 연산자 (단, 영숫자/닫는괄호 바로 뒤의 "!="는 "계승(!)+등호"이므로 보존 — "5!=10"을
+    # "5≠10"으로 잘못 바꾸면 안 됨. 공백 등 뒤에 "!"가 홀로 오는 경우만 진짜 부등호로 간주)
+    s = re.sub(r"(?<![A-Za-z0-9_\)\]\}])!=", r"\\neq ", s)
 
     # 알 수 없는 백슬래시 명령 정리
     def _strip_unknown(m):
@@ -1559,8 +1560,11 @@ def _process_tbl(tbl_elem, items):
                 if s:
                     para_strs.append(s)
             cell_str = "<br>".join(para_strs) if para_strs else ""
-            # 테이블 셀 안전 변환: | 이스케이프, 잔여 개행 → 공백
-            cell_str = cell_str.replace("|", r"\|").replace("\n", " ")
+            # 테이블 셀 안전 변환: 잔여 개행 → 공백.
+            # `|` 이스케이프는 다열 파이프 테이블로 출력할 때만 한다(아래).
+            # 여기서 미리 하면 1열 박스(보기)의 절댓값 `\left| x \right|`가
+            # `\left\| x \right\|`(이중선 ‖)로 바뀐다 (2026-12-07 발견).
+            cell_str = cell_str.replace("\n", " ")
             row_cells.append(cell_str)
         table_rows.append(row_cells)
         if len(row_cells) > max_cols:
@@ -1665,7 +1669,7 @@ def _process_tbl(tbl_elem, items):
         for row in table_rows:
             padded = list(row) + [""] * (max_cols - len(row))
             # 빈 셀은 공백 하나로 채워 렌더링 유지
-            padded = [c if c else " " for c in padded]
+            padded = [c.replace("|", r"\|") if c else " " for c in padded]
             items.append(ContentItem("text", text="| " + " | ".join(padded) + " |\n"))
 
     items.append(ContentItem("text", text="<<BOX_END>>\n"))
@@ -1751,6 +1755,28 @@ def _process_endnote(endnote_elem, answer_items, solution_items):
 
 
 # ── 콘텐츠 직렬화 ────────────────────────────────────────────
+# 집합기호 안에 한글이 들어가는 조건제시법은 NGD 규칙상 수식 – 한글 – 수식으로
+# 쪼개 입력한다: `A=LEFT{x``|``x` + `는 소수` + `RIGHT}`.
+# 수식별 변환 결과는 `$A=\left\{x|x\right\}$는 소수$\left. \right\}$` 로 괄호가 어긋나므로
+# 하나의 수식으로 합친다 (2026-12-07).
+_SPLIT_SET = re.compile(
+    r"\$([^$]*?)\\right\\\}\$"                          # 앞 수식 (자동 보정된 닫힘 제거)
+    r"((?:[^$\n①②③④⑤]|\$[^$\n]*\$){0,120}?)"             # 사이 한글/수식
+    r"\$\\left\. \\right\\\}([^$]*)\$"                  # 뒤 수식 (RIGHT} 단독)
+)
+
+
+def _merge_split_set_equations(text: str) -> str:
+    def _join(m):
+        mid = m.group(2).replace("$", "")
+        return f"${m.group(1)}{mid}\\right\\}}{m.group(3)}$"
+    prev = None
+    while prev != text:
+        prev = text
+        text = _SPLIT_SET.sub(_join, text)
+    return text
+
+
 def serialize_items(items: list) -> str:
     """ContentItem 리스트를 문자열로 합친다."""
     parts = []
@@ -1772,7 +1798,7 @@ def serialize_items(items: list) -> str:
         elif item.kind == "image":
             parts.append(f"<<IMG:{item.image_ref}>>")
             last_was_eq = False
-    return "".join(parts)
+    return _merge_split_set_equations("".join(parts))
 
 
 _BOX_REGION = re.compile(r"<<BOX_START>>.*?<<BOX_END>>", re.S)
@@ -2019,7 +2045,16 @@ def _split_compressed_values(block: str) -> list:
     vals = re.findall(r"\$([^$]+)\$", block)
     if vals:
         residue = re.sub(r"\$[^$]+\$", "", block)
-        if residue.strip() == "":
+        if len(vals) == 1:
+            if residue.strip() == "":
+                return [f"${vals[0].strip()}$"]
+            return [block]
+        # 진짜 압축형("$1$$2$$3$")은 $...$ 구간이 공백 없이 바로 붙어 있다.
+        # "$A=B$ $=C$"처럼 등호통수식 분리로 공백 하나만 낀 경우는 한 선지가
+        # 여러 수식박스로 쪼개진 것일 뿐이므로 분리하면 뒤 조각이 통째로
+        # 사라진다(2026-12-11 실제 발견) — residue가 정확히 빈 문자열(진짜
+        # 맞붙음)일 때만 압축형으로 간주한다.
+        if residue == "":
             return [f"${v.strip()}$" for v in vals if v.strip()]
         return [block]
     parts = [p.strip() for p in re.split(r"\$\$+|\s{2,}|\t", block) if p.strip()]
