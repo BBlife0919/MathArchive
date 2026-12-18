@@ -1,6 +1,6 @@
 {
-  "version": "mathflat22-draft-2026-10-24",
-  "note": "초안 — 사용자 확인 전까지는 docs/problem_types.json(정본)에 반영하지 않는다. 코드는 매쓰플랫 노드 id 기반(MF__<id>), 이름이 바뀌어도 불변.",
+  "version": "mathflat22-draft-2026-12-18",
+  "note": "초안 — docs/problem_types_mathflat_review.md 를 사용자가 확인하기 전까지는 convert_mathflat_catalog.py 로 docs/problem_types.json(정본)에 반영하지 않는다. 코드는 매쓰플랫 노드 id 기반(MF__<id>), 이름이 바뀌어도 불변.",
   "units": [
     {
       "ssen_subject": "공통수학1",
@@ -11,7 +11,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 2563,
+      "db_question_count": 2992,
       "mathflat_sosub": [
         [
           "다항식",
@@ -86,7 +86,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 3435,
+      "db_question_count": 4070,
       "mathflat_sosub": [
         [
           "다항식",
@@ -174,7 +174,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 1791,
+      "db_question_count": 2076,
       "mathflat_sosub": [
         [
           "다항식",
@@ -245,7 +245,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 2592,
+      "db_question_count": 3076,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -320,7 +320,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 2911,
+      "db_question_count": 3349,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -437,7 +437,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 4296,
+      "db_question_count": 5003,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -543,7 +543,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 2482,
+      "db_question_count": 2528,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -611,7 +611,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 1133,
+      "db_question_count": 1150,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -676,7 +676,7 @@
       "db_subjects": [
         "공수1"
       ],
-      "db_question_count": 293,
+      "db_question_count": 299,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -948,7 +948,7 @@
       "db_subjects": [
         "공수1"
       ],
-      "db_question_count": 448,
+      "db_question_count": 462,
       "mathflat_sosub": [
         [
           "방정식과 부등식",
@@ -1077,7 +1077,7 @@
         "수하",
         "확통"
       ],
-      "db_question_count": 2311,
+      "db_question_count": 2465,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -1130,7 +1130,7 @@
         "수하",
         "확통"
       ],
-      "db_question_count": 1689,
+      "db_question_count": 1724,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -1183,7 +1183,7 @@
         "수하",
         "확통"
       ],
-      "db_question_count": 3129,
+      "db_question_count": 3180,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -1359,7 +1359,7 @@
         "공수1",
         "공수2"
       ],
-      "db_question_count": 420,
+      "db_question_count": 425,
       "mathflat_sosub": [
         [
           "행렬",
@@ -1393,7 +1393,7 @@
         "공수1",
         "공수2"
       ],
-      "db_question_count": 1422,
+      "db_question_count": 1452,
       "mathflat_sosub": [
         [
           "행렬",
@@ -1473,7 +1473,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 2821,
+      "db_question_count": 2867,
       "mathflat_sosub": [
         [
           "도형의 방정식",
@@ -1679,7 +1679,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 3617,
+      "db_question_count": 3678,
       "mathflat_sosub": [
         [
           "도형의 방정식",
@@ -1815,7 +1815,7 @@
         "수상",
         "수상하"
       ],
-      "db_question_count": 4186,
+      "db_question_count": 4309,
       "mathflat_sosub": [
         [
           "도형의 방정식",
@@ -1932,10 +1932,11 @@
       "db_chapter": "도형의 이동",
       "db_subjects": [
         "공수2",
+        "수상수하",
         "수상하",
         "수하"
       ],
-      "db_question_count": 2190,
+      "db_question_count": 2348,
       "mathflat_sosub": [
         [
           "도형의 방정식",
@@ -2043,10 +2044,11 @@
         "공수2",
         "수1",
         "수2",
+        "수상수하",
         "수상하",
         "수하"
       ],
-      "db_question_count": 3031,
+      "db_question_count": 3433,
       "mathflat_sosub": [
         [
           "집합과 명제",
@@ -2221,10 +2223,11 @@
       "db_subjects": [
         "공수2",
         "수1",
+        "수상수하",
         "수상하",
         "수하"
       ],
-      "db_question_count": 1899,
+      "db_question_count": 2903,
       "mathflat_sosub": [
         [
           "집합과 명제",
@@ -2348,10 +2351,11 @@
       "db_subjects": [
         "공수1",
         "공수2",
+        "수상수하",
         "수상하",
         "수하"
       ],
-      "db_question_count": 571,
+      "db_question_count": 821,
       "mathflat_sosub": [
         [
           "집합과 명제",
@@ -2399,10 +2403,11 @@
       "db_chapter": "함수",
       "db_subjects": [
         "공수2",
+        "수2",
         "수상하",
         "수하"
       ],
-      "db_question_count": 2105,
+      "db_question_count": 3404,
       "mathflat_sosub": [
         [
           "함수와 그래프",
@@ -2481,7 +2486,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 967,
+      "db_question_count": 995,
       "mathflat_sosub": [
         [
           "함수와 그래프",
@@ -2528,7 +2533,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 1339,
+      "db_question_count": 1363,
       "mathflat_sosub": [
         [
           "함수와 그래프",
@@ -2587,7 +2592,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 2611,
+      "db_question_count": 3261,
       "mathflat_sosub": [
         [
           "함수와 그래프",
@@ -2710,7 +2715,7 @@
         "수상하",
         "수하"
       ],
-      "db_question_count": 2841,
+      "db_question_count": 3503,
       "mathflat_sosub": [
         [
           "함수와 그래프",
@@ -2813,12 +2818,14 @@
       "ssen_subject": "대수",
       "db_chapter": "지수",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
-        "수하"
+        "수하",
+        "수학1"
       ],
-      "db_question_count": 2509,
+      "db_question_count": 2897,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -2902,12 +2909,14 @@
       "ssen_subject": "대수",
       "db_chapter": "로그",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
-        "수하"
+        "수하",
+        "수학1"
       ],
-      "db_question_count": 2081,
+      "db_question_count": 2527,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -2978,13 +2987,14 @@
       "ssen_subject": "대수",
       "db_chapter": "상용로그",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수하",
         "확통"
       ],
-      "db_question_count": 867,
+      "db_question_count": 871,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -3039,13 +3049,15 @@
       "ssen_subject": "대수",
       "db_chapter": "지수함수",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수하",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 1476,
+      "db_question_count": 1488,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -3108,11 +3120,13 @@
       "ssen_subject": "대수",
       "db_chapter": "로그함수",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
-        "수1B"
+        "수1B",
+        "수학1"
       ],
-      "db_question_count": 2049,
+      "db_question_count": 2069,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -3183,11 +3197,13 @@
       "ssen_subject": "대수",
       "db_chapter": "지수함수와 로그함수의 활용",
       "db_subjects": [
+        "대수",
         "수1",
         "수1B",
-        "수하"
+        "수하",
+        "수학1"
       ],
-      "db_question_count": 1748,
+      "db_question_count": 2090,
       "mathflat_sosub": [
         [
           "지수함수와 로그함수",
@@ -3311,14 +3327,16 @@
       "ssen_subject": "대수",
       "db_chapter": "일반각과 호도법",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수2",
         "수하",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 2823,
+      "db_question_count": 3080,
       "mathflat_sosub": [
         [
           "삼각함수",
@@ -3365,9 +3383,11 @@
       "ssen_subject": "대수",
       "db_chapter": "삼각함수",
       "db_subjects": [
-        "수1"
+        "대수",
+        "수1",
+        "수학1"
       ],
-      "db_question_count": 74,
+      "db_question_count": 97,
       "mathflat_sosub": [
         [
           "삼각함수",
@@ -3418,13 +3438,16 @@
       "ssen_subject": "대수",
       "db_chapter": "삼각함수와 그래프",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
+        "수2",
         "수하",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 2771,
+      "db_question_count": 3219,
       "mathflat_sosub": [
         [
           "삼각함수",
@@ -3535,9 +3558,11 @@
       "ssen_subject": "대수",
       "db_chapter": "삼각함수의 그래프",
       "db_subjects": [
-        "수1"
+        "대수",
+        "수1",
+        "수학1"
       ],
-      "db_question_count": 416,
+      "db_question_count": 430,
       "mathflat_sosub": [
         [
           "삼각함수",
@@ -3648,13 +3673,15 @@
       "ssen_subject": "대수",
       "db_chapter": "사인법칙과 코사인법칙",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수2",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 2319,
+      "db_question_count": 2389,
       "mathflat_sosub": [
         [
           "삼각함수",
@@ -3823,13 +3850,15 @@
       "ssen_subject": "대수",
       "db_chapter": "등차수열",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수2",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 1856,
+      "db_question_count": 1906,
       "mathflat_sosub": [
         [
           "수열",
@@ -3905,13 +3934,15 @@
       "ssen_subject": "대수",
       "db_chapter": "등비수열",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수2",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 1939,
+      "db_question_count": 1987,
       "mathflat_sosub": [
         [
           "수열",
@@ -4137,13 +4168,15 @@
       "ssen_subject": "대수",
       "db_chapter": "수열의 합",
       "db_subjects": [
+        "대수",
         "수1",
         "수1A",
         "수1B",
         "수2",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 3474,
+      "db_question_count": 3578,
       "mathflat_sosub": [
         [
           "수열",
@@ -4235,12 +4268,14 @@
       "ssen_subject": "대수",
       "db_chapter": "수학적 귀납법",
       "db_subjects": [
+        "대수",
         "수1",
         "수1B",
         "수2",
+        "수학1",
         "확통"
       ],
-      "db_question_count": 1928,
+      "db_question_count": 1959,
       "mathflat_sosub": [
         [
           "수열",
@@ -4317,11 +4352,14 @@
       "db_chapter": "함수의 극한",
       "db_subjects": [
         "공수2",
+        "미적1",
+        "미적분1",
         "수2",
         "수2B",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 3456,
+      "db_question_count": 3658,
       "mathflat_sosub": [
         [
           "함수의 극한과 연속",
@@ -4405,11 +4443,14 @@
       "ssen_subject": "미적분1",
       "db_chapter": "함수의 연속",
       "db_subjects": [
+        "미적1",
+        "미적분1",
         "수1",
         "수2",
-        "수2B"
+        "수2B",
+        "수학2"
       ],
-      "db_question_count": 2886,
+      "db_question_count": 3056,
       "mathflat_sosub": [
         [
           "함수의 극한과 연속",
@@ -4481,12 +4522,15 @@
       "ssen_subject": "미적분1",
       "db_chapter": "미분계수와 도함수",
       "db_subjects": [
+        "미적1",
+        "미적분1",
         "수1",
         "수2",
         "수2B",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 3831,
+      "db_question_count": 4094,
       "mathflat_sosub": [
         [
           "미분",
@@ -4587,9 +4631,10 @@
       "db_chapter": "도함수활용-1 접선-평균값정리(수II)",
       "db_subjects": [
         "수2",
-        "수2B"
+        "수2B",
+        "수학2"
       ],
-      "db_question_count": 1846,
+      "db_question_count": 1914,
       "mathflat_sosub": [
         [
           "미분",
@@ -4687,9 +4732,10 @@
       "db_subjects": [
         "수2",
         "수2B",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 2585,
+      "db_question_count": 3097,
       "mathflat_sosub": [
         [
           "미분",
@@ -4799,7 +4845,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 1461,
+      "db_question_count": 1851,
       "mathflat_sosub": [
         [
           "미분",
@@ -4851,9 +4897,10 @@
       "db_chapter": "도함수활용-4 변화율-속도-가속도(수II)",
       "db_subjects": [
         "수2",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 797,
+      "db_question_count": 1006,
       "mathflat_sosub": [
         [
           "미분",
@@ -4904,9 +4951,12 @@
       "ssen_subject": "미적분1",
       "db_chapter": "도함수의 활용",
       "db_subjects": [
-        "수2"
+        "미적1",
+        "미적분1",
+        "수2",
+        "수학2"
       ],
-      "db_question_count": 17,
+      "db_question_count": 297,
       "mathflat_sosub": [
         [
           "미분",
@@ -5182,10 +5232,12 @@
       "ssen_subject": "미적분1",
       "db_chapter": "부정적분",
       "db_subjects": [
+        "미적1",
         "수2",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 1035,
+      "db_question_count": 1359,
       "mathflat_sosub": [
         [
           "적분",
@@ -5252,11 +5304,13 @@
       "ssen_subject": "미적분1",
       "db_chapter": "정적분",
       "db_subjects": [
+        "미적1",
         "수2",
         "수2B",
+        "수학2",
         "확통"
       ],
-      "db_question_count": 2815,
+      "db_question_count": 3681,
       "mathflat_sosub": [
         [
           "적분",
@@ -5352,9 +5406,10 @@
       "db_chapter": "정적분의 활용(수II)",
       "db_subjects": [
         "수2",
-        "수2B"
+        "수2B",
+        "수학2"
       ],
-      "db_question_count": 2276,
+      "db_question_count": 2887,
       "mathflat_sosub": [
         [
           "적분",
@@ -5424,7 +5479,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 4351,
+      "db_question_count": 4376,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -5522,7 +5577,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 3242,
+      "db_question_count": 3283,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -5563,7 +5618,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 2504,
+      "db_question_count": 2547,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -5617,7 +5672,7 @@
         "수2",
         "확통"
       ],
-      "db_question_count": 4987,
+      "db_question_count": 5012,
       "mathflat_sosub": [
         [
           "확률",
@@ -5699,7 +5754,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 4201,
+      "db_question_count": 4282,
       "mathflat_sosub": [
         [
           "확률",
@@ -5769,7 +5824,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 499,
+      "db_question_count": 508,
       "mathflat_sosub": [
         [
           "확률",
@@ -5839,7 +5894,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 72,
+      "db_question_count": 82,
       "mathflat_sosub": [
         [
           "확률",
@@ -5880,7 +5935,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 3255,
+      "db_question_count": 3369,
       "mathflat_sosub": [
         [
           "통계",
@@ -5958,7 +6013,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 57,
+      "db_question_count": 58,
       "mathflat_sosub": [
         [
           "통계",
@@ -6011,7 +6066,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 1522,
+      "db_question_count": 1565,
       "mathflat_sosub": [
         [
           "통계",
@@ -6052,7 +6107,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 2771,
+      "db_question_count": 2940,
       "mathflat_sosub": [
         [
           "통계",
@@ -6130,7 +6185,7 @@
         "수하",
         "확통"
       ],
-      "db_question_count": 2415,
+      "db_question_count": 2636,
       "mathflat_sosub": [
         [
           "통계",
@@ -6236,6 +6291,1778 @@
       ]
     },
     {
+      "ssen_subject": "대수",
+      "db_chapter": "지수함수와 로그함수",
+      "db_subjects": [
+        "대수",
+        "수1",
+        "수학1"
+      ],
+      "db_question_count": 536,
+      "mathflat_sosub": [
+        [
+          "지수함수와 로그함수",
+          "지수함수와 로그함수",
+          "지수함수의 뜻과 그래프"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수함수와 로그함수",
+          "로그함수의 뜻과 그래프"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18227",
+          "name": "로그함수를 이용한 수의 대소 비교"
+        },
+        {
+          "code": "MF__18223",
+          "name": "로그함수의 그래프"
+        },
+        {
+          "code": "MF__18225",
+          "name": "로그함수의 그래프 위의 점"
+        },
+        {
+          "code": "MF__18224",
+          "name": "로그함수의 그래프의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__18219",
+          "name": "로그함수의 뜻"
+        },
+        {
+          "code": "MF__18221",
+          "name": "로그함수의 성질"
+        },
+        {
+          "code": "MF__18231",
+          "name": "로그함수의 최대·최소(1) y=log_a (px+q)+r 꼴"
+        },
+        {
+          "code": "MF__18233",
+          "name": "로그함수의 최대·최소(2) y=log_a (px²+qx+r) 꼴"
+        },
+        {
+          "code": "MF__18235",
+          "name": "로그함수의 최대·최소(3) log_a x 꼴이 반복되는 경우"
+        },
+        {
+          "code": "MF__18236",
+          "name": "로그함수의 최대·최소(4) 지수에 로그가 있는 경우"
+        },
+        {
+          "code": "MF__18237",
+          "name": "로그함수의 최대·최소(5) 산술평균과 기하평균을 이용"
+        },
+        {
+          "code": "MF__18238",
+          "name": "로그함수의 최대·최소(6)"
+        },
+        {
+          "code": "MF__18220",
+          "name": "로그함수의 함숫값"
+        },
+        {
+          "code": "MF__18211",
+          "name": "지수함수를 이용한 수의 대소 비교"
+        },
+        {
+          "code": "MF__18228",
+          "name": "지수함수와 로그함수의 역함수"
+        },
+        {
+          "code": "MF__18208",
+          "name": "지수함수의 그래프"
+        },
+        {
+          "code": "MF__18210",
+          "name": "지수함수의 그래프 위의 점"
+        },
+        {
+          "code": "MF__18209",
+          "name": "지수함수의 그래프의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__18204",
+          "name": "지수함수의 뜻"
+        },
+        {
+          "code": "MF__18206",
+          "name": "지수함수의 성질"
+        },
+        {
+          "code": "MF__18212",
+          "name": "지수함수의 최대·최소(1) y=a^(px+q)+r 꼴"
+        },
+        {
+          "code": "MF__18214",
+          "name": "지수함수의 최대·최소(2) y=a^(px²+qx+r) 꼴"
+        },
+        {
+          "code": "MF__18215",
+          "name": "지수함수의 최대·최소(3) a^x 꼴이 반복되는 경우"
+        },
+        {
+          "code": "MF__18216",
+          "name": "지수함수의 최대·최소(4) 산술평균과 기하평균을 이용"
+        },
+        {
+          "code": "MF__18218",
+          "name": "지수함수의 최대·최소(5)"
+        },
+        {
+          "code": "MF__18205",
+          "name": "지수함수의 함숫값"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "지수와 로그",
+      "db_subjects": [
+        "대수",
+        "수학1"
+      ],
+      "db_question_count": 23,
+      "mathflat_sosub": [
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "거듭제곱과 거듭제곱근"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "지수의 확장과 지수법칙"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "로그의 뜻과 성질"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "상용로그"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18164",
+          "name": "a^r이 자연수가 될 조건"
+        },
+        {
+          "code": "MF__18169",
+          "name": "a^x+a^(-x)꼴의 식의 값 구하기"
+        },
+        {
+          "code": "MF__18172",
+          "name": "a^x=b^y이 주어질 때 식의 값 구하기"
+        },
+        {
+          "code": "MF__18171",
+          "name": "a^x=k가 주어질 때 식의 값 구하기"
+        },
+        {
+          "code": "MF__18170",
+          "name": "{a^x-a^(-x)/a^x+a^(-x)}꼴의 식의 값 구하기"
+        },
+        {
+          "code": "MF__18481",
+          "name": "가우스가 포함된 로그의 값"
+        },
+        {
+          "code": "MF__18143",
+          "name": "거듭제곱근"
+        },
+        {
+          "code": "MF__18157",
+          "name": "거듭제곱근을 지수로 나타내기(1)"
+        },
+        {
+          "code": "MF__18161",
+          "name": "거듭제곱근을 지수로 나타내기(2)"
+        },
+        {
+          "code": "MF__18145",
+          "name": "거듭제곱근의 계산"
+        },
+        {
+          "code": "MF__18148",
+          "name": "거듭제곱근의 대소 비교"
+        },
+        {
+          "code": "MF__18163",
+          "name": "거듭제곱을 주어진 문자로 나타내기"
+        },
+        {
+          "code": "MF__18180",
+          "name": "로그에 대한 증명"
+        },
+        {
+          "code": "MF__18184",
+          "name": "로그와 이차방정식"
+        },
+        {
+          "code": "MF__9812",
+          "name": "로그의 값이 자연수가 되도록 하는 조건(1)"
+        },
+        {
+          "code": "MF__18200",
+          "name": "로그의 값이 자연수가 되도록 하는 조건(2)"
+        },
+        {
+          "code": "MF__18185",
+          "name": "로그의 대소 관계"
+        },
+        {
+          "code": "MF__18175",
+          "name": "로그의 밑과 진수의 조건"
+        },
+        {
+          "code": "MF__18177",
+          "name": "로그의 밑의 변환"
+        },
+        {
+          "code": "MF__18176",
+          "name": "로그의 성질"
+        },
+        {
+          "code": "MF__18181",
+          "name": "로그의 성질의 활용(1) log_a b=c가 주어진 경우"
+        },
+        {
+          "code": "MF__18182",
+          "name": "로그의 성질의 활용(2) a^x=b가 주어진 경우"
+        },
+        {
+          "code": "MF__18188",
+          "name": "로그의 성질의 활용(3) 실생활"
+        },
+        {
+          "code": "MF__18178",
+          "name": "로그의 여러 가지 성질"
+        },
+        {
+          "code": "MF__18186",
+          "name": "로그의 정수 부분과 소수 부분"
+        },
+        {
+          "code": "MF__18174",
+          "name": "로그의 정의"
+        },
+        {
+          "code": "MF__18147",
+          "name": "문자를 포함한 거듭제곱근의 계산"
+        },
+        {
+          "code": "MF__18189",
+          "name": "상용로그"
+        },
+        {
+          "code": "MF__18190",
+          "name": "상용로그의 값"
+        },
+        {
+          "code": "MF__18198",
+          "name": "상용로그의 소수 부분의 활용"
+        },
+        {
+          "code": "MF__18202",
+          "name": "상용로그의 실생활에의 활용(1) 관계식이 주어진 경우"
+        },
+        {
+          "code": "MF__18203",
+          "name": "상용로그의 실생활에의 활용(2) 일정하게 증가하거나 감소하는 경우"
+        },
+        {
+          "code": "MF__18193",
+          "name": "상용로그의 정수 부분과 소수 부분"
+        },
+        {
+          "code": "MF__18183",
+          "name": "식의 값 구하기"
+        },
+        {
+          "code": "MF__18195",
+          "name": "자리 수 구하기"
+        },
+        {
+          "code": "MF__18153",
+          "name": "지수가 실수인 식의 계산"
+        },
+        {
+          "code": "MF__18149",
+          "name": "지수가 정수인 식의 계산"
+        },
+        {
+          "code": "MF__18165",
+          "name": "지수법칙과 곱셈 공식"
+        },
+        {
+          "code": "MF__18173",
+          "name": "지수의 실생활에의 활용"
+        },
+        {
+          "code": "MF__18197",
+          "name": "최고 자리의 숫자 구하기"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "합성함수와 역함수",
+      "db_subjects": [
+        "공수2",
+        "수하"
+      ],
+      "db_question_count": 105,
+      "mathflat_sosub": [
+        [
+          "함수와 그래프",
+          "함수",
+          "함수의 합성"
+        ],
+        [
+          "함수와 그래프",
+          "함수",
+          "역함수"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16570",
+          "name": "f(ax+b) 꼴로 나타낸 함수"
+        },
+        {
+          "code": "MF__16572",
+          "name": "fⁿ 꼴의 합성함수"
+        },
+        {
+          "code": "MF__16569",
+          "name": "fｏg=gｏf인 경우"
+        },
+        {
+          "code": "MF__16571",
+          "name": "fｏg=h를 만족시키는 함수 f 또는 g 구하기"
+        },
+        {
+          "code": "MF__16584",
+          "name": "구간에 따라 다르게 정의된 함수의 역함수 값 구하기"
+        },
+        {
+          "code": "MF__16589",
+          "name": "그래프가 주어질 때 역함수의 함숫값 구하기"
+        },
+        {
+          "code": "MF__16574",
+          "name": "그래프가 주어질 때 합성함수의 함숫값 구하기"
+        },
+        {
+          "code": "MF__16579",
+          "name": "역함수 구하기"
+        },
+        {
+          "code": "MF__16577",
+          "name": "역함수가 존재하기 위한 조건"
+        },
+        {
+          "code": "MF__16576",
+          "name": "역함수와 함숫값"
+        },
+        {
+          "code": "MF__16585",
+          "name": "역함수와 합성함수의 성질"
+        },
+        {
+          "code": "MF__16588",
+          "name": "역함수의 그래프의 성질"
+        },
+        {
+          "code": "MF__16582",
+          "name": "역함수의 성질"
+        },
+        {
+          "code": "MF__16581",
+          "name": "함수와 그 역함수가 서로 같은 경우"
+        },
+        {
+          "code": "MF__16580",
+          "name": "합성함수와 역함수"
+        },
+        {
+          "code": "MF__16573",
+          "name": "합성함수의 그래프"
+        },
+        {
+          "code": "MF__16568",
+          "name": "합성함수의 함숫값"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학1",
+      "db_chapter": "여러가지 방정식",
+      "db_subjects": [
+        "공수1",
+        "수상하"
+      ],
+      "db_question_count": 22,
+      "mathflat_sosub": [
+        [
+          "방정식과 부등식",
+          "여러 가지 방정식과 부등식",
+          "삼차방정식과 사차방정식의 풀이"
+        ],
+        [
+          "방정식과 부등식",
+          "여러 가지 방정식과 부등식",
+          "미지수가 2개인 연립이차방정식"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16280",
+          "name": "ax⁴+bx³+cx²+bx+a=0 꼴의 방정식의 풀이"
+        },
+        {
+          "code": "MF__16279",
+          "name": "x⁴+ax²+b=0 꼴의 방정식 풀이"
+        },
+        {
+          "code": "MF__16297",
+          "name": "공통근을 갖는 이차방정식"
+        },
+        {
+          "code": "MF__16278",
+          "name": "공통부분이 있는 삼차방정식과 사차방정식의 풀이"
+        },
+        {
+          "code": "MF__16281",
+          "name": "근이 주어진 삼·사차방정식"
+        },
+        {
+          "code": "MF__16296",
+          "name": "대칭식으로 이루어진 연립이차방정식"
+        },
+        {
+          "code": "MF__16293",
+          "name": "두 이차방정식으로 이루어진 연립이차방정식"
+        },
+        {
+          "code": "MF__17216",
+          "name": "미지수가 2개인 연립일차방정식"
+        },
+        {
+          "code": "MF__17218",
+          "name": "미지수가 3개인 연립일차방정식"
+        },
+        {
+          "code": "MF__16288",
+          "name": "방정식 x³=1, x³=-1의 허근의 성질"
+        },
+        {
+          "code": "MF__16287",
+          "name": "사차방정식의 켤레근"
+        },
+        {
+          "code": "MF__16277",
+          "name": "삼차방정식과 사차방정식의 풀이"
+        },
+        {
+          "code": "MF__16291",
+          "name": "삼차방정식과 사차방정식의 활용"
+        },
+        {
+          "code": "MF__16284",
+          "name": "삼차방정식의 근과 계수의 관계"
+        },
+        {
+          "code": "MF__16283",
+          "name": "삼차방정식의 근의 조건"
+        },
+        {
+          "code": "MF__16285",
+          "name": "삼차방정식의 작성"
+        },
+        {
+          "code": "MF__16286",
+          "name": "삼차방정식의 켤레근"
+        },
+        {
+          "code": "MF__16294",
+          "name": "상수항 또는 이차항을 소거하는 연립이차방정식"
+        },
+        {
+          "code": "MF__16301",
+          "name": "실수 조건의 부정방정식"
+        },
+        {
+          "code": "MF__16299",
+          "name": "연립이차방정식의 해의 조건"
+        },
+        {
+          "code": "MF__16300",
+          "name": "연립이차방정식의 활용"
+        },
+        {
+          "code": "MF__17221",
+          "name": "연립일차방정식의 활용"
+        },
+        {
+          "code": "MF__16292",
+          "name": "일차방정식과 이차방정식으로 이루어진 연립이차방정식"
+        },
+        {
+          "code": "MF__16303",
+          "name": "정수 조건의 부정방정식"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "함수의 극한과 연속",
+      "db_subjects": [
+        "미적분1",
+        "수2",
+        "수학2"
+      ],
+      "db_question_count": 18,
+      "mathflat_sosub": [
+        [
+          "함수의 극한과 연속",
+          "함수의 극한",
+          "함수의 극한"
+        ],
+        [
+          "함수의 극한과 연속",
+          "함수의 극한",
+          "함수의 극한에 대한 성질"
+        ],
+        [
+          "함수의 극한과 연속",
+          "함수의 연속",
+          "함수의 연속"
+        ],
+        [
+          "함수의 극한과 연속",
+          "함수의 연속",
+          "연속함수의 성질"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18516",
+          "name": "(x-a)f(x)꼴의 함수의 연속"
+        },
+        {
+          "code": "MF__18494",
+          "name": "0/0꼴의 극한(1) 유리식"
+        },
+        {
+          "code": "MF__18495",
+          "name": "0/0꼴의 극한(2) 무리식"
+        },
+        {
+          "code": "MF__18497",
+          "name": "∞-∞꼴의 극한"
+        },
+        {
+          "code": "MF__18496",
+          "name": "∞/∞꼴의 극한"
+        },
+        {
+          "code": "MF__18498",
+          "name": "∞×0 꼴의 극한"
+        },
+        {
+          "code": "MF__18491",
+          "name": "가우스 기호를 포함한 함수의 극한"
+        },
+        {
+          "code": "MF__18515",
+          "name": "가우스 기호를 포함한 함수의 연속"
+        },
+        {
+          "code": "MF__18504",
+          "name": "구간의 뜻"
+        },
+        {
+          "code": "MF__18500",
+          "name": "다항함수의 결정"
+        },
+        {
+          "code": "MF__18499",
+          "name": "미정계수의 결정"
+        },
+        {
+          "code": "MF__18519",
+          "name": "사잇값 정리(1) 실근이 존재하는 구간"
+        },
+        {
+          "code": "MF__18522",
+          "name": "사잇값 정리(2) 실근의 개수"
+        },
+        {
+          "code": "MF__18523",
+          "name": "사잇값 정리의 실생활에의 활용"
+        },
+        {
+          "code": "MF__18517",
+          "name": "연속함수의 성질"
+        },
+        {
+          "code": "MF__18490",
+          "name": "절댓값 기호를 포함한 함수의 극한"
+        },
+        {
+          "code": "MF__18518",
+          "name": "최대·최소 정리"
+        },
+        {
+          "code": "MF__18509",
+          "name": "함수가 연속일 조건(1)"
+        },
+        {
+          "code": "MF__9818",
+          "name": "함수가 연속일 조건(2)"
+        },
+        {
+          "code": "MF__18507",
+          "name": "함수의 그래프와 연속"
+        },
+        {
+          "code": "MF__18488",
+          "name": "함수의 극한값 구하기"
+        },
+        {
+          "code": "MF__18487",
+          "name": "함수의 극한값의 존재"
+        },
+        {
+          "code": "MF__18493",
+          "name": "함수의 극한에 대한 성질"
+        },
+        {
+          "code": "MF__18501",
+          "name": "함수의 극한의 대소 관계"
+        },
+        {
+          "code": "MF__18503",
+          "name": "함수의 극한의 활용"
+        },
+        {
+          "code": "MF__18485",
+          "name": "함수의 수렴과 발산"
+        },
+        {
+          "code": "MF__18505",
+          "name": "함수의 연속"
+        },
+        {
+          "code": "MF__18492",
+          "name": "합성함수의 극한"
+        },
+        {
+          "code": "MF__18508",
+          "name": "합성함수의 연속"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "집합과 명제",
+      "db_subjects": [
+        "수하"
+      ],
+      "db_question_count": 13,
+      "mathflat_sosub": [
+        [
+          "집합과 명제",
+          "집합",
+          "집합의 개념과 표현"
+        ],
+        [
+          "집합과 명제",
+          "집합",
+          "두 집합 사이의 포함관계"
+        ],
+        [
+          "집합과 명제",
+          "집합",
+          "집합의 연산과 벤 다이어그램"
+        ],
+        [
+          "집합과 명제",
+          "명제",
+          "명제와 조건"
+        ],
+        [
+          "집합과 명제",
+          "명제",
+          "명제의 역과 대우"
+        ],
+        [
+          "집합과 명제",
+          "명제",
+          "충분조건과 필요조건"
+        ],
+        [
+          "집합과 명제",
+          "명제",
+          "대우를 이용한 증명법과 귀류법"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16484",
+          "name": "A⊂X⊂B를 만족하는 집합 X의 개수"
+        },
+        {
+          "code": "MF__16522",
+          "name": "´모든´이나 ´어떤´을 포함한 명제의 참, 거짓"
+        },
+        {
+          "code": "MF__16523",
+          "name": "거짓인 명제의 반례"
+        },
+        {
+          "code": "MF__16537",
+          "name": "귀류법"
+        },
+        {
+          "code": "MF__16469",
+          "name": "기호 ∈, ⊂의 사용"
+        },
+        {
+          "code": "MF__16536",
+          "name": "대우를 이용한 명제의 증명"
+        },
+        {
+          "code": "MF__16498",
+          "name": "드모르간의 법칙"
+        },
+        {
+          "code": "MF__16516",
+          "name": "명제"
+        },
+        {
+          "code": "MF__16520",
+          "name": "명제 p→q의 참, 거짓"
+        },
+        {
+          "code": "MF__16524",
+          "name": "명제가 참이 되도록 하는 미지수 구하기"
+        },
+        {
+          "code": "MF__16518",
+          "name": "명제와 조건의 부정"
+        },
+        {
+          "code": "MF__16527",
+          "name": "명제의 대우를 이용하여 미지수 구하기"
+        },
+        {
+          "code": "MF__16526",
+          "name": "명제의 역과 대우의 참, 거짓"
+        },
+        {
+          "code": "MF__16521",
+          "name": "명제의 참, 거짓과 진리집합"
+        },
+        {
+          "code": "MF__16507",
+          "name": "방정식 또는 부등식의 해의 집합의 연산"
+        },
+        {
+          "code": "MF__16505",
+          "name": "배수 또는 약수의 집합의 연산"
+        },
+        {
+          "code": "MF__16490",
+          "name": "벤다이어그램이 나타내는 집합"
+        },
+        {
+          "code": "MF__16538",
+          "name": "부등식의 증명(1) 두 식의 차를 이용한 대소 비교"
+        },
+        {
+          "code": "MF__16539",
+          "name": "부등식의 증명(2) 두 식의 제곱의 차를 이용한 대소 비교"
+        },
+        {
+          "code": "MF__16472",
+          "name": "부분집합"
+        },
+        {
+          "code": "MF__16480",
+          "name": "부분집합의 개수"
+        },
+        {
+          "code": "MF__16528",
+          "name": "삼단논법"
+        },
+        {
+          "code": "MF__16529",
+          "name": "삼단논법과 명제의 추론"
+        },
+        {
+          "code": "MF__16506",
+          "name": "새로운 연산기호로 정의한 집합의 연산"
+        },
+        {
+          "code": "MF__16474",
+          "name": "서로 같은 집합"
+        },
+        {
+          "code": "MF__16476",
+          "name": "서로 같은 집합이 주어졌을 때 미지수 구하기"
+        },
+        {
+          "code": "MF__16488",
+          "name": "서로소인 집합"
+        },
+        {
+          "code": "MF__16541",
+          "name": "실수의 성질을 이용한 절대부등식의 증명"
+        },
+        {
+          "code": "MF__16489",
+          "name": "여집합과 차집합"
+        },
+        {
+          "code": "MF__16468",
+          "name": "원소의 조건을 만족시키는 집합"
+        },
+        {
+          "code": "MF__16466",
+          "name": "유한집합과 무한집합"
+        },
+        {
+          "code": "MF__16467",
+          "name": "유한집합의 원소의 개수"
+        },
+        {
+          "code": "MF__16510",
+          "name": "유한집합의 원소의 개수(1)"
+        },
+        {
+          "code": "MF__16512",
+          "name": "유한집합의 원소의 개수(2) 최댓값과 최솟값"
+        },
+        {
+          "code": "MF__16513",
+          "name": "유한집합의 원소의 개수의 활용(1)"
+        },
+        {
+          "code": "MF__16515",
+          "name": "유한집합의 원소의 개수의 활용(2) 최댓값과 최솟값"
+        },
+        {
+          "code": "MF__16540",
+          "name": "절대부등식"
+        },
+        {
+          "code": "MF__16542",
+          "name": "절댓값 기호를 포함한 절대부등식"
+        },
+        {
+          "code": "MF__16519",
+          "name": "조건의 진리집합"
+        },
+        {
+          "code": "MF__16477",
+          "name": "진부분집합"
+        },
+        {
+          "code": "MF__16478",
+          "name": "집합 사이의 포함 관계"
+        },
+        {
+          "code": "MF__16479",
+          "name": "집합 사이의 포함 관계가 성립하도록 하는 상수 구하기"
+        },
+        {
+          "code": "MF__16464",
+          "name": "집합과 원소 사이의 관계"
+        },
+        {
+          "code": "MF__16470",
+          "name": "집합을 원소로 가지는 집합"
+        },
+        {
+          "code": "MF__16462",
+          "name": "집합의 뜻"
+        },
+        {
+          "code": "MF__16501",
+          "name": "집합의 연산 법칙"
+        },
+        {
+          "code": "MF__16504",
+          "name": "집합의 연산 법칙과 포함 관계"
+        },
+        {
+          "code": "MF__16496",
+          "name": "집합의 연산과 부분집합의 개수"
+        },
+        {
+          "code": "MF__16494",
+          "name": "집합의 연산을 이용하여 미지수 구하기"
+        },
+        {
+          "code": "MF__16500",
+          "name": "집합의 연산을 이용한 여러 가지 표현"
+        },
+        {
+          "code": "MF__16492",
+          "name": "집합의 연산의 성질"
+        },
+        {
+          "code": "MF__16463",
+          "name": "집합의 원소 구하기"
+        },
+        {
+          "code": "MF__16465",
+          "name": "집합의 표현 방법"
+        },
+        {
+          "code": "MF__16530",
+          "name": "충분조건, 필요조건, 필요충분조건"
+        },
+        {
+          "code": "MF__16535",
+          "name": "충분조건, 필요조건, 필요충분조건과 삼단논법"
+        },
+        {
+          "code": "MF__16534",
+          "name": "충분조건, 필요조건, 필요충분조건과 진리집합"
+        },
+        {
+          "code": "MF__16533",
+          "name": "충분조건, 필요조건, 필요충분조건을 만족하는 미지수 구하기"
+        },
+        {
+          "code": "MF__16483",
+          "name": "특정한 원소를 갖거나 갖지 않는 부분집합의 개수"
+        },
+        {
+          "code": "MF__16487",
+          "name": "합집합과 교집합"
+        },
+        {
+          "code": "MF__16499",
+          "name": "항상 같은 집합 구하기"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "유리함수와 무리함수",
+      "db_subjects": [
+        "공수2"
+      ],
+      "db_question_count": 8,
+      "mathflat_sosub": [
+        [
+          "함수와 그래프",
+          "유리함수와 무리함수",
+          "유리함수의 그래프"
+        ],
+        [
+          "함수와 그래프",
+          "유리함수와 무리함수",
+          "무리함수의 그래프"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16601",
+          "name": "(분자의 차수)≥(분모의 차수)인 유리식의 변형"
+        },
+        {
+          "code": "MF__16648",
+          "name": "그래프를 이용하여 무리함수의 식 구하기"
+        },
+        {
+          "code": "MF__16624",
+          "name": "그래프를 이용하여 유리함수의 식 구하기"
+        },
+        {
+          "code": "MF__16640",
+          "name": "무리수가 서로 같을 조건"
+        },
+        {
+          "code": "MF__16635",
+          "name": "무리수의 정수 부분과 소수 부분"
+        },
+        {
+          "code": "MF__16636",
+          "name": "무리식의 값 구하기"
+        },
+        {
+          "code": "MF__16637",
+          "name": "무리식의 값(1) x+y, xy의 값이 주어질 때"
+        },
+        {
+          "code": "MF__16638",
+          "name": "무리식의 값(2) x=√a+√b, y=√a-√b의 꼴이 주어질 때"
+        },
+        {
+          "code": "MF__16639",
+          "name": "무리식의 값(3) x=a+√b의 꼴이 주어질 때"
+        },
+        {
+          "code": "MF__16631",
+          "name": "무리식의 값이 실수가 되기 위한 조건"
+        },
+        {
+          "code": "MF__16634",
+          "name": "무리식의 계산"
+        },
+        {
+          "code": "MF__16654",
+          "name": "무리함수와 그 역함수의 교점 구하기"
+        },
+        {
+          "code": "MF__16643",
+          "name": "무리함수의 그래프"
+        },
+        {
+          "code": "MF__16647",
+          "name": "무리함수의 그래프가 지나는 사분면"
+        },
+        {
+          "code": "MF__16655",
+          "name": "무리함수의 그래프와 직선의 위치관계"
+        },
+        {
+          "code": "MF__16646",
+          "name": "무리함수의 그래프의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__16641",
+          "name": "무리함수의 뜻"
+        },
+        {
+          "code": "MF__16652",
+          "name": "무리함수의 역함수"
+        },
+        {
+          "code": "MF__16642",
+          "name": "무리함수의 정의역과 치역"
+        },
+        {
+          "code": "MF__16649",
+          "name": "무리함수의 최대·최소"
+        },
+        {
+          "code": "MF__16653",
+          "name": "무리함수의 합성함수와 역함수"
+        },
+        {
+          "code": "MF__16602",
+          "name": "부분분수로의 변형"
+        },
+        {
+          "code": "MF__16604",
+          "name": "분모 또는 분자가 분수식인 유리식"
+        },
+        {
+          "code": "MF__16614",
+          "name": "비례식의 활용"
+        },
+        {
+          "code": "MF__16600",
+          "name": "유리식과 항등식"
+        },
+        {
+          "code": "MF__16606",
+          "name": "유리식의 값(1) 곱셈 공식 변형 이용"
+        },
+        {
+          "code": "MF__16608",
+          "name": "유리식의 값(2) 비례식이 주어질 때"
+        },
+        {
+          "code": "MF__16609",
+          "name": "유리식의 값(3) {x/a}={y/b}={z/c}의 꼴이 주어질 때"
+        },
+        {
+          "code": "MF__16610",
+          "name": "유리식의 값(4) 관계식이 주어질 때"
+        },
+        {
+          "code": "MF__16597",
+          "name": "유리식의 뜻과 성질"
+        },
+        {
+          "code": "MF__16598",
+          "name": "유리식의 사칙연산"
+        },
+        {
+          "code": "MF__16618",
+          "name": "유리함수의 그래프"
+        },
+        {
+          "code": "MF__16623",
+          "name": "유리함수의 그래프가 지나는 사분면"
+        },
+        {
+          "code": "MF__16626",
+          "name": "유리함수의 그래프와 직선의 위치 관계"
+        },
+        {
+          "code": "MF__16622",
+          "name": "유리함수의 그래프의 대칭성"
+        },
+        {
+          "code": "MF__16625",
+          "name": "유리함수의 그래프의 성질"
+        },
+        {
+          "code": "MF__16621",
+          "name": "유리함수의 그래프의 점근선"
+        },
+        {
+          "code": "MF__16619",
+          "name": "유리함수의 그래프의 평행이동"
+        },
+        {
+          "code": "MF__16615",
+          "name": "유리함수의 뜻"
+        },
+        {
+          "code": "MF__16628",
+          "name": "유리함수의 역함수"
+        },
+        {
+          "code": "MF__16616",
+          "name": "유리함수의 정의역과 치역"
+        },
+        {
+          "code": "MF__16620",
+          "name": "유리함수의 최대·최소"
+        },
+        {
+          "code": "MF__16627",
+          "name": "유리함수의 합성"
+        },
+        {
+          "code": "MF__16629",
+          "name": "유리함수의 합성함수와 역함수"
+        },
+        {
+          "code": "MF__16633",
+          "name": "음수의 제곱근의 성질"
+        },
+        {
+          "code": "MF__16656",
+          "name": "절댓값 기호를 포함한 무리함수의 그래프"
+        },
+        {
+          "code": "MF__16632",
+          "name": "제곱근의 성질"
+        },
+        {
+          "code": "MF__16630",
+          "name": "특수한 꼴의 유리함수"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "확통",
+      "db_chapter": "이항분포, 정규분포",
+      "db_subjects": [
+        "확통"
+      ],
+      "db_question_count": 7,
+      "mathflat_sosub": [
+        [
+          "통계",
+          "확률분포",
+          "이항분포"
+        ],
+        [
+          "통계",
+          "확률분포",
+          "정규분포"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__19409",
+          "name": "이항분포"
+        },
+        {
+          "code": "MF__19411",
+          "name": "이항분포에서의 평균, 분산, 표준편차(1) 이항분포가 주어진 경우"
+        },
+        {
+          "code": "MF__19412",
+          "name": "이항분포에서의 평균, 분산, 표준편차(2) 이항분포가 주어지지 않은 경우"
+        },
+        {
+          "code": "MF__19410",
+          "name": "이항분포에서의 확률"
+        },
+        {
+          "code": "MF__19427",
+          "name": "이항분포와 정규분포의 관계"
+        },
+        {
+          "code": "MF__19428",
+          "name": "이항분포와 정규분포의 관계의 활용(1) 확률 구하기"
+        },
+        {
+          "code": "MF__19429",
+          "name": "이항분포와 정규분포의 관계의 활용(2) 미지수의 값 구하기"
+        },
+        {
+          "code": "MF__19415",
+          "name": "정규분포"
+        },
+        {
+          "code": "MF__19416",
+          "name": "정규분포곡선의 성질"
+        },
+        {
+          "code": "MF__19417",
+          "name": "정규분포에서의 확률"
+        },
+        {
+          "code": "MF__19419",
+          "name": "정규분포의 표준화"
+        },
+        {
+          "code": "MF__19422",
+          "name": "정규분포의 활용(1) 확률 구하기"
+        },
+        {
+          "code": "MF__19423",
+          "name": "정규분포의 활용(2) 도수 구하기"
+        },
+        {
+          "code": "MF__19424",
+          "name": "정규분포의 활용(3) 미지수의 값 구하기"
+        },
+        {
+          "code": "MF__19425",
+          "name": "정규분포의 활용(4) 최대, 최소를 만족시키는 값 구하기"
+        },
+        {
+          "code": "MF__19426",
+          "name": "정규분포의 활용(5) 표준화하여 확률 비교하기"
+        },
+        {
+          "code": "MF__19414",
+          "name": "큰수의 법칙"
+        },
+        {
+          "code": "MF__19421",
+          "name": "표준화하여 미지수의 값 구하기"
+        },
+        {
+          "code": "MF__19420",
+          "name": "표준화하여 확률 구하기"
+        },
+        {
+          "code": "MF__19413",
+          "name": "확률변수 aX+b의 평균, 분산, 표준편차(3) 이항분포를 따르는 경우(실생활문제)"
+        },
+        {
+          "code": "MF__19430",
+          "name": "확률분포(대수, 미적분1을 이수한 경우)"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "수열의 귀납적 정의",
+      "db_subjects": [
+        "대수",
+        "수1",
+        "수학1"
+      ],
+      "db_question_count": 9,
+      "mathflat_sosub": [
+        [
+          "수열",
+          "수학적 귀납법",
+          "수열의 귀납적 정의"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18461",
+          "name": "a_(n+1)=a_n+f(n) 꼴로 정의된 수열"
+        },
+        {
+          "code": "MF__18462",
+          "name": "a_(n+1)=a_n·f(n) 꼴로 정의된 수열"
+        },
+        {
+          "code": "MF__18473",
+          "name": "a_n과 S_n 사이의 관계식이 주어진 수열"
+        },
+        {
+          "code": "MF__18472",
+          "name": "같은 수가 반복되는 수열"
+        },
+        {
+          "code": "MF__18463",
+          "name": "귀납적으로 정의된 여러 가지 수열(1)"
+        },
+        {
+          "code": "MF__18464",
+          "name": "귀납적으로 정의된 여러 가지 수열(2)"
+        },
+        {
+          "code": "MF__18460",
+          "name": "등비수열의 귀납적 정의"
+        },
+        {
+          "code": "MF__18459",
+          "name": "등차수열의 귀납적 정의"
+        },
+        {
+          "code": "MF__18474",
+          "name": "수열의 귀납적 정의의 도형에의 활용"
+        },
+        {
+          "code": "MF__18475",
+          "name": "수열의 귀납적 정의의 실생활에의 활용"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "도형의 방정식",
+      "db_subjects": [
+        "공수2",
+        "수상수하",
+        "수하"
+      ],
+      "db_question_count": 94,
+      "mathflat_sosub": [
+        [
+          "도형의 방정식",
+          "평면좌표",
+          "선분의 내분, 내분점의 좌표"
+        ],
+        [
+          "도형의 방정식",
+          "직선의 방정식",
+          "두 직선의 평행 조건과 수직 조건"
+        ],
+        [
+          "도형의 방정식",
+          "직선의 방정식",
+          "점과 직선 사이의 거리"
+        ],
+        [
+          "도형의 방정식",
+          "원의 방정식",
+          "원의 방정식과 그래프"
+        ],
+        [
+          "도형의 방정식",
+          "원의 방정식",
+          "좌표평면에서 원과 직선의 위치 관계"
+        ],
+        [
+          "도형의 방정식",
+          "도형의 이동",
+          "평행이동"
+        ],
+        [
+          "도형의 방정식",
+          "도형의 이동",
+          "대칭이동"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16203",
+          "name": "f(x, y)=0의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__16119",
+          "name": "x절편·y절편과 삼각형의 넓이"
+        },
+        {
+          "code": "MF__16154",
+          "name": "x축 또는 y축에 접하는 원의 방정식"
+        },
+        {
+          "code": "MF__16090",
+          "name": "x축(y축) 위의 있는 점에서 같은 거리에 있는 점 구하기"
+        },
+        {
+          "code": "MF__16155",
+          "name": "x축과 y축에 동시에 접하는 원의 방정식"
+        },
+        {
+          "code": "MF__16198",
+          "name": "y=x, y=-x에 대한 대칭이동"
+        },
+        {
+          "code": "MF__16121",
+          "name": "계수의 부호와 그래프의 개형"
+        },
+        {
+          "code": "MF__16167",
+          "name": "공통접선의 길이"
+        },
+        {
+          "code": "MF__16163",
+          "name": "공통현의 길이"
+        },
+        {
+          "code": "MF__16125",
+          "name": "기울기가 미정인 직선이 지나는 범위"
+        },
+        {
+          "code": "MF__16118",
+          "name": "기울기의 표현과 관련된 문제"
+        },
+        {
+          "code": "MF__16204",
+          "name": "대칭이동의 활용(1) 거리의 최솟값"
+        },
+        {
+          "code": "MF__16205",
+          "name": "대칭이동의 활용(2) 다른 도형과의 위치 관계"
+        },
+        {
+          "code": "MF__16122",
+          "name": "도형의 넓이를 이등분하는 직선의 방정식(1)"
+        },
+        {
+          "code": "MF__16123",
+          "name": "도형의 넓이를 이등분하는 직선의 방정식(2)"
+        },
+        {
+          "code": "MF__16197",
+          "name": "도형의 대칭이동"
+        },
+        {
+          "code": "MF__16190",
+          "name": "도형의 평행이동"
+        },
+        {
+          "code": "MF__16200",
+          "name": "도형의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__16160",
+          "name": "두 원의 교점을 지나는 원의 방정식"
+        },
+        {
+          "code": "MF__16161",
+          "name": "두 원의 교점을 지나는 직선의 방정식"
+        },
+        {
+          "code": "MF__16166",
+          "name": "두 원의 위치 관계와 중심거리"
+        },
+        {
+          "code": "MF__16096",
+          "name": "두 점 사이의 거리의 활용(1) 삼각형의 모양"
+        },
+        {
+          "code": "MF__16093",
+          "name": "두 점 사이의 거리의 활용(2) 선분 길이의 합의 최솟값"
+        },
+        {
+          "code": "MF__16095",
+          "name": "두 점 사이의 거리의 활용(3) 거리의 제곱의 합의 최솟값"
+        },
+        {
+          "code": "MF__16100",
+          "name": "두 점 사이의 거리의 활용(4)"
+        },
+        {
+          "code": "MF__16148",
+          "name": "두 점을 지름의 양 끝 점으로 하는 원의 방정식"
+        },
+        {
+          "code": "MF__16129",
+          "name": "두 직선 ax+by+c=0, a'x+b'y+c'=0의 위치 관계"
+        },
+        {
+          "code": "MF__16128",
+          "name": "두 직선 y=mx+n, y=m'x+n'의 위치 관계"
+        },
+        {
+          "code": "MF__16144",
+          "name": "두 직선으로부터 같은 거리에 있는 점의 자취 (각의 이등분선의 방정식)"
+        },
+        {
+          "code": "MF__16124",
+          "name": "두 직선의 교점을 지나는 직선의 방정식"
+        },
+        {
+          "code": "MF__16108",
+          "name": "등식을 만족시키는 선분의 연장선 위의 점 구하기"
+        },
+        {
+          "code": "MF__16106",
+          "name": "삼각형의 내각의 이등분선"
+        },
+        {
+          "code": "MF__16141",
+          "name": "삼각형의 넓이"
+        },
+        {
+          "code": "MF__16103",
+          "name": "삼각형의 무게중심"
+        },
+        {
+          "code": "MF__16105",
+          "name": "삼각형의 세 변의 중점/일정한 내분점이 주어질 때의 무게중심"
+        },
+        {
+          "code": "MF__16133",
+          "name": "삼각형의 수선의 교점"
+        },
+        {
+          "code": "MF__16092",
+          "name": "삼각형의 외심"
+        },
+        {
+          "code": "MF__16109",
+          "name": "선분의 내분점의 활용(1)"
+        },
+        {
+          "code": "MF__16110",
+          "name": "선분의 내분점의 활용(2) 평행사변형"
+        },
+        {
+          "code": "MF__16132",
+          "name": "선분의 수직이등분선의 방정식"
+        },
+        {
+          "code": "MF__16149",
+          "name": "세 점을 지나는 원의 방정식"
+        },
+        {
+          "code": "MF__16120",
+          "name": "세 점이 한 직선 위에 있을 조건"
+        },
+        {
+          "code": "MF__16130",
+          "name": "세 직선의 위치 관계"
+        },
+        {
+          "code": "MF__16131",
+          "name": "세 직선이 삼각형을 이루지 않는 경우"
+        },
+        {
+          "code": "MF__16087",
+          "name": "수직선 위의 두 점 사이의 거리 구하기"
+        },
+        {
+          "code": "MF__16101",
+          "name": "수직선 위의 선분의 내분점 구하기"
+        },
+        {
+          "code": "MF__16156",
+          "name": "원 밖의 한 점과 원 위의 점 사이의 거리"
+        },
+        {
+          "code": "MF__16176",
+          "name": "원 위의 점과 직선 사이의 거리의 최대·최소"
+        },
+        {
+          "code": "MF__16169",
+          "name": "원과 직선의 위치 관계"
+        },
+        {
+          "code": "MF__16195",
+          "name": "원의 대칭이동"
+        },
+        {
+          "code": "MF__16146",
+          "name": "원의 방정식"
+        },
+        {
+          "code": "MF__16151",
+          "name": "원의 방정식이 되기 위한 조건"
+        },
+        {
+          "code": "MF__16178",
+          "name": "원의 접선의 방정식(1) 원 위의 한 점(접점)이 주어질 때"
+        },
+        {
+          "code": "MF__16179",
+          "name": "원의 접선의 방정식(2) 기울기가 주어질 때"
+        },
+        {
+          "code": "MF__16180",
+          "name": "원의 접선의 방정식(3) 원 밖의 한 점이 주어질 때"
+        },
+        {
+          "code": "MF__16184",
+          "name": "원의 접선의 방정식의 활용"
+        },
+        {
+          "code": "MF__16188",
+          "name": "원의 평행이동"
+        },
+        {
+          "code": "MF__16112",
+          "name": "자취의 방정식 - 점의 자취"
+        },
+        {
+          "code": "MF__16158",
+          "name": "자취의 방정식(1) 길이의 비를 만족시키는 점이 나타내는 도형의 방정식"
+        },
+        {
+          "code": "MF__16159",
+          "name": "자취의 방정식(2)"
+        },
+        {
+          "code": "MF__16135",
+          "name": "점과 직선 사이의 거리"
+        },
+        {
+          "code": "MF__16136",
+          "name": "점과 직선 사이의 거리의 활용"
+        },
+        {
+          "code": "MF__16201",
+          "name": "점에 대한 대칭이동"
+        },
+        {
+          "code": "MF__16193",
+          "name": "점의 대칭이동"
+        },
+        {
+          "code": "MF__16185",
+          "name": "점의 평행이동(1) 평행이동이 주어진 경우"
+        },
+        {
+          "code": "MF__16186",
+          "name": "점의 평행이동(2) 평행이동이 주어지지 않은 경우"
+        },
+        {
+          "code": "MF__16199",
+          "name": "점의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__16175",
+          "name": "접선의 길이"
+        },
+        {
+          "code": "MF__16126",
+          "name": "정점을 지나는 직선의 방정식"
+        },
+        {
+          "code": "MF__16127",
+          "name": "정점을 지나는 직선의 활용"
+        },
+        {
+          "code": "MF__16107",
+          "name": "조건이 주어지는 경우의 선분의 내분점"
+        },
+        {
+          "code": "MF__16099",
+          "name": "좌표를 이용하여 도형의 성질 확인하기"
+        },
+        {
+          "code": "MF__16088",
+          "name": "좌표평면 위의 두 점 사이의 거리 구하기"
+        },
+        {
+          "code": "MF__16102",
+          "name": "좌표평면 위의 선분의 내분점 구하기"
+        },
+        {
+          "code": "MF__16145",
+          "name": "주어진 관계식을 만족시키는 점의 자취"
+        },
+        {
+          "code": "MF__16134",
+          "name": "주어진 이차방정식이 두 직선을 나타낼 조건 구하기"
+        },
+        {
+          "code": "MF__16150",
+          "name": "중심에 대한 조건이 주어진 원의 방정식"
+        },
+        {
+          "code": "MF__16091",
+          "name": "직선 위의 점에서 같은 거리에 있는 점 구하기"
+        },
+        {
+          "code": "MF__16202",
+          "name": "직선에 대한 대칭이동"
+        },
+        {
+          "code": "MF__16194",
+          "name": "직선의 대칭이동"
+        },
+        {
+          "code": "MF__16113",
+          "name": "직선의 방정식(1) 한 점과 기울기가 주어질 때"
+        },
+        {
+          "code": "MF__16114",
+          "name": "직선의 방정식(2) x축과 이루는 각의 크기가 주어질 때"
+        },
+        {
+          "code": "MF__16115",
+          "name": "직선의 방정식(3) 두 점이 주어질 때"
+        },
+        {
+          "code": "MF__16116",
+          "name": "직선의 방정식(4) x절편, y절편이 주어질 때"
+        },
+        {
+          "code": "MF__16117",
+          "name": "직선의 방정식(5) 평행 또는 수직 조건이 주어질 때"
+        },
+        {
+          "code": "MF__16187",
+          "name": "직선의 평행이동"
+        },
+        {
+          "code": "MF__16165",
+          "name": "직선이 원의 넓이를 이등분할 조건"
+        },
+        {
+          "code": "MF__16098",
+          "name": "파푸스의 정리(중선정리)"
+        },
+        {
+          "code": "MF__16206",
+          "name": "평행이동과 대칭이동의 활용"
+        },
+        {
+          "code": "MF__16191",
+          "name": "평행이동의 활용"
+        },
+        {
+          "code": "MF__16137",
+          "name": "평행한 두 직선 사이의 거리"
+        },
+        {
+          "code": "MF__16196",
+          "name": "포물선의 대칭이동"
+        },
+        {
+          "code": "MF__16189",
+          "name": "포물선의 평행이동"
+        },
+        {
+          "code": "MF__16174",
+          "name": "현의 길이"
+        }
+      ]
+    },
+    {
       "ssen_subject": "확통",
       "db_chapter": "여러가지 순열",
       "db_subjects": [
@@ -6290,7 +8117,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 25,
+      "db_question_count": 57,
       "mathflat_sosub": [
         [
           "경우의 수",
@@ -6339,7 +8166,7 @@
       "db_subjects": [
         "확통"
       ],
-      "db_question_count": 154,
+      "db_question_count": 200,
       "mathflat_sosub": [
         [
           "확률",
@@ -6772,9 +8599,10 @@
       "ssen_subject": "미적분1",
       "db_chapter": "정적분의 활용",
       "db_subjects": [
+        "미적1",
         "수2"
       ],
-      "db_question_count": 79,
+      "db_question_count": 204,
       "mathflat_sosub": [
         [
           "적분",
@@ -6844,7 +8672,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 42,
+      "db_question_count": 59,
       "mathflat_sosub": [
         [
           "적분",
@@ -6912,9 +8740,10 @@
       "ssen_subject": "미적분1",
       "db_chapter": "정적분의 활용(미적1)",
       "db_subjects": [
+        "미적1",
         "수2"
       ],
-      "db_question_count": 31,
+      "db_question_count": 57,
       "mathflat_sosub": [
         [
           "적분",
@@ -6984,7 +8813,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 11,
+      "db_question_count": 12,
       "mathflat_sosub": [
         [
           "적분",
@@ -7052,9 +8881,10 @@
       "ssen_subject": "미적분1",
       "db_chapter": "도함수의 활용(미적1)",
       "db_subjects": [
+        "미적1",
         "수2"
       ],
-      "db_question_count": 29,
+      "db_question_count": 56,
       "mathflat_sosub": [
         [
           "미분",
@@ -7610,7 +9440,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 45,
+      "db_question_count": 48,
       "mathflat_sosub": [
         [
           "미분",
@@ -7708,7 +9538,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 19,
+      "db_question_count": 20,
       "mathflat_sosub": [
         [
           "미분",
@@ -8110,9 +9940,11 @@
       "ssen_subject": "미적분1",
       "db_chapter": "접선의 방정식(미적1)",
       "db_subjects": [
+        "미적1",
+        "미적분1",
         "수2"
       ],
-      "db_question_count": 54,
+      "db_question_count": 92,
       "mathflat_sosub": [
         [
           "미분",
@@ -8208,9 +10040,11 @@
       "ssen_subject": "미적분1",
       "db_chapter": "접선의 방정식",
       "db_subjects": [
-        "수2"
+        "미적분1",
+        "수2",
+        "수학2"
       ],
-      "db_question_count": 10,
+      "db_question_count": 54,
       "mathflat_sosub": [
         [
           "미분",
@@ -8308,7 +10142,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 57,
+      "db_question_count": 69,
       "mathflat_sosub": [
         [
           "미분",
@@ -8528,7 +10362,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 18,
+      "db_question_count": 23,
       "mathflat_sosub": [
         [
           "미분",
@@ -8636,9 +10470,11 @@
       "ssen_subject": "미적분1",
       "db_chapter": "함수의 그래프(미적1)",
       "db_subjects": [
+        "미적1",
+        "미적분1",
         "수2"
       ],
-      "db_question_count": 55,
+      "db_question_count": 94,
       "mathflat_sosub": [
         [
           "미분",
@@ -8746,9 +10582,11 @@
       "ssen_subject": "미적분1",
       "db_chapter": "함수의 그래프",
       "db_subjects": [
-        "수2"
+        "미적분1",
+        "수2",
+        "수학2"
       ],
-      "db_question_count": 7,
+      "db_question_count": 29,
       "mathflat_sosub": [
         [
           "미분",
@@ -8858,7 +10696,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 27,
+      "db_question_count": 41,
       "mathflat_sosub": [
         [
           "미분",
@@ -8911,7 +10749,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 18,
+      "db_question_count": 19,
       "mathflat_sosub": [
         [
           "미분",
@@ -8964,7 +10802,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 15,
+      "db_question_count": 19,
       "mathflat_sosub": [
         [
           "미분",
@@ -9017,7 +10855,7 @@
       "db_subjects": [
         "수2"
       ],
-      "db_question_count": 19,
+      "db_question_count": 28,
       "mathflat_sosub": [
         [
           "미분",
@@ -9135,6 +10973,1384 @@
         {
           "code": "MF__18508",
           "name": "합성함수의 연속"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "집합의 연산",
+      "db_subjects": [
+        "수상수하",
+        "수하"
+      ],
+      "db_question_count": 14,
+      "mathflat_sosub": [
+        [
+          "집합과 명제",
+          "집합",
+          "집합의 개념과 표현"
+        ],
+        [
+          "집합과 명제",
+          "집합",
+          "두 집합 사이의 포함관계"
+        ],
+        [
+          "집합과 명제",
+          "집합",
+          "집합의 연산과 벤 다이어그램"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16484",
+          "name": "A⊂X⊂B를 만족하는 집합 X의 개수"
+        },
+        {
+          "code": "MF__16469",
+          "name": "기호 ∈, ⊂의 사용"
+        },
+        {
+          "code": "MF__16498",
+          "name": "드모르간의 법칙"
+        },
+        {
+          "code": "MF__16507",
+          "name": "방정식 또는 부등식의 해의 집합의 연산"
+        },
+        {
+          "code": "MF__16505",
+          "name": "배수 또는 약수의 집합의 연산"
+        },
+        {
+          "code": "MF__16490",
+          "name": "벤다이어그램이 나타내는 집합"
+        },
+        {
+          "code": "MF__16472",
+          "name": "부분집합"
+        },
+        {
+          "code": "MF__16480",
+          "name": "부분집합의 개수"
+        },
+        {
+          "code": "MF__16506",
+          "name": "새로운 연산기호로 정의한 집합의 연산"
+        },
+        {
+          "code": "MF__16474",
+          "name": "서로 같은 집합"
+        },
+        {
+          "code": "MF__16476",
+          "name": "서로 같은 집합이 주어졌을 때 미지수 구하기"
+        },
+        {
+          "code": "MF__16488",
+          "name": "서로소인 집합"
+        },
+        {
+          "code": "MF__16489",
+          "name": "여집합과 차집합"
+        },
+        {
+          "code": "MF__16468",
+          "name": "원소의 조건을 만족시키는 집합"
+        },
+        {
+          "code": "MF__16466",
+          "name": "유한집합과 무한집합"
+        },
+        {
+          "code": "MF__16467",
+          "name": "유한집합의 원소의 개수"
+        },
+        {
+          "code": "MF__16510",
+          "name": "유한집합의 원소의 개수(1)"
+        },
+        {
+          "code": "MF__16512",
+          "name": "유한집합의 원소의 개수(2) 최댓값과 최솟값"
+        },
+        {
+          "code": "MF__16513",
+          "name": "유한집합의 원소의 개수의 활용(1)"
+        },
+        {
+          "code": "MF__16515",
+          "name": "유한집합의 원소의 개수의 활용(2) 최댓값과 최솟값"
+        },
+        {
+          "code": "MF__16477",
+          "name": "진부분집합"
+        },
+        {
+          "code": "MF__16478",
+          "name": "집합 사이의 포함 관계"
+        },
+        {
+          "code": "MF__16479",
+          "name": "집합 사이의 포함 관계가 성립하도록 하는 상수 구하기"
+        },
+        {
+          "code": "MF__16464",
+          "name": "집합과 원소 사이의 관계"
+        },
+        {
+          "code": "MF__16470",
+          "name": "집합을 원소로 가지는 집합"
+        },
+        {
+          "code": "MF__16462",
+          "name": "집합의 뜻"
+        },
+        {
+          "code": "MF__16501",
+          "name": "집합의 연산 법칙"
+        },
+        {
+          "code": "MF__16504",
+          "name": "집합의 연산 법칙과 포함 관계"
+        },
+        {
+          "code": "MF__16496",
+          "name": "집합의 연산과 부분집합의 개수"
+        },
+        {
+          "code": "MF__16494",
+          "name": "집합의 연산을 이용하여 미지수 구하기"
+        },
+        {
+          "code": "MF__16500",
+          "name": "집합의 연산을 이용한 여러 가지 표현"
+        },
+        {
+          "code": "MF__16492",
+          "name": "집합의 연산의 성질"
+        },
+        {
+          "code": "MF__16463",
+          "name": "집합의 원소 구하기"
+        },
+        {
+          "code": "MF__16465",
+          "name": "집합의 표현 방법"
+        },
+        {
+          "code": "MF__16483",
+          "name": "특정한 원소를 갖거나 갖지 않는 부분집합의 개수"
+        },
+        {
+          "code": "MF__16487",
+          "name": "합집합과 교집합"
+        },
+        {
+          "code": "MF__16499",
+          "name": "항상 같은 집합 구하기"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "도함수활용-2 극대극소-최대최소(수2)",
+      "db_subjects": [
+        "수2"
+      ],
+      "db_question_count": 12,
+      "mathflat_sosub": [
+        [
+          "미분",
+          "도함수의 활용",
+          "함수의 증가와 감소, 극대와 극소"
+        ],
+        [
+          "미분",
+          "도함수의 활용",
+          "함수의 그래프"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18586",
+          "name": "도함수의 그래프와 함수의 극대·극소"
+        },
+        {
+          "code": "MF__18588",
+          "name": "도함수의 그래프의 해석"
+        },
+        {
+          "code": "MF__18593",
+          "name": "사차함수가 극값을 가질 조건"
+        },
+        {
+          "code": "MF__18594",
+          "name": "사차함수가 극값을 갖지 않을 조건"
+        },
+        {
+          "code": "MF__18589",
+          "name": "삼차함수가 극값을 가질 조건"
+        },
+        {
+          "code": "MF__18590",
+          "name": "삼차함수가 극값을 갖지 않을 조건"
+        },
+        {
+          "code": "MF__18591",
+          "name": "삼차함수가 주어진 구간에서 극값을 가질 조건"
+        },
+        {
+          "code": "MF__18577",
+          "name": "실수 전체의 집합에서 삼차함수가 증가 또는 감소하기 위한 조건"
+        },
+        {
+          "code": "MF__18578",
+          "name": "주어진 구간에서 삼차함수가 증가 또는 감소하기 위한 조건"
+        },
+        {
+          "code": "MF__18597",
+          "name": "최대·최소의 활용(1) 길이"
+        },
+        {
+          "code": "MF__18598",
+          "name": "최대·최소의 활용(2) 넓이"
+        },
+        {
+          "code": "MF__18599",
+          "name": "최대·최소의 활용(3) 부피"
+        },
+        {
+          "code": "MF__18600",
+          "name": "최대·최소의 활용(4)"
+        },
+        {
+          "code": "MF__18587",
+          "name": "함수의 그래프"
+        },
+        {
+          "code": "MF__18579",
+          "name": "함수의 그래프와 증가·감소"
+        },
+        {
+          "code": "MF__18581",
+          "name": "함수의 극대·극소"
+        },
+        {
+          "code": "MF__18582",
+          "name": "함수의 극대·극소를 이용한 미정계수의 결정"
+        },
+        {
+          "code": "MF__18584",
+          "name": "함수의 극대·극소를 이용한 삼차함수의 계수의 부호 결정"
+        },
+        {
+          "code": "MF__18583",
+          "name": "함수의 극대·극소의 활용"
+        },
+        {
+          "code": "MF__18576",
+          "name": "함수의 증가와 감소"
+        },
+        {
+          "code": "MF__18595",
+          "name": "함수의 최대·최소"
+        },
+        {
+          "code": "MF__18596",
+          "name": "함수의 최대·최소를 이용한 미정계수의 결정"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학1",
+      "db_chapter": "항등식",
+      "db_subjects": [
+        "공수1",
+        "수상"
+      ],
+      "db_question_count": 12,
+      "mathflat_sosub": [
+        [
+          "다항식",
+          "나머지정리",
+          "항등식과 나머지 정리"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16034",
+          "name": "f(ax+b)를 x-α로 나누는 경우"
+        },
+        {
+          "code": "MF__16029",
+          "name": "나머지 정리를 활용한 수의 나눗셈"
+        },
+        {
+          "code": "MF__16020",
+          "name": "나머지정리(1) 일차식으로 나누었을 때의 나머지"
+        },
+        {
+          "code": "MF__16021",
+          "name": "나머지정리(2) 일차식으로 나누었을 때의 미정계수 구하기"
+        },
+        {
+          "code": "MF__16022",
+          "name": "나머지정리(3) 이차식으로 나누었을 때의 나머지"
+        },
+        {
+          "code": "MF__16023",
+          "name": "나머지정리(4) 삼차식으로 나누었을 때의 나머지"
+        },
+        {
+          "code": "MF__16019",
+          "name": "다항식의 나눗셈과 항등식"
+        },
+        {
+          "code": "MF__16024",
+          "name": "몫을 x-α로 나누는 경우"
+        },
+        {
+          "code": "MF__16030",
+          "name": "인수정리(1) 일차식으로 나누는 경우"
+        },
+        {
+          "code": "MF__16031",
+          "name": "인수정리(2) 이차식으로 나누는 경우"
+        },
+        {
+          "code": "MF__16014",
+          "name": "조건을 만족시키는 항등식"
+        },
+        {
+          "code": "MF__16035",
+          "name": "조립제법"
+        },
+        {
+          "code": "MF__16036",
+          "name": "조립제법을 이용하여 항등식의 미정계수 구하기"
+        },
+        {
+          "code": "MF__16018",
+          "name": "항등식에서 계수의 합 구하기"
+        },
+        {
+          "code": "MF__16012",
+          "name": "항등식에서 미정계수 구하기(1) 계수 비교법"
+        },
+        {
+          "code": "MF__16013",
+          "name": "항등식에서 미정계수 구하기(2) 수치 대입법"
+        },
+        {
+          "code": "MF__16011",
+          "name": "항등식의 뜻과 성질"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "도함수활용-4 변화율-속도-가속도",
+      "db_subjects": [
+        "수2"
+      ],
+      "db_question_count": 10,
+      "mathflat_sosub": [
+        [
+          "미분",
+          "도함수의 활용",
+          "속도와 가속도"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18618",
+          "name": "속도·가속도와 운동 방향"
+        },
+        {
+          "code": "MF__18615",
+          "name": "속도와 가속도"
+        },
+        {
+          "code": "MF__18621",
+          "name": "속도의 그래프의 해석"
+        },
+        {
+          "code": "MF__18623",
+          "name": "시각에 대한 길이의 변화율"
+        },
+        {
+          "code": "MF__18624",
+          "name": "시각에 대한 넓이의 변화율"
+        },
+        {
+          "code": "MF__18625",
+          "name": "시각에 대한 부피의 변화율"
+        },
+        {
+          "code": "MF__18620",
+          "name": "위로 던진 물체의 위치와 속도"
+        },
+        {
+          "code": "MF__18622",
+          "name": "위치의 그래프의 해석"
+        },
+        {
+          "code": "MF__18619",
+          "name": "정지하는 물체의 속도와 움직인 거리"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "지수, 로그",
+      "db_subjects": [
+        "수1"
+      ],
+      "db_question_count": 9,
+      "mathflat_sosub": [
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "거듭제곱과 거듭제곱근"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "지수의 확장과 지수법칙"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "로그의 뜻과 성질"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수와 로그",
+          "상용로그"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18164",
+          "name": "a^r이 자연수가 될 조건"
+        },
+        {
+          "code": "MF__18169",
+          "name": "a^x+a^(-x)꼴의 식의 값 구하기"
+        },
+        {
+          "code": "MF__18172",
+          "name": "a^x=b^y이 주어질 때 식의 값 구하기"
+        },
+        {
+          "code": "MF__18171",
+          "name": "a^x=k가 주어질 때 식의 값 구하기"
+        },
+        {
+          "code": "MF__18170",
+          "name": "{a^x-a^(-x)/a^x+a^(-x)}꼴의 식의 값 구하기"
+        },
+        {
+          "code": "MF__18481",
+          "name": "가우스가 포함된 로그의 값"
+        },
+        {
+          "code": "MF__18143",
+          "name": "거듭제곱근"
+        },
+        {
+          "code": "MF__18157",
+          "name": "거듭제곱근을 지수로 나타내기(1)"
+        },
+        {
+          "code": "MF__18161",
+          "name": "거듭제곱근을 지수로 나타내기(2)"
+        },
+        {
+          "code": "MF__18145",
+          "name": "거듭제곱근의 계산"
+        },
+        {
+          "code": "MF__18148",
+          "name": "거듭제곱근의 대소 비교"
+        },
+        {
+          "code": "MF__18163",
+          "name": "거듭제곱을 주어진 문자로 나타내기"
+        },
+        {
+          "code": "MF__18180",
+          "name": "로그에 대한 증명"
+        },
+        {
+          "code": "MF__18184",
+          "name": "로그와 이차방정식"
+        },
+        {
+          "code": "MF__9812",
+          "name": "로그의 값이 자연수가 되도록 하는 조건(1)"
+        },
+        {
+          "code": "MF__18200",
+          "name": "로그의 값이 자연수가 되도록 하는 조건(2)"
+        },
+        {
+          "code": "MF__18185",
+          "name": "로그의 대소 관계"
+        },
+        {
+          "code": "MF__18175",
+          "name": "로그의 밑과 진수의 조건"
+        },
+        {
+          "code": "MF__18177",
+          "name": "로그의 밑의 변환"
+        },
+        {
+          "code": "MF__18176",
+          "name": "로그의 성질"
+        },
+        {
+          "code": "MF__18181",
+          "name": "로그의 성질의 활용(1) log_a b=c가 주어진 경우"
+        },
+        {
+          "code": "MF__18182",
+          "name": "로그의 성질의 활용(2) a^x=b가 주어진 경우"
+        },
+        {
+          "code": "MF__18188",
+          "name": "로그의 성질의 활용(3) 실생활"
+        },
+        {
+          "code": "MF__18178",
+          "name": "로그의 여러 가지 성질"
+        },
+        {
+          "code": "MF__18186",
+          "name": "로그의 정수 부분과 소수 부분"
+        },
+        {
+          "code": "MF__18174",
+          "name": "로그의 정의"
+        },
+        {
+          "code": "MF__18147",
+          "name": "문자를 포함한 거듭제곱근의 계산"
+        },
+        {
+          "code": "MF__18189",
+          "name": "상용로그"
+        },
+        {
+          "code": "MF__18190",
+          "name": "상용로그의 값"
+        },
+        {
+          "code": "MF__18198",
+          "name": "상용로그의 소수 부분의 활용"
+        },
+        {
+          "code": "MF__18202",
+          "name": "상용로그의 실생활에의 활용(1) 관계식이 주어진 경우"
+        },
+        {
+          "code": "MF__18203",
+          "name": "상용로그의 실생활에의 활용(2) 일정하게 증가하거나 감소하는 경우"
+        },
+        {
+          "code": "MF__18193",
+          "name": "상용로그의 정수 부분과 소수 부분"
+        },
+        {
+          "code": "MF__18183",
+          "name": "식의 값 구하기"
+        },
+        {
+          "code": "MF__18195",
+          "name": "자리 수 구하기"
+        },
+        {
+          "code": "MF__18153",
+          "name": "지수가 실수인 식의 계산"
+        },
+        {
+          "code": "MF__18149",
+          "name": "지수가 정수인 식의 계산"
+        },
+        {
+          "code": "MF__18165",
+          "name": "지수법칙과 곱셈 공식"
+        },
+        {
+          "code": "MF__18173",
+          "name": "지수의 실생활에의 활용"
+        },
+        {
+          "code": "MF__18197",
+          "name": "최고 자리의 숫자 구하기"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "지수함수, 로그함수",
+      "db_subjects": [
+        "수1"
+      ],
+      "db_question_count": 7,
+      "mathflat_sosub": [
+        [
+          "지수함수와 로그함수",
+          "지수함수와 로그함수",
+          "지수함수의 뜻과 그래프"
+        ],
+        [
+          "지수함수와 로그함수",
+          "지수함수와 로그함수",
+          "로그함수의 뜻과 그래프"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18227",
+          "name": "로그함수를 이용한 수의 대소 비교"
+        },
+        {
+          "code": "MF__18223",
+          "name": "로그함수의 그래프"
+        },
+        {
+          "code": "MF__18225",
+          "name": "로그함수의 그래프 위의 점"
+        },
+        {
+          "code": "MF__18224",
+          "name": "로그함수의 그래프의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__18219",
+          "name": "로그함수의 뜻"
+        },
+        {
+          "code": "MF__18221",
+          "name": "로그함수의 성질"
+        },
+        {
+          "code": "MF__18231",
+          "name": "로그함수의 최대·최소(1) y=log_a (px+q)+r 꼴"
+        },
+        {
+          "code": "MF__18233",
+          "name": "로그함수의 최대·최소(2) y=log_a (px²+qx+r) 꼴"
+        },
+        {
+          "code": "MF__18235",
+          "name": "로그함수의 최대·최소(3) log_a x 꼴이 반복되는 경우"
+        },
+        {
+          "code": "MF__18236",
+          "name": "로그함수의 최대·최소(4) 지수에 로그가 있는 경우"
+        },
+        {
+          "code": "MF__18237",
+          "name": "로그함수의 최대·최소(5) 산술평균과 기하평균을 이용"
+        },
+        {
+          "code": "MF__18238",
+          "name": "로그함수의 최대·최소(6)"
+        },
+        {
+          "code": "MF__18220",
+          "name": "로그함수의 함숫값"
+        },
+        {
+          "code": "MF__18211",
+          "name": "지수함수를 이용한 수의 대소 비교"
+        },
+        {
+          "code": "MF__18228",
+          "name": "지수함수와 로그함수의 역함수"
+        },
+        {
+          "code": "MF__18208",
+          "name": "지수함수의 그래프"
+        },
+        {
+          "code": "MF__18210",
+          "name": "지수함수의 그래프 위의 점"
+        },
+        {
+          "code": "MF__18209",
+          "name": "지수함수의 그래프의 평행이동과 대칭이동"
+        },
+        {
+          "code": "MF__18204",
+          "name": "지수함수의 뜻"
+        },
+        {
+          "code": "MF__18206",
+          "name": "지수함수의 성질"
+        },
+        {
+          "code": "MF__18212",
+          "name": "지수함수의 최대·최소(1) y=a^(px+q)+r 꼴"
+        },
+        {
+          "code": "MF__18214",
+          "name": "지수함수의 최대·최소(2) y=a^(px²+qx+r) 꼴"
+        },
+        {
+          "code": "MF__18215",
+          "name": "지수함수의 최대·최소(3) a^x 꼴이 반복되는 경우"
+        },
+        {
+          "code": "MF__18216",
+          "name": "지수함수의 최대·최소(4) 산술평균과 기하평균을 이용"
+        },
+        {
+          "code": "MF__18218",
+          "name": "지수함수의 최대·최소(5)"
+        },
+        {
+          "code": "MF__18205",
+          "name": "지수함수의 함숫값"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "삼각형의 활용",
+      "db_subjects": [
+        "수1"
+      ],
+      "db_question_count": 8,
+      "mathflat_sosub": [
+        [
+          "삼각함수",
+          "사인법칙과 코사인법칙",
+          "사인법칙과 코사인법칙"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18375",
+          "name": "사각형의 넓이(1) 삼각형 이용"
+        },
+        {
+          "code": "MF__18378",
+          "name": "사각형의 넓이(2) 대각선 이용"
+        },
+        {
+          "code": "MF__18352",
+          "name": "사인법칙"
+        },
+        {
+          "code": "MF__18353",
+          "name": "사인법칙과 삼각형의 외접원"
+        },
+        {
+          "code": "MF__18360",
+          "name": "사인법칙과 코사인법칙"
+        },
+        {
+          "code": "MF__18354",
+          "name": "사인법칙의 변형"
+        },
+        {
+          "code": "MF__18356",
+          "name": "사인법칙의 활용"
+        },
+        {
+          "code": "MF__18363",
+          "name": "삼각형의 넓이"
+        },
+        {
+          "code": "MF__18355",
+          "name": "삼각형의 모양 결정(1) 사인법칙 이용"
+        },
+        {
+          "code": "MF__18361",
+          "name": "삼각형의 모양 결정(2) 코사인법칙 이용"
+        },
+        {
+          "code": "MF__18359",
+          "name": "삼각형의 최대각,최소각"
+        },
+        {
+          "code": "MF__18373",
+          "name": "외접원의 반지름의 길이와 삼각형의 넓이"
+        },
+        {
+          "code": "MF__18357",
+          "name": "코사인법칙"
+        },
+        {
+          "code": "MF__18358",
+          "name": "코사인법칙의 변형"
+        },
+        {
+          "code": "MF__18362",
+          "name": "코사인법칙의 활용"
+        },
+        {
+          "code": "MF__18377",
+          "name": "평행사변형의 넓이"
+        },
+        {
+          "code": "MF__9813",
+          "name": "헤론의 공식"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "삼각함수의 활용",
+      "db_subjects": [
+        "대수",
+        "수1",
+        "수학1"
+      ],
+      "db_question_count": 22,
+      "mathflat_sosub": [
+        [
+          "삼각함수",
+          "사인법칙과 코사인법칙",
+          "사인법칙과 코사인법칙"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18375",
+          "name": "사각형의 넓이(1) 삼각형 이용"
+        },
+        {
+          "code": "MF__18378",
+          "name": "사각형의 넓이(2) 대각선 이용"
+        },
+        {
+          "code": "MF__18352",
+          "name": "사인법칙"
+        },
+        {
+          "code": "MF__18353",
+          "name": "사인법칙과 삼각형의 외접원"
+        },
+        {
+          "code": "MF__18360",
+          "name": "사인법칙과 코사인법칙"
+        },
+        {
+          "code": "MF__18354",
+          "name": "사인법칙의 변형"
+        },
+        {
+          "code": "MF__18356",
+          "name": "사인법칙의 활용"
+        },
+        {
+          "code": "MF__18363",
+          "name": "삼각형의 넓이"
+        },
+        {
+          "code": "MF__18355",
+          "name": "삼각형의 모양 결정(1) 사인법칙 이용"
+        },
+        {
+          "code": "MF__18361",
+          "name": "삼각형의 모양 결정(2) 코사인법칙 이용"
+        },
+        {
+          "code": "MF__18359",
+          "name": "삼각형의 최대각,최소각"
+        },
+        {
+          "code": "MF__18373",
+          "name": "외접원의 반지름의 길이와 삼각형의 넓이"
+        },
+        {
+          "code": "MF__18357",
+          "name": "코사인법칙"
+        },
+        {
+          "code": "MF__18358",
+          "name": "코사인법칙의 변형"
+        },
+        {
+          "code": "MF__18362",
+          "name": "코사인법칙의 활용"
+        },
+        {
+          "code": "MF__18377",
+          "name": "평행사변형의 넓이"
+        },
+        {
+          "code": "MF__9813",
+          "name": "헤론의 공식"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "공통수학2",
+      "db_chapter": "합성함수, 역함수",
+      "db_subjects": [
+        "수상하",
+        "수하"
+      ],
+      "db_question_count": 7,
+      "mathflat_sosub": [
+        [
+          "함수와 그래프",
+          "함수",
+          "함수의 합성"
+        ],
+        [
+          "함수와 그래프",
+          "함수",
+          "역함수"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__16570",
+          "name": "f(ax+b) 꼴로 나타낸 함수"
+        },
+        {
+          "code": "MF__16572",
+          "name": "fⁿ 꼴의 합성함수"
+        },
+        {
+          "code": "MF__16569",
+          "name": "fｏg=gｏf인 경우"
+        },
+        {
+          "code": "MF__16571",
+          "name": "fｏg=h를 만족시키는 함수 f 또는 g 구하기"
+        },
+        {
+          "code": "MF__16584",
+          "name": "구간에 따라 다르게 정의된 함수의 역함수 값 구하기"
+        },
+        {
+          "code": "MF__16589",
+          "name": "그래프가 주어질 때 역함수의 함숫값 구하기"
+        },
+        {
+          "code": "MF__16574",
+          "name": "그래프가 주어질 때 합성함수의 함숫값 구하기"
+        },
+        {
+          "code": "MF__16579",
+          "name": "역함수 구하기"
+        },
+        {
+          "code": "MF__16577",
+          "name": "역함수가 존재하기 위한 조건"
+        },
+        {
+          "code": "MF__16576",
+          "name": "역함수와 함숫값"
+        },
+        {
+          "code": "MF__16585",
+          "name": "역함수와 합성함수의 성질"
+        },
+        {
+          "code": "MF__16588",
+          "name": "역함수의 그래프의 성질"
+        },
+        {
+          "code": "MF__16582",
+          "name": "역함수의 성질"
+        },
+        {
+          "code": "MF__16581",
+          "name": "함수와 그 역함수가 서로 같은 경우"
+        },
+        {
+          "code": "MF__16580",
+          "name": "합성함수와 역함수"
+        },
+        {
+          "code": "MF__16573",
+          "name": "합성함수의 그래프"
+        },
+        {
+          "code": "MF__16568",
+          "name": "합성함수의 함숫값"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "정적분의 활용(미적)",
+      "db_subjects": [
+        "수2"
+      ],
+      "db_question_count": 7,
+      "mathflat_sosub": [
+        [
+          "적분",
+          "정적분의 활용",
+          "넓이"
+        ],
+        [
+          "적분",
+          "정적분의 활용",
+          "속도와 거리"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18671",
+          "name": "곡선과 x축 사이의 넓이"
+        },
+        {
+          "code": "MF__18675",
+          "name": "곡선과 접선으로 둘러싸인 도형의 넓이"
+        },
+        {
+          "code": "MF__18673",
+          "name": "곡선과 직선 사이의 넓이"
+        },
+        {
+          "code": "MF__18686",
+          "name": "그래프에서의 위치와 움직인 거리"
+        },
+        {
+          "code": "MF__18674",
+          "name": "두 곡선 사이의 넓이"
+        },
+        {
+          "code": "MF__18678",
+          "name": "두 곡선 사이의 넓이의 활용(1)"
+        },
+        {
+          "code": "MF__18680",
+          "name": "두 곡선 사이의 넓이의 활용(2) 넓이의 최솟값"
+        },
+        {
+          "code": "MF__18677",
+          "name": "두 도형의 넓이가 같을 조건"
+        },
+        {
+          "code": "MF__18684",
+          "name": "움직인 거리"
+        },
+        {
+          "code": "MF__18683",
+          "name": "위치와 위치의 변화량"
+        },
+        {
+          "code": "MF__18682",
+          "name": "함수와 그 역함수의 그래프로 둘러싸인 도형의 넓이"
+        },
+        {
+          "code": "MF__18681",
+          "name": "함수와 그 역함수의 정적분"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "정적분의 활용(수2)",
+      "db_subjects": [
+        "수2"
+      ],
+      "db_question_count": 7,
+      "mathflat_sosub": [
+        [
+          "적분",
+          "정적분의 활용",
+          "넓이"
+        ],
+        [
+          "적분",
+          "정적분의 활용",
+          "속도와 거리"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18671",
+          "name": "곡선과 x축 사이의 넓이"
+        },
+        {
+          "code": "MF__18675",
+          "name": "곡선과 접선으로 둘러싸인 도형의 넓이"
+        },
+        {
+          "code": "MF__18673",
+          "name": "곡선과 직선 사이의 넓이"
+        },
+        {
+          "code": "MF__18686",
+          "name": "그래프에서의 위치와 움직인 거리"
+        },
+        {
+          "code": "MF__18674",
+          "name": "두 곡선 사이의 넓이"
+        },
+        {
+          "code": "MF__18678",
+          "name": "두 곡선 사이의 넓이의 활용(1)"
+        },
+        {
+          "code": "MF__18680",
+          "name": "두 곡선 사이의 넓이의 활용(2) 넓이의 최솟값"
+        },
+        {
+          "code": "MF__18677",
+          "name": "두 도형의 넓이가 같을 조건"
+        },
+        {
+          "code": "MF__18684",
+          "name": "움직인 거리"
+        },
+        {
+          "code": "MF__18683",
+          "name": "위치와 위치의 변화량"
+        },
+        {
+          "code": "MF__18682",
+          "name": "함수와 그 역함수의 그래프로 둘러싸인 도형의 넓이"
+        },
+        {
+          "code": "MF__18681",
+          "name": "함수와 그 역함수의 정적분"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "확통",
+      "db_chapter": "확률의 뜻",
+      "db_subjects": [
+        "확통"
+      ],
+      "db_question_count": 6,
+      "mathflat_sosub": [
+        [
+          "확률",
+          "확률의 뜻과 활용",
+          "확률의 뜻"
+        ],
+        [
+          "확률",
+          "확률의 뜻과 활용",
+          "확률의 덧셈정리"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__19493",
+          "name": "같은 것이 있는 순열을 이용하는 확률"
+        },
+        {
+          "code": "MF__19497",
+          "name": "기하적 확률"
+        },
+        {
+          "code": "MF__19489",
+          "name": "수학적 확률"
+        },
+        {
+          "code": "MF__19490",
+          "name": "순열을 이용하는 확률"
+        },
+        {
+          "code": "MF__19486",
+          "name": "시행과 사건"
+        },
+        {
+          "code": "MF__19502",
+          "name": "여사건의 확률(1) '적어도'의 조건이 있는 경우"
+        },
+        {
+          "code": "MF__19503",
+          "name": "여사건의 확률(2) '이상', '이하', '아닌'의 조건이 있는 경우"
+        },
+        {
+          "code": "MF__19494",
+          "name": "조합을 이용하는 확률"
+        },
+        {
+          "code": "MF__19492",
+          "name": "중복순열을 이용하는 확률"
+        },
+        {
+          "code": "MF__19495",
+          "name": "중복조합을 이용하는 확률"
+        },
+        {
+          "code": "MF__19496",
+          "name": "통계적 확률"
+        },
+        {
+          "code": "MF__19498",
+          "name": "확률의 기본 성질"
+        },
+        {
+          "code": "MF__19500",
+          "name": "확률의 덧셈정리(1) 배반사건이 아닌 경우"
+        },
+        {
+          "code": "MF__19501",
+          "name": "확률의 덧셈정리(2) 배반사건인 경우"
+        },
+        {
+          "code": "MF__19499",
+          "name": "확률의 덧셈정리와 여사건의 확률"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "대수",
+      "db_chapter": "삼각함수 사이의 관계",
+      "db_subjects": [
+        "대수"
+      ],
+      "db_question_count": 8,
+      "mathflat_sosub": [
+        [
+          "삼각함수",
+          "삼각함수",
+          "삼각함수"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18286",
+          "name": "삼각비"
+        },
+        {
+          "code": "MF__18293",
+          "name": "삼각함수 사이의 관계(1) 식 간단히 하기"
+        },
+        {
+          "code": "MF__18294",
+          "name": "삼각함수 사이의 관계(2) 식의 값 구하기"
+        },
+        {
+          "code": "MF__18295",
+          "name": "삼각함수 사이의 관계(3) sinθ±cosθ, sinθcosθ 이용"
+        },
+        {
+          "code": "MF__18296",
+          "name": "삼각함수 사이의 관계의 활용"
+        },
+        {
+          "code": "MF__18297",
+          "name": "삼각함수와 이차방정식"
+        },
+        {
+          "code": "MF__18291",
+          "name": "삼각함수의 값의 부호"
+        },
+        {
+          "code": "MF__18289",
+          "name": "삼각함수의 정의(1)"
+        },
+        {
+          "code": "MF__18288",
+          "name": "삼각함수의 정의(2)"
+        }
+      ]
+    },
+    {
+      "ssen_subject": "미적분1",
+      "db_chapter": "정적분과 미분의 관계",
+      "db_subjects": [
+        "수2"
+      ],
+      "db_question_count": 51,
+      "mathflat_sosub": [
+        [
+          "적분",
+          "부정적분과 정적분",
+          "정적분"
+        ]
+      ],
+      "types": [
+        {
+          "code": "MF__18650",
+          "name": "미적분의 기본정리"
+        },
+        {
+          "code": "MF__18651",
+          "name": "미적분의 기본정리의 활용"
+        },
+        {
+          "code": "MF__18657",
+          "name": "우함수·기함수의 정적분(1) 피적분함수가 주어진 경우"
+        },
+        {
+          "code": "MF__18658",
+          "name": "우함수·기함수의 정적분(2) 피적분함수가 주어지지 않은 경우"
+        },
+        {
+          "code": "MF__18649",
+          "name": "적분과 미분의 관계"
+        },
+        {
+          "code": "MF__18668",
+          "name": "정적분으로 정의된 함수의 그래프"
+        },
+        {
+          "code": "MF__18666",
+          "name": "정적분으로 정의된 함수의 극대·극소"
+        },
+        {
+          "code": "MF__18669",
+          "name": "정적분으로 정의된 함수의 극한(1) lim{x->0} {1/x}∫f(t)dt 꼴"
+        },
+        {
+          "code": "MF__18670",
+          "name": "정적분으로 정의된 함수의 극한(2) lim{x->a} {1/x-a}∫f(t)dt 꼴"
+        },
+        {
+          "code": "MF__18667",
+          "name": "정적분으로 정의된 함수의 최대·최소"
+        },
+        {
+          "code": "MF__18663",
+          "name": "정적분을 포함한 등식(1) 아래끝과 위끝이 상수인 경우"
+        },
+        {
+          "code": "MF__18664",
+          "name": "정적분을 포함한 등식(2) 아래끝 또는 위끝에 변수가 있는 경우"
+        },
+        {
+          "code": "MF__18665",
+          "name": "정적분을 포함한 등식(3) 아래끝 또는 위끝과 피적분함수에 변수가 있는 경우"
+        },
+        {
+          "code": "MF__18652",
+          "name": "정적분의 계산(1) 적분 구간이 같은 경우"
+        },
+        {
+          "code": "MF__18653",
+          "name": "정적분의 계산(2) 피적분함수가 같은 경우"
+        },
+        {
+          "code": "MF__18654",
+          "name": "정적분의 계산(3) 구간에 따라 다르게 정의된 함수"
+        },
+        {
+          "code": "MF__18655",
+          "name": "정적분의 계산(4) 절댓값 기호를 포함한 함수"
+        },
+        {
+          "code": "MF__18656",
+          "name": "정적분의 계산(5)"
+        },
+        {
+          "code": "MF__18647",
+          "name": "정적분의 정의"
+        },
+        {
+          "code": "MF__18660",
+          "name": "주기함수의 정적분"
         }
       ]
     }
