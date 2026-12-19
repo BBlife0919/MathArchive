@@ -308,6 +308,64 @@ class Fig:
                      ha="center", va="center", fontweight="bold", zorder=4)
 
     # ---- 저장 ----
+    def _ink_bbox_display(self, r):
+        """실제로 그려진 선·점(패치 포함)·글자의 전체 bbox(디스플레이=픽셀 좌표).
+        Axes.get_tightbbox()은 축이 꺼져 있어도 축 영역 전체를 bbox로 잡아서 못 쓴다
+        (pyeongga_style.PFig에서 실측 확인, 2026-12-10) — 아티스트 단위로 직접 모은다."""
+        from matplotlib.transforms import Bbox
+        xs, ys = [], []
+        for t in self.ax.texts:
+            if not t.get_text().strip():
+                continue
+            bb = t.get_window_extent(r)
+            xs += [bb.x0, bb.x1]
+            ys += [bb.y0, bb.y1]
+        for ln in self.ax.lines:
+            xy = ln.get_xydata()
+            if len(xy) < 1:
+                continue
+            d = self.ax.transData.transform(xy)
+            xs += list(d[:, 0])
+            ys += list(d[:, 1])
+        for pa in self.ax.patches:
+            try:
+                path = pa.get_path().transformed(pa.get_transform())
+                v = path.interpolated(30).vertices if hasattr(path, "interpolated") else path.vertices
+                xs += list(v[:, 0])
+                ys += list(v[:, 1])
+            except Exception:
+                pass
+        if not xs:
+            return self.ax.get_window_extent(r)
+        return Bbox.from_extents(min(xs), min(ys), max(xs), max(ys))
+
+    def autofit(self, margin_pt=6.0):
+        """캔버스를 실제로 그려진 부분(선·점·글자)의 딱 맞는 bbox + 여백만큼으로 다시 맞춘다
+        (2026-12-10 확정: 그림은 항상 그려진 영역만 캔버스로 잡아야 함). equal aspect를 유지한 채
+        (in/data-unit) 배율은 그대로 보존하고 캔버스 크기만 줄어든다."""
+        self.fig.canvas.draw()
+        r = self.fig.canvas.get_renderer()
+        bbox = self._ink_bbox_display(r)
+        inv = self.ax.transData.inverted()
+        x0, y0 = inv.transform((bbox.x0, bbox.y0))
+        x1, y1 = inv.transform((bbox.x1, bbox.y1))
+        mdata = margin_pt / self.pt_per_unit
+        x0 -= mdata
+        y0 -= mdata
+        x1 += mdata
+        y1 += mdata
+        in_per_unit = self.w_in / (self.xlim[1] - self.xlim[0])
+        new_dx = x1 - x0
+        new_dy = y1 - y0
+        self.w_in = in_per_unit * new_dx
+        self.h_in = in_per_unit * new_dy
+        self.w_hwp = round(self.w_in * 7200)
+        self.h_hwp = round(self.h_in * 7200)
+        self.fig.set_size_inches(self.w_in, self.h_in)
+        self.ax.set_xlim(x0, x1)
+        self.ax.set_ylim(y0, y1)
+        self.xlim, self.ylim = (x0, x1), (y0, y1)
+
     def check_layout(self, pad_pt=0.6, far_pt=6.0):
         """라벨 겹침·잘림 자동 점검(경고만 출력). 글자가 그림 선/다른 글자와 겹치거나 그림 밖으로 잘리면 목록으로 알려준다."""
         self.fig.canvas.draw()
@@ -368,6 +426,7 @@ class Fig:
         return warns
 
     def save(self):
+        self.autofit()
         self.check_layout()
         path = os.path.join(OUT, f"{self.name}.png")
         self.fig.savefig(path, dpi=DPI, transparent=False, facecolor="white")

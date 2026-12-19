@@ -1,15 +1,15 @@
-from figlib import *
+# -*- coding: utf-8 -*-
+"""광명북고 미적분1 그림 공용 헬퍼 (PFig 기반). 2026-12-04: figlib -> pyeongga_style 전환(batch 9)."""
+import os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pyeongga_style import PFig, LW_LINE, LW_CURVE
 
 
 def axes(f, x0, x1, y0, y1):
-    f.ax.annotate('', xy=(x1, 0), xytext=(x0, 0), arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k', shrinkA=0, shrinkB=0), zorder=2)
-    f.ax.annotate('', xy=(0, y1), xytext=(0, y0), arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k', shrinkA=0, shrinkB=0), zorder=2)
+    f.arrow_axes(x0, x1, y0, y1, origin=False)
 
 
-def curve(f, fn, a, b, n=400, lw=LW):
+def curve(f, fn, a, b, n=400, lw=LW_CURVE):
     xs = np.linspace(a, b, n)
     f.ax.plot(xs, fn(xs), color='k', lw=lw, solid_capstyle='round', zorder=3)
-
-
-def open_dot(f, p, ms=4.4):
-    f.ax.plot([p[0]], [p[1]], 'o', ms=ms, mfc='white', mec='k', mew=0.9, zorder=6)

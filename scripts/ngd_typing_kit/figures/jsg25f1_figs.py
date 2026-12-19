@@ -1,9 +1,21 @@
 # -*- coding: utf-8 -*-
 """진성고 2025 1학기기말 공통수학1 Q2 그림(네 학교 A,B,C,D 연결망).
+2026-12-04: 평가원 스타일(PFig)로 재작도. jsg25f1_content.py와 대조해 기하·라벨 전부 원본과 동일(수정 없음).
 실행: python3 jsg25f1_figs.py"""
+import sys, os, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from matplotlib.patches import Circle
-from figlib import Fig
+from pyeongga_style import PFig
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'png')
+
+
+def _save(f, name):
+    info = f.save(os.path.join(OUT, f'{name}.png'))
+    with open(os.path.join(OUT, f'{name}.json'), 'w', encoding='utf-8') as fp:
+        json.dump(info, fp, ensure_ascii=False)
+    return info
 
 
 def curve(f, p, q, bend, lw=1.0):
@@ -21,7 +33,7 @@ def curve(f, p, q, bend, lw=1.0):
 
 
 def q02():
-    f = Fig('jsg25f1_q02', 16000, (-1.6, 1.6), (-1.6, 1.6))
+    f = PFig((-1.6, 1.6), (-1.6, 1.6), w_hwp=16000, name='jsg25f1_q02')
     R = 0.28
     A = (-1.1, 0.0)
     B = (0.0, 1.0)
@@ -46,10 +58,10 @@ def q02():
 
     for name, p in pts.items():
         f.ax.add_patch(Circle(p, R, facecolor='white', edgecolor='k', lw=1.1, zorder=3))
-        f.hytext(name, p, fs=11, zorder=4)
-    f.save()
+        f.text(name, p, fs=11, roman=True)
+    return _save(f, 'jsg25f1_q02')
 
 
 if __name__ == '__main__':
-    q02()
+    print('q02', q02())
     print('done')

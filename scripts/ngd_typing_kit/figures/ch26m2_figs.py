@@ -1,39 +1,58 @@
 # -*- coding: utf-8 -*-
-"""충현고 ch26m2 그림: Q04(조각 그래프), Q17(원-직선 구성도). 실행: python3 ch26m2_figs.py"""
-import math
+"""충현고 ch26m2 그림: Q04(조각 그래프), Q17(원-직선 구성도).
+2026-12-04: 평가원 스타일(PFig)로 재작도. 실행: python3 ch26m2_figs.py"""
+import sys, os, json, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
-from figlib import Fig
+from pyeongga_style import PFig, LW_LINE
+from matplotlib.patches import Circle as MplCircle
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'png')
+
+
+def _save(f, name):
+    info = f.save(os.path.join(OUT, f'{name}.png'))
+    with open(os.path.join(OUT, f'{name}.json'), 'w', encoding='utf-8') as fp:
+        json.dump(info, fp, ensure_ascii=False)
+    return info
+
+
+def _circle(f, c, r, lw=None):
+    f.ax.add_patch(MplCircle(c, r, fill=False, ec='k', lw=lw or LW_LINE, zorder=2))
 
 
 def q04():
-    f = Fig('ch26m2_q04', 20000, (-2.6, 2.3), (-0.6, 3.1))
-    xs1 = np.linspace(-2.4, -1, 60)
-    f.ax.plot(xs1, xs1 + 3, color='k', lw=1.2, zorder=3)
-    f.dot((-1, 2))
-    xs2 = np.linspace(-1, 1, 120)
-    f.ax.plot(xs2, xs2 ** 2 + 1, color='k', lw=1.2, zorder=3)
-    f.dot((0, 1))
-    f.circle((1, 2), 0.06, fill='white', z=4)
-    f.dot((1, 1))
-    xs3 = np.linspace(1, 2.2, 40)
-    f.ax.plot(xs3, np.ones_like(xs3), color='k', lw=1.2, zorder=3)
-    f.dashed((-1, 0), (-1, 2), lw=0.6)
-    f.dashed((-2.3, 2), (1, 2), lw=0.6)
-    f.dashed((0, 0), (0, 1), lw=0.6)
-    f.dashed((1, 0), (1, 1), lw=0.6)
-    f.ax.annotate('', xy=(2.3, 0), xytext=(-2.5, 0),
-                  arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k'), zorder=2)
-    f.ax.annotate('', xy=(0, 3.0), xytext=(0, -0.5),
-                  arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k'), zorder=2)
-    f.lab('$x$', (2.3, 0), dx=10, dy=-10, fs=10, italic=True)
-    f.lab('$y$', (0.3, 2.8), fs=10, italic=True)
-    f.lab('$O$', (0, 0), dx=-11, dy=-11, fs=10)
-    f.lab('$-1$', (-1, 0), dx=0, dy=-15, fs=9)
-    f.lab('$1$', (1, 0), dx=0, dy=-15, fs=9)
-    f.lab('$2$', (-2.3, 2), dx=-5, dy=0, fs=9, ha='right')
-    f.lab('$1$', (0, 1), dx=-12, dy=0, fs=9)
-    f.lab('$y=f(x)$', (1.4, 2.1), fs=9.5, ha='left')
-    f.save()
+    f = PFig((-2.6, 2.3), (-0.6, 3.1), w_hwp=20000, name='ch26m2_q04')
+
+    def fx1(x):
+        return x + 3
+    f.curve(fx1, -2.4, -1, lw=1.07)
+    f.closed_point((-1, 2))
+
+    def fx2(x):
+        return x ** 2 + 1
+    f.curve(fx2, -1, 1, lw=1.07)
+    f.open_point((1, 2))
+    f.closed_point((1, 1))
+
+    def fx3(x):
+        return 1.0
+    f.curve(fx3, 1, 2.2, lw=1.07)
+
+    f.dashed((-1, 0), (-1, 2))
+    f.dashed((-2.3, 2), (1, 2))
+    f.dashed((0, 0), (0, 1))
+    f.dashed((1, 0), (1, 1))
+    f.arrow_axes(-2.5, 2.3, -0.5, 3.0, xl="", yl="", origin=False)
+    f.text("$x$", (2.3, 0), dx=-2, dy=-14, fs=10, ha='right')
+    f.text("$y$", (0, 3.0), dx=12, dy=-6, fs=10)
+    f.text("$O$", (0, 0), dx=-11, dy=-11, fs=10)
+    f.text('$-1$', (-1, 0), dx=0, dy=-15, fs=9)
+    f.text('$1$', (1, 0), dx=0, dy=-15, fs=9)
+    f.text('$2$', (-2.3, 2), dx=-5, dy=0, fs=9, ha='right')
+    f.text('$1$', (0, 1), dx=-14, dy=-4, fs=9)
+    f.text('$y=f(x)$', (1.4, 2.1), fs=9.5, ha='left')
+    return _save(f, 'ch26m2_q04')
 
 
 def q17():
@@ -42,47 +61,40 @@ def q17():
     def S(p):
         return (p[0] * scale, p[1] * scale)
 
-    f = Fig('ch26m2_q17', 20000, (-1.2, 7.8), (-1.2, 6.8))
+    f = PFig((-1.2, 7.8), (-1.2, 6.8), w_hwp=20000, name='ch26m2_q17')
     t = 4.6
     r = 2 * t - 2
     M = (r, t)
-    f.circle(S(M), r * scale, lw=1.1)
+    _circle(f, S(M), r * scale, lw=1.1)
     w = math.sqrt(max(r ** 2 - t ** 2, 0.01))
     A = (r - w, 0)
     B = (r + w, 0)
-    for p in (A, B):
-        f.dot(S(p))
     P = (0, t)
-    f.dot(S(P))
     ux, uy = 2 / math.sqrt(5), 1 / math.sqrt(5)
     Q = (M[0] + r * ux, M[1] + r * uy)
-    f.dot(S(Q))
-    f.seg(S(M), S(Q), lw=0.9)
+    f.line(S(M), S(Q), lw=0.9)
     xs = np.linspace(-0.5, 16.5, 2)
     ys = 0.5 * xs + 1
-    f.ax.plot(xs * scale, ys * scale, color='k', lw=1.0, zorder=2)
-    f.seg(S((0, 0)), S(A), lw=0.9)
-    f.seg(S((0, 0)), S(B), lw=0.9)
-    f.seg(S((0, 0)), S(Q), lw=0.9)
-    f.seg(S(P), S(Q), lw=0.9)
-    f.seg(S(A), S(Q), lw=0.9)
-    f.seg(S(B), S(Q), lw=0.9)
-    f.ax.annotate('', xy=(7.6, 0), xytext=(-1.0, 0),
-                  arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k'), zorder=2)
-    f.ax.annotate('', xy=(0, 6.6), xytext=(0, -1.0),
-                  arrowprops=dict(arrowstyle='-|>', lw=1.0, color='k'), zorder=2)
-    f.lab('$y$', (0.3, 6.3), fs=10, italic=True)
-    f.lab('$x$', (7.6, 0), dx=0, dy=-14, fs=10, italic=True)
-    f.lab('$O$', (0, 0), dx=-12, dy=-12, fs=10)
-    f.lab('$P$', S(P), dx=-14, dy=0, fs=10)
-    f.lab('$A$', S(A), dx=-4, dy=-15, fs=10)
-    f.lab('$B$', S(B), dx=6, dy=-15, fs=10)
-    f.lab('$Q$', S(Q), dx=10, dy=8, fs=10)
-    f.lab(r'$y=\frac{1}{2}x+1$', S((12.3, 0.5 * 12.3 + 1)), dx=10, dy=-12, fs=9.5, ha='left')
-    f.save()
+    f.line((xs[0] * scale, ys[0] * scale), (xs[1] * scale, ys[1] * scale), lw=1.0)
+    f.line(S((0, 0)), S(A), lw=0.9)
+    f.line(S((0, 0)), S(B), lw=0.9)
+    f.line(S((0, 0)), S(Q), lw=0.9)
+    f.line(S(P), S(Q), lw=0.9)
+    f.line(S(A), S(Q), lw=0.9)
+    f.line(S(B), S(Q), lw=0.9)
+    f.arrow_axes(-1.0, 7.6, -1.0, 6.6, xl="", yl="", origin=False)
+    f.text("$x$", (7.6, 0), dx=-10, dy=-16, fs=10, ha='right')
+    f.text("$y$", (0, 6.6), dx=11, dy=-6, fs=10)
+    f.text('$O$', (0, 0), dx=-12, dy=-12, fs=10)
+    f.text('$P$', S(P), dx=-14, dy=0, fs=10, roman=True)
+    f.text('$A$', S(A), dx=-4, dy=-15, fs=10, roman=True)
+    f.text('$B$', S(B), dx=6, dy=-15, fs=10, roman=True)
+    f.text('$Q$', S(Q), dx=4, dy=16, fs=10, roman=True)
+    f.lab_arrow(r'$y=\frac{1}{2}x+1$', S((13.0, 0.5 * 13.0 + 1)), (6.9, 5.4), rad=-0.2, fs=9)
+    return _save(f, 'ch26m2_q17')
 
 
 if __name__ == '__main__':
-    q04()
-    q17()
+    print('q04', q04())
+    print('q17', q17())
     print('done')
