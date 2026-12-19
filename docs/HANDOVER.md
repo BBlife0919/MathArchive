@@ -112,6 +112,23 @@
 ## 다음 순서 (제안)
 
 1. ~~사용자와 확인: (a) 미적분2·기하도 받을지, (b) DB subject ↔ 22개정 과목 대응표.~~ **완료(위 표 참고)**
+
+## 2026-12-19 현황 — 예산 보류 중 (돈 생기면 여기부터)
+
+- 유형표(`docs/problem_types.json`, 125개 단원, 커버리지 99.3%) 확정·교차검수·커밋 완료.
+- 정확도 검증 완료: Opus-5 텍스트전용 **92.9%**(이미지 few-shot 포함판은 81.5%로 더 나쁨 — 이미지 버전 쓰지 말 것).
+- 라벨링(`scripts/label_all_batch.py --model claude-opus-5 --effort medium --resume`):
+  28개 단원(6.4만 문항)은 2026-10-25에 이미 완료돼 `labels/`에 저장돼 있음(그대로 유효, 재작업 불필요).
+  그중 11개 단원은 당시 배치 결과가 만료돼 유실 — `output/type_labels/_label_all_state.json`에서 이미 재제출 대상으로 초기화해둠.
+  **남은 97개 단원(약 10만 문항)은 라벨링 전혀 안 됨.**
+- **막힌 이유**: Opus 배치 라벨링은 Claude Code Max 구독과 별개로 Anthropic API 종량제 결제가 추가로 나간다(10월 그 1회 작업만 $285.38 — console.anthropic.com Billing에서 확인됨). 2026-12-19 기준 API 잔액 $0, 사용자가 지금 추가 충전 불가 상태라 보류.
+- **재개 방법**: 사용자가 console.anthropic.com → Billing에서 충전한 뒤 "매쓰플랫 라벨링 이어서" 라고만 말하면 됨.
+  먼저 제일 작은 단원 1개로 실제 단가 테스트 → 괜찮으면
+  `python3 scripts/label_all_batch.py --model claude-opus-5 --effort medium --resume` 한 줄로 전체 진행.
+- 라벨 적재(DB 반영)는 `scripts/apply_type_labels.py`(아직 안 씀) — 라벨링 자체가 끝난 뒤의 별도 단계.
+
+## 다음 순서 (제안, 위 보류 풀리면)
+
 2. `docs/mathflat_taxonomy/` 에서 정본 유형표 생성 스크립트 작성
    (예: `scripts/build_mathflat_types.py` → `docs/problem_types.json` 새 버전. 코드 = 노드 id 기반, 불변).
 3. `scripts/label_types.py` 가 읽는 형식(`units[].types[]`, `db_chapter`, `auto_rule`)에 맞춰 변환하거나, 새 형식에 맞게 스크립트 수정.
