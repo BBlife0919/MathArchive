@@ -1,8 +1,23 @@
 """광북1 기말 기출유사 17~22번 해설용 벤 다이어그램(A, B, X 세 집합, 8개 영역 a~h).
 색각 규칙: 남색(#1F3A8A)만 강조, 빗금/굵기 병행. 실행: python3 gb26_venn_figs.py
 영역: a=A만(X밖) b=A∩B(X밖) c=B만(X밖) d=A∩X(B밖) e=A∩B∩X f=B∩X(A밖) g=X만 h=어디에도 없음
+2026-12-17: 평가원 스타일(PFig)로 재작도.
 """
-from figlib import *
+import os, json
+import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle
+from pyeongga_style import PFig
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'png')
+
+
+def _save(f, name):
+    info = f.save(os.path.join(OUT, f'{name}.png'))
+    with open(os.path.join(OUT, f'{name}.json'), 'w', encoding='utf-8') as fp:
+        json.dump(info, fp, ensure_ascii=False)
+    return info
+
 
 NAVY = '#1F3A8A'
 TINT = '#E4E9F6'
@@ -31,10 +46,10 @@ def draw(f, ox, labels, hatch=(), fs=10, names=('A', 'B', 'X'), cap=None, emph=(
             color='k', lw=1.0, zorder=3)
     for c, col, lw in ((CA, 'k', 1.0), (CB, 'k', 1.0), (CX, NAVY, 1.8)):
         ax.add_patch(Circle((c[0] + ox, c[1]), R, fill=False, ec=col, lw=lw, zorder=3))
-    f.hytext(names[0], (-1.42 + ox, 1.2), italic=True, fs=fs + 1)
-    f.hytext(names[1], (1.42 + ox, 1.2), italic=True, fs=fs + 1)
-    f.hytext(names[2], (1.12 + ox, -1.5), italic=True, fs=fs + 1, color=NAVY)
-    f.hytext('U', (-1.82 + ox, 1.62), italic=True, fs=fs + 1)
+    f.text(f'${names[0]}$', (-1.42 + ox, 1.2), fs=fs + 1)
+    f.text(f'${names[1]}$', (1.42 + ox, 1.2), fs=fs + 1)
+    ax.annotate(f'${names[2]}$', xy=(1.12 + ox, -1.5), ha='center', va='center', fontsize=fs + 1, color=NAVY, zorder=6)
+    f.text('$U$', (-1.82 + ox, 1.62), fs=fs + 1)
     for k, v in labels.items():
         p = PLACE[k]
         items = v if isinstance(v, list) else [v]
@@ -60,24 +75,27 @@ def draw(f, ox, labels, hatch=(), fs=10, names=('A', 'B', 'X'), cap=None, emph=(
         for i, t in enumerate(lines):
             dy = (n - 1) / 2.0 * fs * step - i * fs * step
             if t == '∅':
-                f.lab(r'$\varnothing$', (p[0] + ox, p[1]), 0, dy, fs=fs + 1)
+                f.text(r'$\varnothing$', (p[0] + ox, p[1]), 0, dy, fs=fs + 1)
+            elif k in emph:
+                ax.annotate(f'${t}$', xy=(p[0] + ox, p[1]), xytext=(0, dy), textcoords='offset points',
+                           ha='center', va='center', fontsize=fl, color=NAVY, zorder=6)
             else:
-                f.hytext(t, (p[0] + ox, p[1]), 0, dy, italic=True, fs=fl, color=(NAVY if k in emph else 'k'))
+                f.text(f'${t}$', (p[0] + ox, p[1]), 0, dy, fs=fl)
     if cap:
-        f.hytext(cap, (ox, 1.62), 0, 0, italic=False, fs=fs + 1)
+        f.text(cap, (ox, 1.62), 0, 0, fs=fs + 1, roman=True)
 
 
 def single(name, w, labels, **kw):
-    f = Fig(name, w, XL, YL)
+    f = PFig(XL, YL, w_hwp=w, name=name)
     draw(f, 0, labels, **kw)
-    return f.save()
+    return _save(f, name)
 
 
 def double(name, w, lab1, lab2, kw1=None, kw2=None, gap=4.3):
-    f = Fig(name, w, (XL[0], XL[1] + gap), YL)
+    f = PFig((XL[0], XL[1] + gap), YL, w_hwp=w, name=name)
     draw(f, 0, lab1, **(kw1 or {}))
     draw(f, gap, lab2, **(kw2 or {}))
-    return f.save()
+    return _save(f, name)
 
 
 def make():

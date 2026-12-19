@@ -2,7 +2,8 @@
 """2026 2학기 미적분Ⅰ 정기시험 2차 그림.
 문제: q06(평균값 정리 그래프)
 해설: q05s q06s q08s q12s q16s q17s s3s
-규칙: 검정 단색(음영은 무채색 회색), 라벨은 STIX 수식 폰트(figlib.lab), 변수 이탤릭·점이름 정체, NGD 마크는 직선(축)에 나란히.
+규칙: 검정 단색(음영은 무채색 회색), 라벨은 평가원 스타일(pyeongga_style.PFig), 변수 이탤릭·점이름 정체, NGD 마크는 직선(축)에 나란히.
+2026-12-17: dd25b_figs.G 가 PFig 기반으로 전환되어 이 파일은 재사용만으로 자동 전환됨(별도 포팅 불필요, 재실행만 확인).
 실행: python3 ex26_figs.py [이름...]"""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
